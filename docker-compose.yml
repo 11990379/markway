@@ -1,0 +1,23 @@
+services:
+  manager:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:3401:3401"]
+    environment:
+      PORT: "3401"
+      BM_DATA_FILE: /data/bookmarks.xbel
+      BM_STATUS_FILE: /data/link_status.json
+      BM_PASSWORD: "${BM_PASSWORD:?请在 .env 设置 BM_PASSWORD}"
+      BM_CHECK_TOKEN: "${BM_CHECK_TOKEN:-}"
+    volumes:
+      - ./data:/data
+      - ./app.py:/app/app.py:ro
+      - ./lunar.js:/app/lunar.js:ro
+      - ./starter.json:/app/starter.json:ro
+    command: ["python3", "/app/app.py"]
+  webdav:
+    image: sigoden/dufs:latest
+    restart: unless-stopped
+    ports: ["127.0.0.1:3400:5000"]
+    volumes: ["./data:/data"]
+    command: ["/data", "--allow-all", "--auth", "${WEBDAV_USER:-bm}:${WEBDAV_PASSWORD:?请在 .env 设置 WEBDAV_PASSWORD}@/:rw"]
