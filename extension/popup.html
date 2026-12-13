@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;width:340px;margin:0;padding:16px;color:#1c2432;background:#fff}
+h3{margin:0 0 2px;font-size:16px}
+.sub{color:#68758a;font-size:12px;margin-bottom:6px}
+label{display:block;font-size:12px;color:#68758a;margin:12px 0 4px}
+input,textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d5dce8;border-radius:9px;font-size:14px;font-family:inherit}
+textarea{resize:vertical;min-height:44px}
+button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button.ghost{background:#eef2f9;color:#2563eb}
+#msg{margin-top:10px;font-size:13px;line-height:1.55;min-height:20px}
+.warn{color:#b45309}.ok{color:#15803d}.err{color:#dc2626}
+#login{display:none}
+a{color:#2563eb}
+.csel{position:relative}.csel-btn{margin-top:0;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid #d5dce8;border-radius:9px;background:#fff;color:#1c2432;font-size:14px;cursor:pointer;text-align:left}
+.csel-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.csel-caret{color:#9aa6ba;font-size:11px;flex:none}
+.csel-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:220px;overflow-y:auto;background:#fff;border:1px solid #d5dce8;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.18);padding:6px;z-index:10;display:none}
+.csel.open .csel-menu{display:block}.csel-opt{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csel-opt:hover{background:#e8edf6}.csel-opt.on{background:#e3ecfd;color:#2563eb;font-weight:600}
+</style></head><body>
+<h3>📥 先收着</h3>
+<div class="sub">收藏到书途同归</div>
+
+<div id="login">
+  <label>管理网页登录密码（首次使用输入一次）</label>
+  <input id="pw" type="password" placeholder="密码" autofocus>
+  <button id="loginBtn">登录并继续</button>
+  <div id="loginMsg" class="err" style="margin-top:8px;font-size:13px"></div>
+</div>
+
+<div id="main">
+  <label>标题</label><input id="t">
+  <label>网址</label><input id="u">
+  <label>文件夹</label><div class="csel" id="fwrap"><button type="button" class="csel-btn" id="fbtn"><span class="csel-label" id="flabel">📥 先收着（默认）</span><span class="csel-caret">▾</span></button><div class="csel-menu" id="fmenu"></div></div>
+  <label>备注（可选）</label><textarea id="note" placeholder="这个网站干啥的、哪方面好用…"></textarea>
+  <button id="save">保存</button>
+  <button id="openMgr" class="ghost">打开管理网页</button>
+  <div id="msg"></div>
+</div>
+<script src="popup.js"></script>
+</body></html>
