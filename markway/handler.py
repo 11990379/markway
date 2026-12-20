@@ -105,9 +105,9 @@ class Handler(BaseHTTPRequestHandler):
                 'name': '书途同归 Markway', 'short_name': '书签', 'id': '/', 'start_url': '/', 'scope': '/',
                 'display': 'standalone', 'background_color': '#eefaf4', 'theme_color': '#12806e',
                 'icons': [
-                    {'src': '/icon-192.png?v=teal1', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
-                    {'src': '/icon-512.png?v=teal1', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
-                    {'src': '/icon-maskable-192.png?v=teal1', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'maskable'}, {'src': '/icon-maskable-512.png?v=teal1', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}, {'src': '/icon.svg?v=teal1', 'sizes': 'any', 'type': 'image/svg+xml', 'purpose': 'any'}]},
+                    {'src': '/icon-192.png?v=teal2', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+                    {'src': '/icon-512.png?v=teal2', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+                    {'src': '/icon-maskable-192.png?v=teal2', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'maskable'}, {'src': '/icon-maskable-512.png?v=teal2', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}, {'src': '/icon.svg?v=teal2', 'sizes': 'any', 'type': 'image/svg+xml', 'purpose': 'any'}]},
                 ensure_ascii=False),
                 'application/manifest+json; charset=utf-8')
         if path in ('/icon-192.png', '/icon-512.png', '/favicon.ico',
@@ -120,12 +120,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_body(200, ICON_SVG, 'image/svg+xml',
                                   {'Cache-Control': 'public, max-age=86400'})
         if path == '/sw.js':
-            return self.send_body(200, "const C='bm-shell-v9-teal';"
-                "self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/icon.svg?v=teal1','/icon-192.png?v=teal1','/icon-512.png?v=teal1','/manifest.webmanifest'])));self.skipWaiting()});"
+            return self.send_body(200, "const C='bm-shell-v10-teal';"
+                "self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/icon.svg?v=teal2','/icon-192.png?v=teal2','/icon-512.png?v=teal2','/manifest.webmanifest'])));self.skipWaiting()});"
                 "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));"
                 "self.addEventListener('fetch',e=>{const u=new URL(e.request.url);"
                 "if(u.pathname.startsWith('/api/')||u.pathname.startsWith('/dav/'))return;"
-                "if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('/icon.svg?v=teal1')));return}"
+                "if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('/icon.svg?v=teal2')));return}"
                 "e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});",
                 'application/javascript; charset=utf-8', {'Service-Worker-Allowed': '/'})
         if path == '/lunar.js':

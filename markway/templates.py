@@ -6,7 +6,7 @@ from http.cookies import SimpleCookie
 from urllib.parse import urlparse, parse_qs, parse_qsl, urlencode, quote
 
 LOGIN_PAGE = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=teal1" type="image/svg+xml"><link rel="icon" href="/icon-192.png?v=teal1" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/icon-maskable-192.png?v=teal1"><title>书途同归 Markway</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=teal2" type="image/svg+xml"><link rel="icon" href="/icon-192.png?v=teal2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/icon-maskable-192.png?v=teal2"><title>书途同归 Markway</title>
 <script>try{var _t=localStorage.bm_theme;if(_t==='graphite'){_t='mist';try{localStorage.bm_theme='mist'}catch(e){}}if(_t==='auto'){if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}else if(['dark','sepia','mist','forest','clay'].includes(_t))document.documentElement.dataset.theme=_t;
 var _f=localStorage.bm_font;if(['small','large'].includes(_f))document.documentElement.dataset.font=_f}catch(e){}</script>
 <style>
@@ -24,7 +24,7 @@ button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;backg
 #err{color:#dc2626;font-size:13px;min-height:18px;margin-top:10px}
 .trust{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted);cursor:pointer}
 .trust input{width:auto;margin:0}</style></head><body>
-<div class="card"><h1 id="apptitle" title="书途同归 Markway"><img src="/icon.svg?v=teal1" alt="" style="width:1.15em;height:1.15em;vertical-align:-.22em;border-radius:24%"> 书途同归 Markway</h1><p>输入密码进入书签管理<br><span style="font-size:12px">场景密码可只读查看关联文件夹</span></p>
+<div class="card"><h1 id="apptitle" title="书途同归 Markway"><img src="/icon.svg?v=teal2" alt="" style="width:1.15em;height:1.15em;vertical-align:-.22em;border-radius:24%"> 书途同归 Markway</h1><p>输入密码进入书签管理<br><span style="font-size:12px">场景密码可只读查看关联文件夹</span></p>
 <input id="pw" type="password" placeholder="密码" autofocus>
 <label class="trust"><input id="trust" type="checkbox">信任此设备，30 天内免登录</label>
 <p style="margin:8px 0 0;font-size:12px">不勾选则 30 分钟无操作后需重新登录，关浏览器即失效</p>
@@ -52,7 +52,7 @@ button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;backg
 input,.csel-btn,.csel-menu{background:#1e2735;color:#e6ecf5;border-color:#2b3850}
 .csel-opt:hover{background:#26334a}.csel-opt.on{background:#24365a;color:#5b9bff}}
 #msg{margin-top:10px;font-size:13px;color:#68758a}</style></head><body>
-<h3 style="margin:0"><img src="/icon.svg?v=teal1" alt="" style="width:1.15em;height:1.15em;vertical-align:-.22em;border-radius:24%"> 收藏书签</h3>
+<h3 style="margin:0"><img src="/icon.svg?v=teal2" alt="" style="width:1.15em;height:1.15em;vertical-align:-.22em;border-radius:24%"> 收藏书签</h3>
 <label>标题</label><input id="t"><label>网址</label><input id="u">
 <label>文件夹</label><div class="csel" id="fwrap"><button type="button" class="csel-btn" id="fbtn"><span class="csel-label" id="flabel">加载中…</span><span class="csel-caret">▾</span></button><div class="csel-menu" id="fmenu"></div></div>
 <button onclick="save()">保存</button><div id="msg"></div>
@@ -100,7 +100,7 @@ else{const d=await r.json().catch(()=>({}));msg.textContent=d.error||'保存失�
 </script></body></html>"""
 
 APP_PAGE = r"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=teal1" type="image/svg+xml"><link rel="icon" href="/icon-192.png?v=teal1" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/icon-maskable-192.png?v=teal1"><title>书途同归 Markway</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=teal2" type="image/svg+xml"><link rel="icon" href="/icon-192.png?v=teal2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/icon-maskable-192.png?v=teal2"><title>书途同归 Markway</title>
 <script>try{var _t=localStorage.bm_theme;if(_t==='graphite'){_t='mist';try{localStorage.bm_theme='mist'}catch(e){}}if(_t==='auto'){if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}else if(['dark','sepia','mist','forest','clay'].includes(_t))document.documentElement.dataset.theme=_t;
 var _f=localStorage.bm_font;if(['small','large'].includes(_f))document.documentElement.dataset.font=_f}catch(e){}</script>
 <style>
@@ -400,7 +400,7 @@ box-shadow:0 10px 34px rgba(0,0,0,.28);max-width:96vw;justify-content:center;fon
 #moveBtn{max-width:200px}
 #moveLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .movecaret{font-size:11px;opacity:.75;flex:none}
-#moveMenu{display:none;position:absolute;left:0;bottom:calc(100% + 8px);z-index:31;min-width:210px;max-width:280px;max-height:min(46vh,340px);overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.28);padding:6px}
+#moveMenu{display:none;position:fixed;left:0;bottom:auto;z-index:80;min-width:210px;max-width:280px;max-height:min(46vh,340px);overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.28);padding:6px}
 #moveMenu.show{display:block}
 #moveMenu .mvitem{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;font-size:13.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #moveMenu .mvitem:hover{background:var(--hover)}
@@ -571,7 +571,8 @@ dialog.hmdlg .hmhead .row{margin:0;flex:none;display:flex;gap:8px;justify-conten
 #dlgTitle{cursor:move;user-select:none}
 /* 首页模块弹窗：桌面横屏分栏（左列表右预览各自滚动），手机竖屏上下分区；一屏内完整显示 */
 body.hm-open{overflow:hidden}
-dialog.hmdlg{width:min(1120px,94vw);max-width:94vw;height:min(90dvh,920px);max-height:92dvh;padding:16px 20px;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
+dialog.hmdlg:not([open]){display:none}
+dialog.hmdlg{width:min(1120px,94vw);max-width:94vw;height:min(90dvh,920px,calc(100dvh - 96px));max-height:calc(100dvh - 96px);padding:16px 20px;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
 dialog.hmdlg .hmhead{position:static;flex:none;margin:0 0 8px;padding:0 0 10px}
 dialog.hmdlg #dlgBody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .hm-schemes{flex:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
@@ -587,7 +588,7 @@ dialog.hmdlg #dlgBody{flex:1;min-height:0;display:flex;flex-direction:column;ove
 .hm-right{display:flex;flex-direction:column}
 .hm-right .hmpreview{flex:none;margin-top:0}
 .hm-right .hmhidezone{position:sticky;bottom:0;flex:none;margin-bottom:4px}
-@media(max-width:760px){dialog.hmdlg{width:calc(100vw - 16px);max-width:calc(100vw - 16px);height:92dvh;max-height:92dvh;padding:12px 14px}
+@media(max-width:760px){dialog.hmdlg{width:calc(100vw - 16px);max-width:calc(100vw - 16px);height:min(92dvh,calc(100dvh - 72px));max-height:calc(100dvh - 72px);padding:12px 14px}
 .hm-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,36%) minmax(0,1fr);gap:10px}
 .hm-right{order:-1}.hmpreview{grid-auto-rows:1.1px}.hm-right .hmhidezone{position:static}}
 
@@ -756,7 +757,7 @@ background:var(--input);color:var(--text);margin-bottom:14px;box-shadow:var(--sh
 .modebtns button{border:0;border-radius:0;min-height:36px;padding:7px 10px;background:var(--card)}
 .modebtns button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
 .modeicon{width:18px;height:18px;display:block}
-dialog{border:0;border-radius:16px;padding:24px;width:min(430px,92vw);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--text)}
+dialog{border:0;border-radius:16px;padding:24px;width:min(430px,92vw);max-height:min(88dvh,calc(100dvh - 96px));overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--text)}
 /* 弹窗按视口比例限高：长列表内部滚动，标题吸顶、按钮吸底始终可见（Sze 反馈长弹窗删除还要滚鼠标） */
 dialog>h3{position:sticky;top:-24px;z-index:6;background:var(--card);padding:10px 0 10px;margin-bottom:2px}
 dialog>.row{position:sticky;bottom:-24px;z-index:6;background:var(--card);padding:12px 0 4px;border-top:1px solid var(--border)}
@@ -1787,13 +1788,13 @@ dialog.adddlg #f_hint:empty{display:none}
 .brand h1{grid-column:1;grid-row:1}
 .brandsub{display:contents}
 #clock{grid-column:1;grid-row:2}
-#dailyLearn{grid-column:2;grid-row:1/3;align-self:center;width:min(370px,100%)}
+#dailyLearn{grid-column:2;grid-row:1/3;align-self:center;width:fit-content;max-width:min(370px,100%)}
 }
 #dailyLearn{display:block;font-size:12px;line-height:1.45;color:var(--muted);min-width:0}
 .dl-pill{position:relative;background:color-mix(in srgb,var(--accent) 7%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:10px;padding:4px 30px 5px}
 .dl-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dl-quote{color:var(--faint);font-size:12px;line-height:1.45;text-align:center}
-.dl-learn{cursor:pointer;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
+.dl-quote{color:var(--faint);font-size:12px;line-height:1.45;text-align:left}
+.dl-learn{cursor:pointer;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:left}
 .dl-learn:hover{color:var(--accent)}
 .dl-en{color:var(--text);font-weight:600}
 .dl-ph{color:var(--faint);font-size:11px}
@@ -1818,31 +1819,73 @@ body.readonly #dailyLearn{display:none!important}
    已星标常显金色，未星标桌面悬停淡入，手机未星标隐藏走菜单 */
 .titlerow{display:flex;align-items:flex-start;gap:4px;min-width:0}
 .titlerow>a{flex:1;min-width:0}
-.item .titlerow .starbtn{position:absolute;top:-9px;left:-7px;z-index:5;width:26px;height:26px;min-width:26px;min-height:26px;padding:0;margin:0;font-size:22px;line-height:26px;text-align:center;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.item .titlerow .starbtn:hover{transform:rotate(-12deg) scale(1.12)}
+.mode-cards .item .titlerow .starbtn{position:absolute;top:-9px;left:-7px;z-index:5;width:26px;height:26px;min-width:26px;min-height:26px;padding:0;margin:0;font-size:22px;line-height:26px;text-align:center;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.mode-cards .item .titlerow .starbtn:hover{transform:rotate(-12deg) scale(1.12)}
 /* 星标卡片极浅黄色底+淡金边，深色/星球主题靠 color-mix 跟随卡片底色不刺眼；选中态优先 */
 .item:not(.sel):has(.starbtn.on){background:color-mix(in srgb,var(--card) 90%,#f59e0b 10%);border-color:color-mix(in srgb,var(--border) 55%,#f59e0b 45%)}
 .mode-cards .item:has(.starbtn) .fav,.mode-cards .item:has(.starbtn) .favletter{margin-top:0}
 .mode-title .item:has(.starbtn) .favwrap{margin-left:0}
 .mode-title .item:has(.starbtn) .fav,.mode-title .item:has(.starbtn) .favletter{margin-left:0}
-.mode-list .item,.mode-compact .item{padding-left:34px}
-.mode-list .item input[type=checkbox],.mode-compact .item input[type=checkbox]{left:9px}
-@media(max-width:700px){.item .titlerow .starbtn{top:-10px;left:-8px;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;margin:0;font-size:24px;line-height:28px}
+.mode-compact .item{padding-left:34px}
+.mode-compact .item input[type=checkbox]{position:absolute;left:9px;top:50%;transform:translateY(-50%)}
+@media(max-width:700px){.mode-cards .item .titlerow .starbtn{top:-10px;left:-8px;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;margin:0;font-size:24px;line-height:28px}
 .mode-list .item,.mode-compact .item{padding-left:12px}}
+
+/* ===== 2026-12-20 外部测试整批 ===== */
+.req{color:#dc2626;font-weight:700;margin-left:2px}
+.modebtns button{display:inline-flex;align-items:center;gap:5px}
+.modebtns .modelabel{display:none;font-size:12.5px}
+.modebtns button.on .modelabel{display:inline}
+.sd-unknown{background:transparent;border:2px solid var(--muted);box-sizing:border-box}
+.hm_row.drop-before{box-shadow:0 -4px 0 var(--accent)}
+.hm_row.drop-after{box-shadow:0 4px 0 var(--accent)}
+.hm-unsaved{color:#b45309;font-size:12.5px;font-weight:650;white-space:nowrap}
+@keyframes hmFlash{0%{outline:2px solid var(--accent)}100%{outline:2px solid transparent}}
+.hmtile.flash{animation:hmFlash 1.2s ease}
+/* 列表新版：标题左，状态点+域名/文件夹/日期右列，备注第二行 */
+.mode-list .item{display:grid;grid-template-columns:28px minmax(200px,560px) minmax(160px,230px) minmax(110px,180px) 88px 30px;align-items:center;column-gap:14px;padding:9px 12px 9px 40px}
+.mode-list .item .info{min-width:0}
+.mode-list .item .titlerow a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode-list .notesum{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.mode-list .lcol{display:flex;align-items:center;gap:6px;min-width:0;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden}
+.mode-list .lcol .domain{overflow:hidden;text-overflow:ellipsis}
+.mode-list .lcol-folder .mpathtext{overflow:hidden;text-overflow:ellipsis}
+.mode-list .lcol-date{justify-content:flex-end;font-variant-numeric:tabular-nums}
+.mode-list .item input[type=checkbox]{position:absolute;left:11px;top:50%;transform:translateY(-50%);z-index:3;width:16px;height:16px;margin:0}
+.mode-list .favcol{align-self:center}
+.mode-list .item .titlerow .starbtn{position:absolute;top:-8px;left:-7px;z-index:5;width:22px;height:22px;min-width:22px;min-height:22px;padding:0;margin:0;font-size:18px;line-height:22px;text-align:center;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.mode-list .item .titlerow .starbtn:hover{transform:rotate(-12deg) scale(1.12)}
+.mode-list .acts{opacity:1;justify-self:end}
+@media(max-width:1100px){.mode-list .item{grid-template-columns:28px minmax(160px,1fr) minmax(140px,200px) minmax(90px,140px) 30px}.mode-list .lcol-date{display:none}}
+@media(max-width:760px){.mode-list .item{grid-template-columns:28px minmax(0,1fr) minmax(76px,118px) 30px;padding-left:12px;column-gap:9px}.mode-list .lcol-folder{display:none}.mode-list .item input[type=checkbox]{display:none}}
+
+#apptitle{display:flex;align-items:center;gap:6px}
+#apptitle .brandicon{width:auto}
+#apptitle .brandicon img{width:32px;height:32px;display:block;border-radius:24%}
+.wm{display:inline-flex;flex-direction:column;line-height:1}
+.wm-en{font-size:15.5px;font-weight:700;letter-spacing:.015em;color:var(--text);white-space:nowrap}
+.wm-en{position:relative}.wm-ver{position:absolute;left:calc(100% + 3px);top:0;font-size:9px;font-weight:600;color:var(--faint);letter-spacing:0}
+#apptitle{padding-right:28px}
+.wm-line{height:1.5px;background:var(--accent);opacity:.75;margin:2.5px 0 3px;border-radius:2px}
+.wm-zh{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:var(--muted)}
+[data-theme=dark] .wm-zh,[data-theme=forest] .wm-zh{color:#c3cede}
+/* 日期行与图标左边缘齐平,宽度与字标块(图标+Markway)接近,不再旧缩进 */
+#clock{padding-left:0}
+@media(min-width:701px){header{padding-top:8px;padding-bottom:8px}}
 </style></head><body>
 <header>
-<div class="brand"><h1 id="apptitle" title="回到首页"><span class="brandicon"><img src="/icon.svg?v=teal1" alt="" style="width:1.15em;height:1.15em;vertical-align:-.22em;border-radius:24%"></span>书途同归 Markway</h1><div class="brandsub"><span id="clock" aria-label="当前时间"></span><div id="dailyLearn"></div></div></div>
+<div class="brand"><h1 id="apptitle" title="回到首页"><span class="brandicon"><img src="/icon.svg?v=teal2" alt=""></span><span class="wm"><span class="wm-en">Markway<span class="wm-ver">__MARKWAY_VERSION__</span></span><span class="wm-line"></span><span class="wm-zh"><span>书</span><span>途</span><span>同</span><span>归</span></span></span></h1><div class="brandsub"><span id="clock" aria-label="当前时间"></span><div id="dailyLearn"></div></div></div>
 <button id="menubtn" class="iconbtn" title="文件夹"><svg class="fsvg" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></button>
-<span class="searchwrap"><input type="search" id="q" name="bm-search-q" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索书签 · Ctrl+K" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" title="布尔：工具 not 失效、邮箱 or 邮件；前缀：/g Google、/b 百度、/gh GitHub；domain:/status:/folder: 组合" autocomplete="off"><div id="engines">
+<span class="searchwrap"><input type="search" id="q" name="bm-search-q" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索书签 · Ctrl+K" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" title="回车打开搜索结果第一条；布尔：工具 not 失效、邮箱 or 邮件；前缀：/g Google、/b 百度、/gh GitHub；domain:/status:/folder: 组合" autocomplete="off"><div id="engines">
 <button data-eng="bm" class="on" title="在书签里搜">🔖 书签</button><button data-eng="/g" title="Google 搜">Google</button><button data-eng="/b" title="百度搜">百度</button><button data-eng="/gh" title="GitHub 搜">GitHub</button><span id="inclTrashSlot"></span></div><div id="searchHist"></div></span>
-<div id="palette"><div id="paletteBox"><input id="paletteInput" placeholder="搜书签、文件夹、功能…（拼音首字母也行）" autocomplete="off">
-<div id="paletteList"></div><div id="paletteFoot"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span><span>Ctrl+K 唤出</span></div></div></div>
 <div class="headright"><div class="stats" id="stats"></div>
 <span class="modebtns" id="modebtns" title="显示方式：卡片 / 列表 / 紧凑 / 极简 / 导航（全局可用，按页面记住）">
-<button data-mode="cards" title="卡片显示" aria-label="卡片显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M8 5V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg></button><button data-mode="list" title="列表显示" aria-label="列表显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg></button>
-<button data-mode="compact" title="紧凑显示" aria-label="紧凑显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 9.5h16M4 14h16M4 18.5h16"/></svg></button><button data-mode="minimal" title="极简显示（多列密排）" aria-label="极简显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg></button><button data-mode="title" title="导航瓷砖显示" aria-label="导航瓷砖显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></button></span>
+<button data-mode="cards" title="卡片显示" aria-label="卡片显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M8 5V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg><span class="modelabel">卡片</span></button><button data-mode="list" title="列表显示" aria-label="列表显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg><span class="modelabel">列表</span></button>
+<button data-mode="compact" title="紧凑显示" aria-label="紧凑显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 9.5h16M4 14h16M4 18.5h16"/></svg><span class="modelabel">紧凑</span></button><button data-mode="minimal" title="极简显示（多列密排）" aria-label="极简显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg><span class="modelabel">极简</span></button><button data-mode="title" title="导航瓷砖显示" aria-label="导航瓷砖显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span class="modelabel">导航</span></button></span>
 <button id="mobGear" onclick="pick('settings')" title="设置" aria-label="设置">⚙️</button><button onclick="location.href='/software'" title="软件收藏">🧩 软件</button><button class="primary" onclick="openAdd()">+ 书签</button></div>
 </header>
+<div id="palette"><div id="paletteBox"><input id="paletteInput" placeholder="搜书签、文件夹、功能…（拼音首字母也行）" autocomplete="off">
+<div id="paletteList"></div><div id="paletteFoot"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span><span>Ctrl+K 唤出</span></div></div></div>
 <div id="banner"></div>
 <div class="layout"><aside id="side"><div class="drawerhead"><span>文件夹</span><button onclick="$('side').classList.remove('show')" aria-label="关闭文件夹">✕</button></div><div id="sideScroll"></div>
 <div class="sidestats" id="sideStats"></div>
@@ -1857,13 +1900,13 @@ body.readonly #dailyLearn{display:none!important}
 <button data-font="medium" onclick="setFont('medium')">中</button>
 <button data-font="large" onclick="setFont('large')">大</button></div>
 <div class="railpop" id="themePop"><div class="railpop-t">主题颜色</div>
-<button data-theme="auto" onclick="setTheme('auto')">🌓 跟随系统</button>
-<button data-theme="light" onclick="setTheme('light')">☀️ 浅色</button>
-<button data-theme="dark" onclick="setTheme('dark')">🌙 深色</button>
-<button data-theme="sepia" onclick="setTheme('sepia')">📜 纸质米色</button>
-<button data-theme="mist" onclick="setTheme('mist')">🌫 雾蓝</button>
-<button data-theme="forest" onclick="setTheme('forest')">🌲 墨绿</button>
-<button data-theme="clay" onclick="setTheme('clay')">🏺 暖陶</button></div>
+<button data-theme-opt="auto" onclick="setTheme('auto')">🌓 跟随系统</button>
+<button data-theme-opt="light" onclick="setTheme('light')">☀️ 浅色</button>
+<button data-theme-opt="dark" onclick="setTheme('dark')">🌙 深色</button>
+<button data-theme-opt="sepia" onclick="setTheme('sepia')">📜 纸质米色</button>
+<button data-theme-opt="mist" onclick="setTheme('mist')">🌫 雾蓝</button>
+<button data-theme-opt="forest" onclick="setTheme('forest')">🌲 墨绿</button>
+<button data-theme-opt="clay" onclick="setTheme('clay')">🏺 暖陶</button></div>
 </aside>
 <div id="sideScrim" onclick="$('side').classList.remove('show')"></div>
 <div id="edgeHover"></div><button id="expandBtn" onclick="togglePanel()" title="折叠侧边栏">⮜</button>
@@ -2449,6 +2492,14 @@ ${m==='cards'?'':badgesHtml}
 <span class="metaline"><span class="mpath" title="${esc(b.path||'未分组')}">${b.path?folderSvg(false)+`<span class="mpathtext">${esc(m==='cards'?b.path.replace(/^📥 /,'').split(' / ').pop():b.path.replace(/^📥 /,''))}</span>`:pinSvg()+'<span class="mpathtext">未分组</span>'}</span>
 ${m!=='cards'&&createdOf(b)?`<span title="收藏时间">🕐 ${new Date(createdOf(b)*1000).toLocaleDateString('zh-CN')}</span>`:''}
 ${(meta.reminders||{})[b.url]?`<span title="待看提醒">⏰ ${new Date(meta.reminders[b.url].at*1000).toLocaleDateString('zh-CN')}</span>`:''}${cardDot}</span></div>`;
+if(m==='list'){const _dot=changed&&changed.level==='risk'?`<span class="statuswrap" data-tip="⚠️ 风险·内容已变慎点（域名可能已易主，不要轻易打开）" role="img" aria-label="风险·内容已变慎点" style="font-size:13px;line-height:1">⚠️</span>`:`<span class="statuswrap" data-tip="${esc(statusText||'未检测')}" role="img" aria-label="链接状态"><span class="statusdot ${st?'sd-'+st:'sd-unknown'}"></span></span>`;
+const _cnt=openInfo(b).count?`<span class="opencnt" title="打开次数：${openInfo(b).count} 次（仅统计管理网页内点击）">${openInfo(b).count}</span>`:'';
+const _date=createdOf(b)?new Date(createdOf(b)*1000).toLocaleDateString('zh-CN'):'';
+return `${open}${seltag}${cb}${grip}<span class="favcol">${faviconHtml(b)}${_cnt}</span>
+<div class="info"><div class="titlerow">${titleLink}${starBtn}${sourceIconHtml(b)}${rating}</div>${note}</div>
+<span class="lcol lcol-domain">${_dot}${d?`<span class="domain" title="${esc(d)}">${esc(d.replace(/^www\./,''))}</span>`:''}${badgesHtml}</span>
+<span class="lcol lcol-folder"><span class="mpath" title="${esc(b.path||'未分组')}">${b.path?folderSvg(false)+`<span class="mpathtext">${esc(b.path.replace(/^📥 /,''))}</span>`:pinSvg()+'<span class="mpathtext">未分组</span>'}</span></span>
+<span class="lcol lcol-date" title="收藏时间">${_date}</span>${acts}</div>`}
 return `${open}${seltag}${cb}${grip}${favHtml}
 <div class="info"><div class="titlerow">${titleLink}${starBtn}${m==='list'?sourceIconHtml(b):''}${rating}</div>${note}${metaHtml}</div>${acts}</div>`}
 // 状态圆点自定义即时提示：命中区24px，悬停立刻显示，不用正中停留等原生title
@@ -2556,7 +2607,7 @@ const _sz=id=>drafts[scheme].sizes[id]==='lg'?'lg':'sm';
 const _cl=id=>{const v=drafts[scheme].cols[id];return v===1||v===2?v:(id==='frequent'?2:1)};
 const curSet=new Set(drafts[scheme].ids);
 const ordered=[...drafts[scheme].ids.map(id=>ALLMOD.find(m=>m.id===id)).filter(Boolean),...ALLMOD.filter(m=>!curSet.has(m.id))];
-showDlg('🏠 自定义首页模块',`<div class="hm-schemes"><span class="hm-scheme-label">布局方案：</span><button type="button" class="hm-scheme" data-scheme="desk">💻 电脑</button><button type="button" class="hm-scheme" data-scheme="mob">📱 手机</button><button type="button" id="hmCopy">复制到另一端</button><span class="hm-note-inline">手机与电脑各存一份，互不影响；手机一列显示，次要模块默认折叠，点标题展开。</span></div>
+showDlg('🏠 自定义首页模块',`<div class="hm-schemes"><span class="hm-scheme-label">布局方案：</span><button type="button" class="hm-scheme" data-scheme="desk">💻 电脑</button><button type="button" class="hm-scheme" data-scheme="mob">📱 手机</button><button type="button" id="hmCopy">复制到另一端</button><span class="hm-unsaved" id="hmUnsaved" hidden>● 未保存</span><span class="hm-note-inline">手机与电脑各存一份，互不影响；手机一列显示，次要模块默认折叠，点标题展开。</span></div>
 <div class="hm-layout"><div class="hm-left"><div class="hm-listhead"><span class="hm-listtitle">模块列表</span><span class="helpq" id="hmHelpBtn" title="查看说明" role="button" tabindex="0" aria-expanded="false">?</span></div>
 <div class="hm-help" id="hmHelp" hidden>勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到预览下方隐藏区松开即隐藏。<br><b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效，桌面/手机各存一份。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，左侧开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。</div>
 <p style="margin:2px 0 10px"><button type="button" onclick="closeDlg().then(()=>editCustomCard())">＋ 新建自定义卡片（名称+选书签/文件夹）</button></p>
@@ -2568,12 +2619,14 @@ for(const suf of['desk','mob']){if(JSON.stringify(_norm(drafts[suf]))===_initial
 localStorage['bm_home_modules_'+suf]=JSON.stringify(drafts[suf].ids);
 localStorage['bm_home_sizes_'+suf]=JSON.stringify(drafts[suf].sizes);
 localStorage['bm_home_cols_'+suf]=JSON.stringify(drafts[suf].cols)}
-render();return true});
+render();toast('首页模块已保存');return true});
 document.querySelectorAll('.hmsize:not(.hmcols) button').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const w=b.parentNode;w.dataset.size=b.dataset.v;w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
 document.querySelectorAll('.hmcols button').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const w=b.parentNode;w.dataset.cols=b.dataset.v;w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPreview()});
 $('dlgOk').textContent='保存';
 const _hmHeights={},_hmRendered=new Set();document.querySelectorAll('.dashcard[data-mod]').forEach(c=>{const h=c.getBoundingClientRect().height;_hmHeights[c.dataset.mod]=h;_hmRendered.add(c.dataset.mod);const g=homeGroupOf(c.dataset.mod);if(g){_hmHeights[g.id]=h;_hmRendered.add(g.id)}});const _hmCur=new Set(cur);
 const _hmEst={frequent:380,weather_forecast:300,weather_today:260,calendar:300,monthcal:340,stickies:160,todo:200,starred:300,domains:180,recent:430,discover:430,hotlist:300,countdown:160};
+let _hmInit=false;const _hmDirtyCheck=()=>{try{captureDraft();return['desk','mob'].some(suf=>JSON.stringify(_norm(drafts[suf]))!==_initial[suf])}catch(e){return false}};
+const _hmMarkDirty=()=>{const el=$('hmUnsaved');if(el&&_hmInit)el.hidden=!_hmDirtyCheck()};
 const renderPreview=()=>{const pv=$('hmPreview');if(!pv)return;
 try{if(_hmD.active||_hmD.pid!==null)_hmCleanup();else _hmRemoveGhosts()}catch(_){}
 /* 与实际首页同算法模拟：实际列数 + dense packing + 按卡片真实高度(无实测用估值)缩放行跨度 */
@@ -2622,7 +2675,7 @@ pv.querySelectorAll('.hmtile').forEach(t=>{
 t.ondblclick=()=>{if(Date.now()<_hmD.suppressUntil||_hmD.active)return;
 if(HOME_SIZE_FIXED[t.dataset.id])return;const row=document.querySelector(`.hm_row[data-id="${t.dataset.id}"]`);
 row.querySelector(`.hmsize button[data-v="${row.querySelector('.hmsize').dataset.size==='lg'?'sm':'lg'}"]`).click();renderPreview()};
-_hmBindTile(t,pv)})};
+_hmBindTile(t,pv)});_hmMarkDirty()};
 /* 预览拖动（指针事件）：整块可拖、拖影跟随指针、其他瓷砖 FLIP 让位、松手落位；
    鼠标移动 5px 启动，触摸长按 200ms 启动（先滑动判定为滚动弹窗，不误触）。
    关键：move/up/cancel 监听挂 window 而非瓷砖——拖动中瓷砖在 DOM 里被 insertBefore
@@ -2812,7 +2865,9 @@ dlg.insertBefore(_head,dlg.firstChild);
 _head.appendChild($('dlgTitle'));
 const _row=dlg.querySelector('.row');if(_row)_head.appendChild(_row);
 renderPreview();
-document.querySelectorAll('.hm_mod').forEach(c=>c.onchange=renderPreview);
+document.querySelectorAll('.hm_mod').forEach(c=>c.onchange=()=>{renderPreview();
+if(c.checked){const t=document.querySelector(`.hmtile[data-id="${c.value}"]`);
+if(t){t.scrollIntoView({block:'nearest',behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}}});
 document.querySelectorAll('.hm_move').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();
 const row=b.closest('.hm_row'),dir=+b.dataset.dir,sib=dir<0?row.previousElementSibling:row.nextElementSibling;
 if(!sib)return;row.parentNode.insertBefore(row,dir<0?sib:sib.nextSibling);renderPreview()});
@@ -2820,7 +2875,7 @@ document.querySelectorAll('.hmsize:not(.hmcols) button').forEach(b=>b.addEventLi
 (function(){const title=$('dlgTitle');let sx,sy,ox,oy,drag=false;
 title.onpointerdown=e=>{const r=dlg.getBoundingClientRect();drag=true;sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
 dlg.style.position='fixed';dlg.style.margin='0';dlg.style.left=ox+'px';dlg.style.top=oy+'px';title.setPointerCapture(e.pointerId)};
-title.onpointermove=e=>{if(!drag)return;dlg.style.left=Math.max(0,ox+e.clientX-sx)+'px';dlg.style.top=Math.max(0,oy+e.clientY-sy)+'px'};
+title.onpointermove=e=>{if(!drag)return;dlg.style.left=Math.max(0,ox+e.clientX-sx)+'px';dlg.style.top=Math.max(8,oy+e.clientY-sy)+'px'};
 title.onpointerup=()=>drag=false})();
 function captureDraft(){const rows=[...document.querySelectorAll('.hm_row')];
 drafts[scheme].ids=rows.filter(r=>r.querySelector('.hm_mod').checked).map(r=>r.dataset.id);
@@ -2854,13 +2909,18 @@ if(!await confirmDlg(`把${_from}方案复制到${_to}，覆盖${_to}现在的�
 `复制后切到${_to}方案，点保存才生效；取消不改任何东西。`))return;
 drafts[other]=JSON.parse(JSON.stringify(drafts[scheme]));scheme=other;applyDraft();
 toast(`已复制到${_to}方案，可继续改，点保存生效`)};
-applyDraft();
+applyDraft();_hmInit=true;_hmMarkDirty();
 let dragRow=null;document.querySelectorAll('.hm_row').forEach(row=>{
 row.addEventListener('dragstart',e=>{if(e.target.closest('.hmsize')){e.preventDefault();return}dragRow=row;requestAnimationFrame(()=>row.classList.add('dragging'));
 e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',row.dataset.id)}catch(_){}});
-row.addEventListener('dragend',()=>{row.classList.remove('dragging');dragRow=null;renderPreview()});
+row.addEventListener('dragend',()=>{row.classList.remove('dragging');dragRow=null;
+document.querySelectorAll('.hm_row.drop-before,.hm_row.drop-after').forEach(x=>x.classList.remove('drop-before','drop-after'));renderPreview()});
+row.addEventListener('dragleave',()=>row.classList.remove('drop-before','drop-after'));
 row.addEventListener('dragover',e=>{if(!dragRow||dragRow===row)return;e.preventDefault();e.dataTransfer.dropEffect='move';
-const r=row.getBoundingClientRect();row.parentNode.insertBefore(dragRow,e.clientY<r.top+r.height/2?row:row.nextSibling)})})}
+const r=row.getBoundingClientRect(),before=e.clientY<r.top+r.height/2;
+document.querySelectorAll('.hm_row.drop-before,.hm_row.drop-after').forEach(x=>{if(x!==row)x.classList.remove('drop-before','drop-after')});
+row.classList.toggle('drop-before',before);row.classList.toggle('drop-after',!before);
+row.parentNode.insertBefore(dragRow,before?row:row.nextSibling)})})}
 async function homeData(kind,action,extra){const r=await fetch('/api/home-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,action,...(extra||{})})});
 const d=await r.json().catch(()=>({}));if(r.ok){meta[kind]=d[kind];const mod={todos:'checklist',countdowns:'countdown'}[kind];if(document.querySelector('.dashgrid'))renderDashKeep(mod?[mod]:[...document.querySelectorAll('.dashcard')].map(c=>c.dataset.mod).filter(m=>m.startsWith('custom:')));else render();return d}toast(d.error||'保存失败',true);return null}
 function addTodo(){const v=$('todoNew').value.trim();if(v)homeData('todos','add',{text:v})}
@@ -3406,7 +3466,8 @@ const _activeTop=_tops.find(n=>_contains(n,curFolder));
 const _tab=(id,label,cnt,on)=>`<button class="${on?'on':''}" data-tab="${esc(id)}" onclick="pick('${esc(id)}')">${esc(label)}<span class="tcnt">${cnt}</span></button>`;
 _tabs=`<div class="mobtabs" role="tablist" aria-label="文件夹快选">${_tab('all','全部',_total,curFolder==='all')}${tree.some(n=>n.type==='bookmark')?_tab('root','未分组',tree.filter(n=>n.type==='bookmark').length,curFolder==='root'):''}${_tops.map(n=>_tab(n.id,n.title.replace(/^📥 /,''),countBookmarks(n.children),_activeTop&&_activeTop.id===n.id)).join('')}</div>`}
 el.classList.toggle('has-mobtabs',!!_tabs);
-el.innerHTML=_tabs+`<button class="backhome" onclick="goHome()">← ${esc(folderStyle('__home__').title||'首页')}</button><h2>${titleIcon}${esc(title)}</h2><span class="phcnt">共 ${items.length} 条</span>${sub?`<div class="phsub${sub.startsWith('⚠️')?' warnnote':''}">${esc(sub)}${sub.startsWith('⚠️')?` <button class="primary" style="margin-left:8px" onclick="restoreRecoveredTop()">↩ 一键恢复已恢复项</button>`:''}${dupCopies().length&&(sub.startsWith('⚠️')||sub.startsWith('🔁'))?` <button style="margin-left:8px" onclick="deleteDupCopies()">🗑 删除重复副本（${dupCopies().length}）</button>`:''}</div>`:''}`;
+const _dispN=(findFolder(curFolder)&&findFolder(curFolder).title==='重复副本')?items.length:items.filter(b=>!String(b.path||'').startsWith('重复副本')).length;
+el.innerHTML=_tabs+`<button class="backhome" onclick="goHome()">← ${esc(folderStyle('__home__').title||'首页')}</button><h2>${titleIcon}${esc(title)}</h2><span class="phcnt">共 ${_dispN} 条</span>${sub?`<div class="phsub${sub.startsWith('⚠️')?' warnnote':''}">${esc(sub)}${sub.startsWith('⚠️')?` <button class="primary" style="margin-left:8px" onclick="restoreRecoveredTop()">↩ 一键恢复已恢复项</button>`:''}${dupCopies().length&&(sub.startsWith('⚠️')||sub.startsWith('🔁'))?` <button style="margin-left:8px" onclick="deleteDupCopies()">🗑 删除重复副本（${dupCopies().length}）</button>`:''}</div>`:''}`;
 const _mt=el.querySelector('.mobtabs .on');if(_mt)requestAnimationFrame(()=>{const c=_mt.parentElement;c.scrollLeft=Math.max(0,_mt.offsetLeft-(c.clientWidth-_mt.offsetWidth)/2)});
 $('groupSel').style.display=curFolder==='all'?'':'none';
 const _gw=$('groupSel').closest('.csel');if(_gw)_gw.style.display=curFolder==='all'?'':'none';syncCustomSelects();
@@ -3489,7 +3550,7 @@ updateBatch();return}
 const mode=displayMode();
 document.querySelectorAll('#modebtns button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
 $('list').className='seglist mode-'+mode;
-$('listinfo').textContent=`共 ${items.length} 条`;
+$('listinfo').textContent=`共 ${(findFolder(curFolder)&&findFolder(curFolder).title==='重复副本')?items.length:items.filter(b=>!String(b.path||'').startsWith('重复副本')).length} 条`;
 if(curFolder==='all'&&$('statusFilter').value!=='dup'){
 renderSegmented(items,mode);bindDrag();updateBatch();
 syncSelAll(items);return}
@@ -3724,18 +3785,20 @@ document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open'))},
 addEventListener('resize',()=>document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open')));
 // ===== 自定义确认框（替代原生 confirm）=====
 let _cfmResolve=null;
-function confirmDlg(msg,okText,title,danger,altText,sub){return new Promise(res=>{
+let _cfmPromise=null;
+function confirmDlg(msg,okText,title,danger,altText,sub){if(_cfmPromise)return _cfmPromise;_cfmPromise=new Promise(res=>{
 $('cfmTitle').textContent=title||'确认';
 $('cfmBody').innerHTML=esc(msg)+(sub?`<div class="cfm-sub">${esc(sub)}</div>`:'');
 const ok=$('cfmOk');ok.textContent=okText||'确定';ok.className=danger?'danger':'primary';
 const alt=$('cfmAlt');alt.style.display=altText?'':'none';if(altText)alt.textContent=altText;
 _cfmResolve=res;const _cf=$('cfm');_cf.style.position='';_cf.style.margin='';_cf.style.left='';_cf.style.top='';_cf.showModal();
-(danger?$('cfmCancel'):ok).focus()})}
-function cfmDone(v){const c=$('cfm');if(c.open)c.close();
+(danger?$('cfmCancel'):ok).focus()});return _cfmPromise}
+function cfmDone(v){const c=$('cfm');if(c.open)c.close();_cfmPromise=null;
 if(_cfmResolve){_cfmResolve(v);_cfmResolve=null}}
 function dlgSnapshot(){return [...dlg.querySelectorAll('#dlgBody input,#dlgBody select,#dlgBody textarea')].map(el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value).join('\u0001')}
 function dlgDirty(){return dlg.open&&dlg._snap!==undefined&&dlgSnapshot()!==dlg._snap}
-async function closeDlg(){document.querySelectorAll('.hm-drag-ghost,.hm-insert-line').forEach(g=>g.remove());if(dlgDirty()&&!await confirmDlg('有未保存的改动，确定关闭吗？','确定关闭','未保存的改动',true))return false;dlg.close();return true}
+let _closeDlgPromise=null;
+async function closeDlg(){if(_closeDlgPromise)return _closeDlgPromise;const _p=(async()=>{document.querySelectorAll('.hm-drag-ghost,.hm-insert-line').forEach(g=>g.remove());if(!dlg.open)return true;if(dlgDirty()&&!await confirmDlg('有未保存的改动，确定关闭吗？','确定关闭','未保存的改动',true))return false;if(dlg.open)dlg.close();return true})();_closeDlgPromise=_p;_p.finally(()=>{if(_closeDlgPromise===_p)_closeDlgPromise=null});return _p}
 function showDlg(title,bodyHtml,onOk){document.querySelectorAll('.hm-drag-ghost,.hm-insert-line').forEach(g=>g.remove());dlg.classList.remove('wide');dlg.classList.remove('adddlg');dlg.classList.remove('detaildlg');dlg.classList.remove('hmdlg');
 const _hh=dlg.querySelector('.hmhead');
 if(_hh){dlg.insertBefore($('dlgTitle'),_hh);
@@ -3748,12 +3811,14 @@ $('dlgCancel').onclick=()=>closeDlg();
 dlg._snap=undefined;dlg.style.position='';dlg.style.margin='';dlg.style.left='';dlg.style.top='';dlg.showModal();enhanceSelects(dlg);syncCustomSelects();dlg._snap=dlgSnapshot();
 const first=dlg.querySelector('input');if(first)first.focus()}
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
 $('cfm').addEventListener('cancel',e=>{e.preventDefault();cfmDone(false)});
+$('cfm').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cfmDone(false)}});
 $('cfm').addEventListener('click',e=>{if(e.target===$('cfm'))cfmDone(false)});
-dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!/TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='checkbox'){e.preventDefault();$('dlgOk').click()}})
+dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeDlg();return}if(e.key==='Enter'&&!e.isComposing&&!/TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='checkbox'){e.preventDefault();$('dlgOk').click()}})
 function starToggleHtml(id,on){return `<button type="button" id="${id}" class="addstar ${on?'on':''}" aria-pressed="${!!on}" title="星标收藏：保存时自动抓取正文快照存档，链接失效后可看存档"><span class="st">${on?'★':'☆'}</span><span class="addstar-txt">星标收藏</span><span class="cnt">保存时抓正文存档，失效可看</span></button>`}
 function bindStarToggle(id,on){let v=!!on;const el=$(id);if(el)el.onclick=()=>{v=!v;el.classList.toggle('on',v);el.setAttribute('aria-pressed',String(v));el.querySelector('.st').textContent=v?'★':'☆'};return()=>v}
-function openAdd(preset){if(sceneMode){toast('只读登录，不能添加',true);return}showDlg('＋ 新增书签',`<div class="addprev" id="f_prev" style="display:${preset?'flex':'none'}"><img id="f_fav" alt="" src="${preset?'/api/favicon?u='+encodeURIComponent(new URL(preset).origin):''}" onerror="this.style.visibility='hidden'"><span><span class="dom" id="f_dom">${preset?esc(domainOf(preset)):''}</span><br><span class="cnt addprev-sub">收藏到书签栏，同步到各浏览器</span></span></div><label>网址（填完自动抓标题）</label><input id="f_url" placeholder="https://…" value="${esc(preset||'')}">
+function openAdd(preset){if(sceneMode){toast('只读登录，不能添加',true);return}showDlg('＋ 新增书签',`<div class="addprev" id="f_prev" style="display:${preset?'flex':'none'}"><img id="f_fav" alt="" src="${preset?'/api/favicon?u='+encodeURIComponent(new URL(preset).origin):''}" onerror="this.style.visibility='hidden'"><span><span class="dom" id="f_dom">${preset?esc(domainOf(preset)):''}</span><br><span class="cnt addprev-sub">收藏到书签栏，同步到各浏览器</span></span></div><label>网址<span class="req" title="必填">*</span>（填完自动抓标题）</label><input id="f_url" required aria-required="true" placeholder="https://…" value="${esc(preset||'')}">
 <label>标题</label><input id="f_title"><div id="f_hint" style="font-size:13px;color:var(--muted);margin-top:6px"></div>
 <label class="f-folder-label">文件夹</label><select id="f_folder" class="folderpick">${folderOptions((findFolder(curFolder)||curFolder==='root')?curFolder:(folders().find(f=>f.title==='📥 先收着')?.id||'root'))}</select>
 <button type="button" id="f_star" class="addstar" aria-pressed="false" title="星标收藏：保存时自动抓取正文快照存档，链接失效后可看存档"><span class="st">☆</span><span class="addstar-txt">星标收藏</span><span class="cnt">保存时抓正文存档，失效可看</span></button>
@@ -3908,7 +3973,7 @@ placeCtx(ev);return false}
 function hideCtx(){$('ctxmenu').style.display='none'}
 document.addEventListener('click',hideCtx);
 document.addEventListener('keydown',e=>{
-if(e.key==='Escape'){hideCtx();if($('palette').classList.contains('open'))closePalette();else if(dlg.open)closeDlg()}
+if(e.key==='Escape'){hideCtx();if($('palette').classList.contains('open'))closePalette();/* 弹窗 Esc 只走原生 cancel 一条路径，不在此重复 closeDlg */}
 const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
 if(e.key==='/'&&!typing){e.preventDefault();$('q').focus();$('q').select()}
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
@@ -3996,7 +4061,7 @@ $('groupSel').addEventListener('change',e=>{localStorage.bm_group=e.target.value
 document.querySelectorAll('#modebtns button').forEach(b=>b.onclick=()=>setDisplay(b.dataset.mode));
 function markRailPops(){
 document.querySelectorAll('#fontPop button').forEach(b=>b.classList.toggle('on',b.dataset.font===(localStorage.bm_font||'medium')));
-document.querySelectorAll('#themePop button').forEach(b=>b.classList.toggle('on',b.dataset.theme===(localStorage.bm_theme||'light')))}
+document.querySelectorAll('#themePop button').forEach(b=>b.classList.toggle('on',b.dataset.themeOpt===(localStorage.bm_theme||'light')))}
 function applyTheme(){const t=localStorage.bm_theme||'light';
 const eff=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;
 if(eff==='light')delete document.documentElement.dataset.theme;
@@ -4471,7 +4536,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch
 // ===== 备注/评分/详情（侧车 meta，仅管理网页可见，不进 XBEL）=====
 function noteOf(b){return (meta.notes||{})[b.url]||{}}
 function showRating(){return localStorage.bm_show_rating==='1'}
-function setShowRating(on){localStorage.bm_show_rating=on?'1':'0'}
+function setShowRating(on){localStorage.bm_show_rating=on?'1':'0';toast(on?'评分星已打开：有评分的书签会显示星星':'评分星已关闭');render()}
 function srcSum(input,sumId){const el=$(sumId);if(!el)return;const v=input.value.trim();
 el.textContent='↩ 出处（原帖）'+(v?' · '+(domainOf(v)||'已填'):' · 未填')}
 function sourceIconHtml(b){const su=noteOf(b).source_url;if(!su)return'';
@@ -4519,7 +4584,7 @@ ${st==='likely_dead'&&(meta.status_changed||{})[b.url]?(meta.status_changed[b.ur
 ${starToggleHtml('d_star',n.starred)}</div>
 ${showRating()?'<div style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--border)"><label style="margin-top:0">评分（再点同一颗取消）</label><div id="d_stars" style="font-size:22px;cursor:pointer;color:#f59e0b;line-height:1.2"></div></div>':''}
 <details class="dmore"><summary>更多：网址 / 备用地址 / 待看提醒 / 出处${(meta.reminders||{})[b.url]?' · ⏰有提醒':''}${n.source_url?' · ↩有出处':''}</summary>
-<label>网址</label><input id="f_url" value="${esc(b.url)}"><div id="f_hint" style="font-size:12.5px;color:var(--muted)"></div>
+<label>网址<span class="req" title="必填">*</span></label><input id="f_url" required aria-required="true" value="${esc(b.url)}"><div id="f_hint" style="font-size:12.5px;color:var(--muted)"></div>
 <label>备用地址（可空）</label><input id="f_alt" value="${esc(n.alt_url||'')}" placeholder="http://192.168.… 或 https://…">
 <label>⏰ 待看提醒</label><select id="d_rem">
 <option value="">不提醒</option><option value="1">明天</option><option value="3">3 天后</option>
@@ -4727,7 +4792,7 @@ showDlg(id?'详情 / 编辑':'添加隐私书签',`${id?`<div class="dinfo">
 <div class="dquick"><div><label>文件夹</label><select id="pv_f">${privateFolderOptions(b.folder_id||'')}</select></div>
 ${starToggleHtml('pv_star',b.starred)}</div>
 <details class="dmore"${id?'':' open'}><summary>更多：网址 / 备用地址 / 评分</summary>
-<label>网址</label><input id="pv_u" value="${esc(b.url||'')}" placeholder="https://"><div id="pv_hint" style="font-size:12.5px;color:var(--muted)"></div>
+<label>网址<span class="req" title="必填">*</span></label><input id="pv_u" required aria-required="true" value="${esc(b.url||'')}" placeholder="https://"><div id="pv_hint" style="font-size:12.5px;color:var(--muted)"></div>
 <label>备用地址（可空）</label><input id="pv_alt" value="${esc(b.alt_url||'')}" placeholder="http://192.168.… 或 https://…">
 <label>评分</label><select id="pv_r">${[0,1,2,3,4,5].map(i=>`<option value="${i}" ${(b.rating||0)===i?'selected':''}>${i?('★'.repeat(i)+' '+i+' 分'):'不评分'}</option>`).join('')}</select>
 </details>`,
@@ -4979,29 +5044,32 @@ const names=['周一','周二','周三','周四','周五','周六','周日'];ret
 function renderBackup(){if(!$('smtp_summary'))return;const d=smtpData||{},n=nasData||{};
 const row=(k,v)=>`<div style="display:grid;grid-template-columns:132px 1fr;gap:4px 12px;padding:3px 0"><span style="color:var(--muted)">${k}</span><span>${v}</span></div>`;
 const both=d.backup_enabled&&n.enabled;
+const _nasConfigured=!!(n.url&&n.user&&n.has_password);
 $('smtp_summary').innerHTML=
-row('邮箱备份',d.backup_enabled?'<b style="color:#16a34a">● 已开启</b>':'<span style="color:var(--muted)">○ 未开启</span>')+
-row('NAS 备份',n.enabled?(n.usable?'<b style="color:#16a34a">● 已开启 · 测试通过</b>':'<b style="color:#b45309">● 已勾选 · 待测试通过才可用</b>'):'<span style="color:var(--muted)">○ 未开启</span>')+
+row('邮箱周汇报/异常',d.configured?(d.enabled===false?'<span style="color:var(--muted)">○ 未开启</span>':'<b style="color:#16a34a">● 已开启</b>'):'<span style="color:var(--muted)">○ 尚未配置邮箱</span>')+
+row('邮箱备份',!d.configured?'<span style="color:var(--muted)">○ 尚未配置邮箱</span>':(d.backup_enabled?'<b style="color:#16a34a">● 已开启</b>':'<span style="color:var(--muted)">○ 未开启</span>'))+
+row('NAS 备份',n.enabled?(n.usable?'<b style="color:#16a34a">● 已开启 · 测试通过</b>':'<b style="color:#b45309">● 已勾选 · 待测试通过才可用</b>'):(_nasConfigured?'<span style="color:var(--muted)">○ 未开启</span>':'<span style="color:var(--muted)">○ 未开启 · 尚未配置</span>'))+
 row('备份周期',`<b>${backupScheduleText()}</b>（周汇报与内置备份同一周期）`)+row('备份范围',n.backup_scope==='xbel'?'仅 xbel 书签（只有书签与文件夹）':'全备整包 zip（书签+备注/星标/评分+软件数据）')+
 (both?row('两端都备份','⚠️ 邮箱附件和 NAS 各存一份，确认是否需要；不会自动取消任一'):'')+
-row('邮箱周汇报/异常',d.configured?(d.enabled===false?'<span style="color:var(--muted)">○ 未开启</span>':'<b style="color:#16a34a">● 已开启</b>'):'尚未配置邮箱')+
 row('上次周汇报',esc(smtpWeeklyText(d).replace('上次周汇报：','')))+
 row('上次测试邮件',esc(smtpTestText(d).replace('上次测试邮件：','')))+
-row('NAS 上次备份',n.last_error?`<span style="color:#dc2626">失败：${esc(n.last_error)}</span>`:`成功：${esc(backupTimeText(n.last_success_at))}`)+
-row('NAS 测试',n.last_test_at?(n.last_test_ok?`✅ 成功（${esc(backupTimeText(n.last_test_at))}）`:`<span style="color:#dc2626">❌ ${esc(n.last_test_error||'失败')}</span>`):'未测试');
+row('NAS 上次备份',n.last_error?`<span style="color:#dc2626">失败：${esc(n.last_error)}</span>`:(n.last_success_at?`成功：${esc(backupTimeText(n.last_success_at))}`:'<span style="color:var(--muted)">尚未备份</span>'))+
+row('NAS 测试',n.last_test_at?(n.last_test_ok?`✅ 成功（${esc(backupTimeText(n.last_test_at))}）`:`<span style="color:#dc2626">❌ ${esc(n.last_test_error||'失败')}</span>`):'<span style="color:var(--muted)">未测试</span>');
 const sch=n.backup_schedule||d.backup_schedule||{weekday:4,time:'20:00'};
 if($('backup_weekday'))$('backup_weekday').value=String(sch.weekday??4);
 if($('backup_time'))$('backup_time').value=sch.time||'20:00';
 document.querySelectorAll('input[name="backup_scope"]').forEach(el=>el.checked=el.value===(n.backup_scope||'full'));
 toggleNasForm();
-$('smtp_state').textContent=d.configured?'授权码已保存，不回显':'';
+$('smtp_state').textContent=d.configured?'授权码已保存，不回显':'';['smtp_test_btn','weekly_now_btn'].forEach(id=>{const b=$(id);if(b){b.disabled=!d.configured;b.title=d.configured?'':'尚未配置邮箱，先填完整并保存'}});
 if($('nas_state'))$('nas_state').textContent=n.has_password?'NAS 密码已保存，不回显':''}
 function nasMissing(){const m=[];if(!$('nas_url')||!$('nas_url').value.trim())m.push('NAS WebDAV 地址');if(!$('nas_user')||!$('nas_user').value.trim())m.push('NAS 账号');if((!$('nas_pw')||!$('nas_pw').value)&&!(nasData&&nasData.has_password))m.push('NAS 密码');return m}
-function toggleNasForm(){const en=$('nas_enabled');if(en&&en.checked){const m=nasMissing();if(m.length){en.checked=false;toast('NAS 备份还不能启用，缺：'+m.join('、')+'。填完整后再勾选，测试通过才算可用',true)}}
+function toggleNasForm(){const en=$('nas_enabled');if(en&&en.checked){const m=nasMissing();if(m.length){en.checked=false;toast('NAS 尚未配置完整，缺：'+m.join('、')+'。填完整后再勾选，测试通过才算可用')}}
 const bh=$('both_backup_hint');
 if(bh)bh.style.display=($('email_backup_enabled')&&$('email_backup_enabled').checked&&$('nas_enabled')&&$('nas_enabled').checked)?'':'none';
 const warn=$('nas_http_warn');
-if(warn)warn.style.display=($('nas_url')&&/^http:\/\//i.test($('nas_url').value.trim()))?'':'none'}
+if(warn)warn.style.display=($('nas_url')&&/^http:\/\//i.test($('nas_url').value.trim()))?'':'none';
+const nb=$('nas_now_btn');if(nb){const ready=!!(nasData&&nasData.usable)&&!nasMissing().length;
+nb.disabled=!ready;nb.title=ready?'立即把当前书签数据备份到 NAS':'尚未配置完整或未测试通过，先填完整并点「测试连接」'}}
 async function loadSmtp(keepOpen){try{const [sd,nd]=await Promise.all([
 fetch('/api/smtp').then(r=>r.json()),fetch('/api/nas-backup').then(r=>r.json())]);
 if(!$('smtp_host'))return;smtpData=sd;nasData=nd;
@@ -5019,7 +5087,7 @@ password:$('smtp_pw').value,to:$('smtp_to').value,ssl:$('smtp_ssl').checked,
 enabled:$('mail_enabled')?$('mail_enabled').checked:true,
 backup_enabled:$('email_backup_enabled')?$('email_backup_enabled').checked:false})});
 const d=await r.json().catch(()=>({}));if(r.ok){toast('邮箱测试通过，配置已保存');$('smtp_pw').value='';loadSmtp(true)}else toast(d.error||'保存失败',true)}
-async function saveNas(showToast=true,keepOpen=false){if($('nas_enabled')&&$('nas_enabled').checked){const m=nasMissing();if(m.length){$('nas_enabled').checked=false;toast('NAS 备份还不能启用，缺：'+m.join('、')+'。填完整保存后，再点测试连接，测试通过才算可用',true);toggleNasForm();return false}}
+async function saveNas(showToast=true,keepOpen=false){if($('nas_enabled')&&$('nas_enabled').checked){const m=nasMissing();if(m.length){$('nas_enabled').checked=false;toast('NAS 尚未配置完整，缺：'+m.join('、')+'。填完整保存后，再点测试连接，测试通过才算可用');toggleNasForm();return false}}
 toast('正在测试 NAS 配置…');const r=await fetch('/api/nas-backup',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({url:$('nas_url').value,user:$('nas_user').value,
 password:$('nas_pw').value,retention:+$('nas_retention').value||12,
@@ -5121,8 +5189,8 @@ ${privateUnlocked?`<div class="viewcard"><h4>🪐 修改神秘星球密码</h4>
 <div><label style="display:flex;gap:8px;align-items:center;margin-top:34px"><input type="checkbox" id="smtp_ssl" checked style="width:auto"> SSL（465 端口选这个）</label></div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
 <button class="primary" onclick="saveSmtp()">保存邮箱配置</button>
-<button onclick="testSmtp()">发送测试邮件</button>
-<button onclick="weeklyNow()">立即发一次周汇报</button>
+<button id="smtp_test_btn" onclick="testSmtp()">发送测试邮件</button>
+<button id="weekly_now_btn" onclick="weeklyNow()">立即发一次周汇报</button>
 <span id="smtp_state" class="cnt" style="margin-left:8px"></span></div></details>
 <details style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px">
 <summary style="cursor:pointer;font-weight:650">🗄️ NAS 备份配置</summary>
@@ -5131,13 +5199,13 @@ ${privateUnlocked?`<div class="viewcard"><h4>🪐 修改神秘星球密码</h4>
 <span id="both_backup_hint" style="display:none;color:#b45309;font-size:13px">⚠️ 两端都备份：邮箱附件和 NAS 各存一份，确认是否需要</span>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
 <div style="grid-column:span 2"><label>NAS WebDAV 地址（备份目录，先在 NAS 上建好）</label><input id="nas_url" placeholder="https://nas.example.com:5006/backup/markway/" oninput="toggleNasForm()"></div>
-<div><label>NAS 账号（建议专用备份账号）</label><input id="nas_user" placeholder="backup-user"></div>
-<div><label>NAS 密码</label><input id="nas_pw" type="password" placeholder="已保存则留空不改"></div>
+<div><label>NAS 账号（建议专用备份账号）</label><input id="nas_user" placeholder="backup-user" oninput="toggleNasForm()"></div>
+<div><label>NAS 密码</label><input id="nas_pw" type="password" placeholder="已保存则留空不改" oninput="toggleNasForm()"></div>
 <div><label>保留份数（1–52）</label><input id="nas_retention" type="number" min="1" max="52" value="12"></div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
 <button class="primary" onclick="saveNas()">保存 NAS 配置</button>
 <button onclick="testNas()">测试连接</button>
-<button onclick="nasBackupNow()">立即备份到 NAS</button>
+<button id="nas_now_btn" onclick="nasBackupNow()">立即备份到 NAS</button>
 <span id="nas_state" class="cnt" style="margin-left:8px"></span></div>
 <p id="nas_http_warn" style="display:none;color:#dc2626;font-size:13px;margin:10px 0 0">⚠️ http 地址会明文传输密码和书签，只适合内网 / Tailscale 组网；公网请用 https。</p>
 <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0">按备份范围自动备份（全备整包或仅 xbel；都不含单独隔离保存的数据与密钥配置），明文存 NAS、靠账号权限保护。服务器要能访问到 NAS（公网入口或组网），先点「测试连接」确认。</p>
@@ -5174,7 +5242,7 @@ ${privateUnlocked?`<button onclick="openGuide('神秘星球与回收站？',guid
 <button onclick="openGuide('每日一言与英文学习？',guideHtml('daily'))">每日一言与英文学习？</button>
 <button onclick="openGuide('手动双端检测与令牌？',guideHtml('dual'))">手动双端检测与令牌？</button>
 <button onclick="openGuide('快捷键与整理技巧',guideHtml('keys'))">快捷键与整理技巧</button>
-</div></div></div><nav class="setnav">${[['account','账号与安全'],['display','显示偏好'],['data','数据与记录'],['tools','工具与插件'],['guide','使用说明']].map(([k,t])=>`<button data-sec="${k}" onclick="setNavGo('${k}')">${t}</button>`).join('')}</nav></div>`;
+</div></div><div class="setgroup" id="set-sec-about"><h3>ℹ️ 关于</h3><p>书途同归 Markway __MARKWAY_VERSION__</p></div></div><nav class="setnav">${[['account','账号与安全'],['display','显示偏好'],['data','数据与记录'],['tools','工具与插件'],['guide','使用说明'],['about','关于']].map(([k,t])=>`<button data-sec="${k}" onclick="setNavGo('${k}')">${t}</button>`).join('')}</nav></div>`;
 initSetSpy();
 fetch('/api/session-info').then(r=>r.json()).then(d=>{const el=$('sess_info');if(!el)return;
 const mins=Math.max(0,Math.round((d.remaining||0)/60));
@@ -5378,9 +5446,9 @@ menu.innerHTML=pickableFolders().map(f=>`<div class="mvitem ${f.id===cur?'on':''
 const sel=folders().find(f=>f.id===cur);
 $('moveLabel').textContent='📁 移动到…'}
 function chooseMoveTarget(id){$('moveTarget').value=id;hideMoveMenu();batchMove()}
-function toggleMoveMenu(ev){ev.stopPropagation();renderMoveMenu();$('moveMenu').classList.toggle('show')}
+function toggleMoveMenu(ev){ev.stopPropagation();const m0=$('moveMenu');if(m0.parentElement!==document.body)document.body.appendChild(m0);renderMoveMenu();const m=$('moveMenu'),b=$('moveBtn');const show=!m.classList.contains('show');m.classList.toggle('show',show);if(show){const r=b.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.left,innerWidth-288))+'px';m.style.bottom=(innerHeight-r.top+8)+'px'}}
 function hideMoveMenu(){const m=$('moveMenu');if(m)m.classList.remove('show')}
-document.addEventListener('click',e=>{if(!e.target.closest('.movewrap'))hideMoveMenu()});
+document.addEventListener('click',e=>{if(!e.target.closest('.movewrap')&&!e.target.closest('#moveMenu'))hideMoveMenu()});addEventListener('resize',hideMoveMenu);
 
 // ===== 侧边栏折叠后悬停左边缘预览，点箭头固定展开 =====
 let _previewTimer=null,_previewHide=null;
@@ -5652,6 +5720,8 @@ load();
 if os.environ.get('BM_SOFTWARE_ENABLED', '1').strip().lower() in ('0', 'false', 'off', 'no'):
     APP_PAGE = APP_PAGE.replace('<button onclick="location.href=\'/software\'" title="软件收藏">🧩 软件</button>', '')
     APP_PAGE = re.sub(r'<button data-panel="software"[^>]*>.*?</button>', '', APP_PAGE, count=1)
+from markway.config import VERSION as _MW_VERSION
+APP_PAGE = APP_PAGE.replace('__MARKWAY_VERSION__', 'v' + _MW_VERSION)
 APP_ETAG = '"' + hashlib.sha256(APP_PAGE.encode()).hexdigest()[:32] + '"'
 
 __all__ = ['LOGIN_PAGE', 'QUICK_ADD_PAGE', 'APP_PAGE', 'APP_ETAG']

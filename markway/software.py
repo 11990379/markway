@@ -385,7 +385,7 @@ __all__ = ['SOFTWARE_FILE', 'load_software', 'save_software', 'software_action',
 # 页面配色与主站同源：六套主题变量与 templates.py APP_PAGE 完全一致，
 # 读同一 localStorage.bm_theme，切换主题同步；不自创配色。
 SOFTWARE_PAGE = r"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icon.svg?v=teal1" type="image/svg+xml"><title>软件收藏 · Markway</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icon.svg?v=teal2" type="image/svg+xml"><title>软件收藏 · Markway</title>
 <script>try{var _t=localStorage.bm_theme;if(_t==='graphite'){_t='mist';try{localStorage.bm_theme='mist'}catch(e){}}if(_t==='auto'){if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}else if(['dark','sepia','mist','forest','clay'].includes(_t))document.documentElement.dataset.theme=_t;
 var _f=localStorage.bm_font;if(['small','large'].includes(_f))document.documentElement.dataset.font=_f}catch(e){}</script>
 <style>

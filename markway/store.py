@@ -54,7 +54,28 @@ def render_xbel(children, highest):
     lines.append('</xbel>')
     return ('\n'.join(lines) + '\n').encode('utf-8')
 
+def ensure_data_file():
+    """数据文件不存在时（新部署/演示站每日重置后）自动生成初始书签：
+    有 starter.json 用其分类与书签，否则只建「先收着」。ID 分配与演示种子一致。"""
+    if os.path.exists(DATA_FILE): return
+    children = [{'id': '1', 'title': '📥 先收着', 'type': 'folder', 'children': []}]
+    nid = 1
+    try:
+        cats = json.loads(open(STARTER_FILE, encoding='utf-8').read())
+    except Exception:
+        cats = {}
+    for cat, items in cats.items():
+        nid += 1
+        folder = {'id': str(nid), 'title': cat, 'type': 'folder', 'children': []}
+        for title, url in items:
+            nid += 1
+            folder['children'].append({'id': str(nid), 'title': title, 'type': 'bookmark', 'url': url})
+        children.append(folder)
+    os.makedirs(os.path.dirname(DATA_FILE) or '.', exist_ok=True)
+    with open(DATA_FILE, 'wb') as f: f.write(render_xbel(children, nid))
+
 def read_state():
+    ensure_data_file()
     with open(DATA_FILE, 'rb') as f: raw = f.read()
     children, highest = parse_xbel(raw)
     return raw, hashlib.sha256(raw).hexdigest(), children, highest
@@ -167,4 +188,4 @@ def save_meta(m):
 
 
 
-__all__ = ['parse_xbel', 'render_xbel', 'read_state', 'BACKUP_INDEX', 'load_backup_index', 'save_backup_index', 'backup_stamp_at', 'prune_backups', 'make_backup', 'count_xbel_bookmarks', 'write_state', 'load_statuses', 'load_meta', 'META_SAVE_LOCK', 'save_meta']
+__all__ = ['parse_xbel', 'render_xbel', 'ensure_data_file', 'read_state', 'BACKUP_INDEX', 'load_backup_index', 'save_backup_index', 'backup_stamp_at', 'prune_backups', 'make_backup', 'count_xbel_bookmarks', 'write_state', 'load_statuses', 'load_meta', 'META_SAVE_LOCK', 'save_meta']
