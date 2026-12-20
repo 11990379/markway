@@ -532,7 +532,7 @@ body.rocket-shake{animation:rocketShake .55s linear}
 .hmpreview{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;grid-auto-flow:dense;grid-auto-rows:2px;align-items:stretch;background:var(--hover);border:1px dashed var(--border);border-radius:12px;padding:10px;margin:8px 0 6px;min-height:44px;transition:border-color .15s ease}
 .hmpreview.drag-active{border-color:var(--accent);border-style:solid}
 .hmempty-note{font-size:12px;color:var(--muted);margin:0 2px 12px;line-height:1.6}
-.hmtile{background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:6px 8px;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1.35;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;position:relative;transition:transform .18s cubic-bezier(.2,.8,.25,1),box-shadow .18s ease,border-color .15s ease,opacity .15s ease}
+.hmtile{background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:6px 8px;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1.35;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;position:relative;transition:transform .18s cubic-bezier(.2,.8,.25,1),box-shadow .18s ease,border-color .15s ease,opacity .15s ease}
 .hmtile:hover{border-color:var(--accent)}
 .hmtile:active{cursor:grabbing}
 .hmtile.lg{grid-column:span 2;border-color:var(--accent);background:var(--accent-soft);font-weight:650}
@@ -1327,6 +1327,7 @@ body.readonly #bottomnav button[data-panel=settings],body.readonly #bottomnav bu
 @media(max-width:760px){.dashcard.size-lg[data-mod=weather_today] .wx-metrics{display:none}.dashcard.size-lg[data-mod=weather_today] .wx-chips{display:flex}}
 /* 首页模块弹窗拖动 */
 .hm_row{transition:box-shadow .15s ease,border-color .15s ease,opacity .15s ease;cursor:grab}
+.hm_row>button{flex:none}.hm-title{white-space:pre-line;line-height:1.35;min-width:0;overflow-wrap:anywhere}
 .hm_row:hover{border-color:var(--accent)}
 .hm_row.dragging{opacity:.5;box-shadow:0 8px 22px rgba(0,0,0,.18);border-color:var(--accent)}
 .hm_row .hmgrip{cursor:grab;color:var(--faint);display:inline-flex;padding:6px 4px;margin:-6px 0}
@@ -1615,6 +1616,7 @@ input,select,textarea{font-size:16px}
 .folder{height:42px;min-height:42px}
 dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:88dvh;overflow-y:auto}
 .hm_move{display:inline-flex!important;min-width:36px;min-height:36px;align-items:center;justify-content:center;padding:4px}
+.hm_row{flex-wrap:wrap;row-gap:8px}.hm_row>label{flex:1 1 132px!important;min-width:124px}.hm-title{overflow-wrap:normal;word-break:keep-all}.hm_row>.hmsize:first-of-type{margin-left:auto}
 #ctxmenu div{min-height:42px}
 /* 手机文件夹列表简化：标题/数量/返回清楚，筛选排序一行，批量不常驻，卡片紧凑行 */
 #banner .checkline{display:none}
@@ -2435,10 +2437,8 @@ document.addEventListener('click',hideStatusTip,true);
 const HOME_MODULES=[
 {id:'frequent',title:'📈 最常打开',view:'frequent'},
 {id:'starred',title:'⭐ 星标收藏',view:'starred'},
-{id:'recent_open',title:'🕐 最近打开',view:'recent_open'},
-{id:'recent_add',title:'🆕 最近添加',view:'recent_add'},
-{id:'never_opened',title:'💤 从未打开',view:'never_opened'},
-{id:'random',title:'🎲 随机翻旧账',view:'random'},
+{id:'recent',title:'🕐 最近打开\n🆕 最近添加',view:null,group:'recent'},
+{id:'discover',title:'💤 从未打开\n🎲 随机翻旧账',view:null,group:'discover'},
 {id:'todo',title:'📌 待处理',view:null},
 {id:'domains',title:'🌐 按域名',view:null},
 {id:'stickies',title:'📝 便签',view:null},
@@ -2449,13 +2449,14 @@ const HOME_MODULES=[
 {id:'checklist',title:'✅ 待办',view:null},
 {id:'countdown',title:'⏳ 倒计时',view:null},
 {id:'hotlist',title:'🔥 热榜',view:null}];
-/* 同类列表卡合并：组内两个都勾选时首页只出一张卡、左上角切换看哪个；
-   只勾一个就单独显示（想分开两张就取消勾一个）。最常打开已有范围切换、星标是精选，不合并 */
-const HOME_GROUPS=[{id:'recent',label:'🕐 最近打开 / 🆕 最近添加',members:['recent_open','recent_add']},
-{id:'discover',label:'💤 从未打开 / 🎲 随机翻旧账',members:['never_opened','random']}];
+/* 同类列表卡在首页模块里就是一个组合选项：一张卡、顶部切换看哪一页。
+   设置标签分两行写全名，避免横向超行；卡片切换按钮仍用完整名称。 */
+const HOME_GROUPS=[{id:'recent',label:'🕐 最近打开\n🆕 最近添加',members:['recent_open','recent_add'],defaultTab:'recent_add'},
+{id:'discover',label:'💤 从未打开\n🎲 随机翻旧账',members:['never_opened','random'],defaultTab:'never_opened'}];
+const HOME_MEMBER_TITLES={recent_open:'🕐 最近打开',recent_add:'🆕 最近添加',never_opened:'💤 从未打开',random:'🎲 随机翻旧账'};
 function homeTabs(){try{const v=JSON.parse(localStorage.bm_home_tabs||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
 /* 合并卡整张共用一个展开/收起状态：两边各记各的会串（这边收起、切过去那边还展开着，高度也跳） */
-function homeGroupOf(id){return HOME_GROUPS.find(g=>g.members.includes(id))}
+function homeGroupOf(id){return HOME_GROUPS.find(g=>g.id===id||g.members.includes(id))}
 function setGroupExpanded(g,on){const set=expandedMods();g.members.forEach(id=>on?set.add(id):set.delete(id));
 localStorage.bm_home_expanded=JSON.stringify([...set])}
 function setHomeTab(gid,mid){const v=homeTabs();const prev=v[gid];v[gid]=mid;localStorage.bm_home_tabs=JSON.stringify(v);
@@ -2465,25 +2466,40 @@ window._expPin=window._expPin||{};if(isExpanded(mid)&&window._expPin[from])windo
 else if(!isExpanded(mid))delete window._expPin[mid]}}catch(e){}
 try{const s=mobOpen();s.add(mid);localStorage.bm_mob_open=JSON.stringify([...s])}catch(e){}
 renderDashKeep([mid])}
-function modTabsHtml(g,enabled,active){return `<span class="modtabs" role="tablist" aria-label="切换显示">${enabled.map(id=>{const mm=HOME_MODULES.find(x=>x.id===id);
-return `<button type="button" role="tab" aria-selected="${id===active}" class="${id===active?'on':''}" onclick="setHomeTab('${g.id}','${id}')">${mm?mm.title:id}</button>`}).join('')}</span>`}
+function modTabsHtml(g,active){return `<span class="modtabs" role="tablist" aria-label="切换显示">${g.members.map(id=>
+`<button type="button" role="tab" aria-selected="${id===active}" class="${id===active?'on':''}" onclick="setHomeTab('${g.id}','${id}')">${HOME_MEMBER_TITLES[id]||id}</button>`).join('')}</span>`}
 function customCards(){return Array.isArray(meta.custom_cards)?meta.custom_cards:[]}
 function allHomeModules(){return [...HOME_MODULES,...customCards().map(c=>({id:'custom:'+c.id,title:'🧩 '+c.name,view:null,custom:c}))]}
+function migrateHomeGroupPrefs(oldIds){try{
+const tabs=homeTabs();let tabsChanged=false;
+const sizes=homeSizes(),cols=homeCols();let sizesChanged=false,colsChanged=false;
+HOME_GROUPS.forEach(g=>{const ordered=oldIds.filter(id=>g.members.includes(id));if(!ordered.length)return;
+const effective=ordered[0];
+if(!(g.id in sizes)){sizes[g.id]=effective==='random'?'sm':modSize(effective);sizesChanged=true} /* 旧随机单卡固定小卡，残留大卡值不算实际效果 */
+if(!(g.id in cols)){cols[g.id]=modCols(effective);colsChanged=true}
+if(!g.members.includes(tabs[g.id])){tabs[g.id]=ordered.length===1?ordered[0]:effective;tabsChanged=true}});
+if(tabsChanged)localStorage.bm_home_tabs=JSON.stringify(tabs);
+if(sizesChanged)localStorage.bm_home_sizes=JSON.stringify(sizes);
+if(colsChanged)localStorage.bm_home_cols=JSON.stringify(cols)}catch(e){}}
 function homeModules(){try{const v=JSON.parse(localStorage.bm_home_modules||'null');
-if(Array.isArray(v)){let ids=[];
+if(Array.isArray(v)){let ids=[];const seenGroups=new Set();
 for(const id of v){if(id==='ranking'){if(!ids.includes('frequent')&&!v.includes('frequent'))ids.push('frequent')}
 else if(id==='weather')ids.push('weather_today','weather_forecast');
-else if(HOME_MODULES.some(m=>m.id===id)||id.startsWith('custom:'))ids.push(id)}
+else{const g=homeGroupOf(id);
+if(g){if(!seenGroups.has(g.id)){seenGroups.add(g.id);ids.push(g.id)}}
+else if(HOME_MODULES.some(m=>m.id===id)||(typeof id==='string'&&id.startsWith('custom:')))ids.push(id)}}
 ids=[...new Set(ids)];
 if(!localStorage.bm_home_v2){localStorage.bm_home_v2='1';if(!ids.includes('stickies'))ids.push('stickies')}
 if(!localStorage.bm_monthcal1){localStorage.bm_monthcal1='1';const ci=ids.indexOf('calendar');if(ci>=0&&!ids.includes('monthcal'))ids.splice(ci+1,0,'monthcal')}
+migrateHomeGroupPrefs(v);
 if(JSON.stringify(ids)!==JSON.stringify(v))localStorage.bm_home_modules=JSON.stringify(ids);
 return ids}}catch(e){}
-return ['frequent','recent_add','todo','starred','stickies']}
+try{const tabs=homeTabs();if(!HOME_GROUPS[0].members.includes(tabs.recent)){tabs.recent='recent_add';localStorage.bm_home_tabs=JSON.stringify(tabs)}}catch(e){}
+return ['frequent','recent','todo','starred','stickies']}
 const HOME_SIZE_DEFAULT={weather_today:'lg'}; /* 最常打开默认小卡，可在首页模块里改大卡 */
 // 按小组件调研定档：大小只在能多一层信息时才可选；内容固定/拉宽无增益的模块固定小卡
-// 随机(固定5条)/待处理(几行)/按域名(chips换行)/近日预报(7天单列) 拉宽只是拉伸，故固定
-const HOME_SIZE_FIXED={random:'sm',todo:'sm',domains:'sm',weather_forecast:'sm'};
+// 待处理(几行)/按域名(chips换行)/近日预报(7天单列) 拉宽只是拉伸，故固定；合并卡默认10条，可选大小
+const HOME_SIZE_FIXED={todo:'sm',domains:'sm',weather_forecast:'sm'};
 function homeSizes(){try{if(!localStorage.bm_freq_small1){localStorage.bm_freq_small1='1';
 const vf=JSON.parse(localStorage.bm_home_sizes||'{}');if(vf&&typeof vf==='object'&&vf.frequent==='lg'){delete vf.frequent;localStorage.bm_home_sizes=JSON.stringify(vf)}}
 if(!localStorage.bm_hl_small1){localStorage.bm_hl_small1='1';
@@ -2492,18 +2508,18 @@ const v=JSON.parse(localStorage.bm_home_sizes||'{}');return v&&typeof v==='objec
 function modSize(id){if(HOME_SIZE_FIXED[id])return HOME_SIZE_FIXED[id];const v=homeSizes()[id];return v==='lg'||v==='sm'?v:(HOME_SIZE_DEFAULT[id]||'sm')}
 /* 书签列表型模块可单排/双排（⚙首页模块里选，持久化）；默认保持现状：最常打开双排、其余单排。
    天气/黄历/月历/便签/热榜/待办清单/倒计时等非书签列表不加此选项 */
-const HOME_COLS_MODS=new Set(['frequent','recent_open','recent_add','starred','never_opened','random','todo']);
+const HOME_COLS_MODS=new Set(['frequent','recent','discover','starred','todo']);
 function isColsMod(id){return HOME_COLS_MODS.has(id)||String(id).startsWith('custom:')}
 function homeCols(){try{const v=JSON.parse(localStorage.bm_home_cols||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
 function modCols(id){const v=homeCols()[id];return v===1||v===2?v:(id==='frequent'?2:1)}
 function openHomeCustomize(){const cur=homeModules(),curSet=new Set(cur);
 const ALLMOD=allHomeModules();const ordered=[...cur.map(id=>ALLMOD.find(m=>m.id===id)).filter(Boolean),...ALLMOD.filter(m=>!curSet.has(m.id))];
-showDlg('🏠 自定义首页模块',`<p style="font-size:13px;color:var(--muted);line-height:1.7;margin:2px 0 4px">勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号顺序自动填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到下方隐藏区松开即隐藏。${helpBtn('首页模块','<b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近/星标/随机/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效、本机记住。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，下方开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开+最近添加」「从未打开+随机翻旧账」两个都勾选时，首页自动合并成一张卡，左上角切换看哪个（记住上次看的）；只勾一个就单独显示。')}</p>
+showDlg('🏠 自定义首页模块',`<p style="font-size:13px;color:var(--muted);line-height:1.7;margin:2px 0 4px">勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号顺序自动填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到下方隐藏区松开即隐藏。${helpBtn('首页模块','<b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效、本机记住。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，下方开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。')}</p>
 <div class="hmpreview" id="hmPreview"></div><div class="hmhidezone" id="hmHideZone">🙈 拖到这里松开，隐藏此模块（不删数据，下方开关可重新打开）</div><div class="hmempty-note" id="hmEmptyNote"></div>
 <p style="margin:2px 0 10px"><button type="button" onclick="closeDlg().then(()=>editCustomCard())">＋ 新建自定义卡片（名称+选书签/文件夹）</button></p>
 <div id="hmList">${ordered.map(m=>`<div class="hm_row" draggable="true" data-id="${m.id}" style="display:flex;gap:9px;align-items:center;font-size:15px;margin:6px 0;padding:5px 8px;border:1px solid var(--border);border-radius:9px;background:var(--card)">
 <span class="hmgrip" title="拖动排序">${ICO_GRIP}</span>
-<label style="flex:1;display:flex;gap:9px;align-items:center;cursor:pointer;min-width:0"><input type="checkbox" class="hm_mod" value="${m.id}" ${curSet.has(m.id)?'checked':''} style="width:auto"> ${m.title}</label><button type="button" class="hm_move" data-dir="-1" title="上移">↑</button><button type="button" class="hm_move" data-dir="1" title="下移">↓</button>${HOME_SIZE_FIXED[m.id]?`<span class="hmsize" data-size="sm"><span class="fixed-note" title="内容固定，拉宽无增益">固定小卡</span></span>`:`<span class="hmsize" data-size="${modSize(m.id)}"><button type="button" data-v="sm" class="${modSize(m.id)==='sm'?'on':''}">小</button><button type="button" data-v="lg" class="${modSize(m.id)==='lg'?'on':''}">大</button></span>`}${isColsMod(m.id)?`<span class="hmcols hmsize" data-cols="${modCols(m.id)}" title="条目排几列"><button type="button" data-v="1" class="${modCols(m.id)===1?'on':''}">单排</button><button type="button" data-v="2" class="${modCols(m.id)===2?'on':''}">双排</button></span>`:''}</div>`).join('')}</div>`,
+<label style="flex:1;display:flex;gap:9px;align-items:center;cursor:pointer;min-width:0"><input type="checkbox" class="hm_mod" value="${m.id}" ${curSet.has(m.id)?'checked':''} style="width:auto"> <span class="hm-title">${m.title}</span></label><button type="button" class="hm_move" data-dir="-1" title="上移">↑</button><button type="button" class="hm_move" data-dir="1" title="下移">↓</button>${HOME_SIZE_FIXED[m.id]?`<span class="hmsize" data-size="sm"><span class="fixed-note" title="内容固定，拉宽无增益">固定小卡</span></span>`:`<span class="hmsize" data-size="${modSize(m.id)}"><button type="button" data-v="sm" class="${modSize(m.id)==='sm'?'on':''}">小</button><button type="button" data-v="lg" class="${modSize(m.id)==='lg'?'on':''}">大</button></span>`}${isColsMod(m.id)?`<span class="hmcols hmsize" data-cols="${modCols(m.id)}" title="条目排几列"><button type="button" data-v="1" class="${modCols(m.id)===1?'on':''}">单排</button><button type="button" data-v="2" class="${modCols(m.id)===2?'on':''}">双排</button></span>`:''}</div>`).join('')}</div>`,
 async()=>{const rows=[...document.querySelectorAll('.hm_row')];const ids=rows.filter(r=>r.querySelector('.hm_mod').checked).map(r=>r.dataset.id);
 const sizes={},cols={};rows.forEach(r=>{sizes[r.dataset.id]=r.querySelector('.hmsize').dataset.size;
 const c=r.querySelector('.hmcols');if(c)cols[r.dataset.id]=+c.dataset.cols});
@@ -2512,8 +2528,8 @@ localStorage.bm_home_cols=JSON.stringify(cols);render();return true});
 document.querySelectorAll('.hmsize:not(.hmcols) button').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const w=b.parentNode;w.dataset.size=b.dataset.v;w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
 document.querySelectorAll('.hmcols button').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const w=b.parentNode;w.dataset.cols=b.dataset.v;w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPreview()});
 $('dlgOk').textContent='保存';
-const _hmHeights={},_hmRendered=new Set();document.querySelectorAll('.dashcard[data-mod]').forEach(c=>{_hmHeights[c.dataset.mod]=c.getBoundingClientRect().height;_hmRendered.add(c.dataset.mod)});const _hmCur=new Set(cur);
-const _hmEst={frequent:380,weather_forecast:300,weather_today:260,calendar:300,monthcal:340,stickies:160,todo:200,starred:300,domains:180,recent_open:300,recent_add:300,never_open:240,random:240,hotlist:300,countdown:160};
+const _hmHeights={},_hmRendered=new Set();document.querySelectorAll('.dashcard[data-mod]').forEach(c=>{const h=c.getBoundingClientRect().height;_hmHeights[c.dataset.mod]=h;_hmRendered.add(c.dataset.mod);const g=homeGroupOf(c.dataset.mod);if(g){_hmHeights[g.id]=h;_hmRendered.add(g.id)}});const _hmCur=new Set(cur);
+const _hmEst={frequent:380,weather_forecast:300,weather_today:260,calendar:300,monthcal:340,stickies:160,todo:200,starred:300,domains:180,recent:430,discover:430,hotlist:300,countdown:160};
 const renderPreview=()=>{const pv=$('hmPreview');if(!pv)return;
 try{if(_hmD.active||_hmD.pid!==null)_hmCleanup();else _hmRemoveGhosts()}catch(_){}
 /* 与实际首页同算法模拟：实际列数 + dense packing + 按卡片真实高度(无实测用估值)缩放行跨度 */
@@ -2531,25 +2547,18 @@ const _alive=allBookmarks().filter(b=>!b.path.startsWith('回收站')&&!b.path.s
 const _domCnt={};_alive.forEach(b=>{const d=domainOf(b.url).replace(/^www\./,'');if(d)_domCnt[d]=(_domCnt[d]||0)+1});
 const _dataEmpty=id=>id==='starred'?!_alive.some(b=>noteOf(b).starred)
 :id==='domains'?!Object.values(_domCnt).some(n=>n>=2):null;
-/* 合并组两个都勾：预览只出一块瓷砖（与首页一张卡一致），空判定看组内任一渲染出即可 */
-const _checkedIds=new Set(_checked.map(r=>r.dataset.id));
-const _mergedSkip=new Set(),_mergedFirst={};
-HOME_GROUPS.forEach(g=>{const en=g.members.filter(id=>_checkedIds.has(id));if(en.length<2)return;
-const first=_checked.find(r=>en.includes(r.dataset.id));
-if(first){_mergedFirst[first.dataset.id]=g;en.forEach(id=>{if(id!==first.dataset.id)_mergedSkip.add(id)})}});
+/* 组合选项本身就是一张卡：预览只出一块瓷砖，空判定看组合卡是否已渲染 */
 const _isEmpty=r=>{const de=_dataEmpty(r.dataset.id);if(de!==null)return de;
-const g=_mergedFirst[r.dataset.id];
-if(g)return !!dg&&g.members.every(id=>_hmCur.has(id)&&!_hmRendered.has(id));
 return !!dg&&_hmCur.has(r.dataset.id)&&!_hmRendered.has(r.dataset.id)};
-const _emptyRows=_checked.filter(r=>!_mergedSkip.has(r.dataset.id)).filter(_isEmpty);
+const _emptyRows=_checked.filter(_isEmpty);
 const _emptyWhy=id=>id==='starred'?'暂无星标书签，星标后自动出现':id==='domains'?'暂无同域名 2 条以上的站点，收藏多了自动出现':'暂无内容，有内容后自动出现';
-const _note=$('hmEmptyNote');if(_note)_note.textContent=_emptyRows.length?'空模块（首页自动隐藏）：'+_emptyRows.map(r=>((allHomeModules().find(x=>x.id===r.dataset.id)||{}).title||r.dataset.id)+'（'+_emptyWhy(r.dataset.id)+'）').join('；'):'';
-const _shown=_checked.filter(r=>!_mergedSkip.has(r.dataset.id)).filter(r=>!_isEmpty(r)).map(r=>{
-const _mg=_mergedFirst[r.dataset.id];
-const m=_mg?{...(allHomeModules().find(x=>x.id===r.dataset.id)||{id:r.dataset.id}),title:_mg.label}
-:(allHomeModules().find(x=>x.id===r.dataset.id)||{id:r.dataset.id,title:r.dataset.id});
+const _note=$('hmEmptyNote');if(_note)_note.textContent=_emptyRows.length?'空模块（首页自动隐藏）：'+_emptyRows.map(r=>(((allHomeModules().find(x=>x.id===r.dataset.id)||{}).title||r.dataset.id).replace(/\n/g,' / '))+'（'+_emptyWhy(r.dataset.id)+'）').join('；'):'';
+const _shown=_checked.filter(r=>!_isEmpty(r)).map(r=>{
+const m=allHomeModules().find(x=>x.id===r.dataset.id)||{id:r.dataset.id,title:r.dataset.id};
 const sz=r.querySelector('.hmsize').dataset.size;
 let h=_hmHeights[m.id]||_hmEst[m.id]||280;
+const _colsEl=r.querySelector('.hmcols');
+if(!_hmHeights[m.id]&&homeGroupOf(m.id)&&(sz==='lg'||(_colsEl&&+_colsEl.dataset.cols===2)))h=260;
 const _row=document.querySelector(`.hm_row[data-id="${m.id}"]`);const _c=_row&&_row.querySelector('.hmcols');
 /* 预览里改了大小/单双排时实测高度已不对应，按列表重排的经验比例估新高度（保存回首页后以真实高度为准） */
 if(_hmHeights[m.id]){let dir=0;
@@ -2577,7 +2586,7 @@ const _hmRemoveGhosts=()=>document.querySelectorAll('.hm-drag-ghost').forEach(g=
 const _hideZoneOff=()=>{const hz=$('hmHideZone');if(hz){hz.classList.remove('show','over');
 hz.textContent='🙈 拖到这里松开，隐藏此模块（不删数据，下方开关可重新打开）'}};
 const _hmTileName=t=>{const c=t.cloneNode(true);
-c.querySelectorAll('.hmnum,.hmcolstag').forEach(x=>x.remove());return c.textContent.trim()};
+c.querySelectorAll('.hmnum,.hmcolstag').forEach(x=>x.remove());return c.textContent.trim().replace(/\s*\n\s*/g,' / ')};
 const _hmRenumber=pv=>{const tiles=[...pv.querySelectorAll('.hmtile:not(.hm-drag-ghost)')];
 tiles.forEach((t,i)=>{const n=t.querySelector('.hmnum');if(n)n.textContent=i+1});
 if(_hmD.ghost&&_hmD.tile){const gn=_hmD.ghost.querySelector('.hmnum');
@@ -3271,19 +3280,13 @@ return card(m,`<div class="domchips">${doms.map(([d,n])=>
 `<span onclick="pick('domain:${esc(d)}')">🌐 ${esc(d)} ${n}</span>`).join('')||'<div class="cnt">暂无</div>'}</div>`,
 expandBtn(m.id,allDoms.length,12))}};
 let mods=homeModules().map(id=>allHomeModules().find(m=>m.id===id)).filter(Boolean);
-if(window.innerWidth<=700){const pri={frequent:0,recent_open:1,recent_add:2,starred:3,todo:4,never_opened:5};
+if(window.innerWidth<=700){const pri={frequent:0,recent:1,starred:3,todo:4,discover:5};
 mods=mods.map((m,i)=>[m,i]).sort((a,b)=>((pri[a[0].id]??(a[0].custom?6:10+a[1]))-(pri[b[0].id]??(b[0].custom?6:10+b[1])))).map(x=>x[0])}
-const _groupOf={};HOME_GROUPS.forEach(g=>g.members.forEach(id=>_groupOf[id]=g));
-const _enabledIds=new Set(mods.map(m=>m.id));
-const _groupEnabled=g=>g.members.filter(id=>_enabledIds.has(id));
-const _seenGroups=new Set();
-const gridHtml=mods.map(m=>{const _g=_groupOf[m.id];
-if(_g&&_groupEnabled(_g).length>1){if(_seenGroups.has(_g.id))return'';_seenGroups.add(_g.id);
-const _en=_groupEnabled(_g),_saved=homeTabs()[_g.id];
-const _active=_en.includes(_saved)?_saved:_en[0];
-const _expNow=isExpanded(_active);if(_en.some(id=>isExpanded(id)!==_expNow))setGroupExpanded(_g,_expNow); /* 旧的各记各的状态以当前看的这边为准拉齐 */
-const _am=allHomeModules().find(x=>x.id===_active);
-const _mm={..._am,merged:true,_pinId:_en[0],title:modTabsHtml(_g,_en,_active)};
+const gridHtml=mods.map(m=>{const _g=m.group?HOME_GROUPS.find(g=>g.id===m.group):null;
+if(_g){const _saved=homeTabs()[_g.id];
+const _active=_g.members.includes(_saved)?_saved:_g.defaultTab;
+const _expNow=isExpanded(_active);if(_g.members.some(id=>isExpanded(id)!==_expNow))setGroupExpanded(_g,_expNow); /* 旧的各记各的状态以当前看的这边为准拉齐 */
+const _mm={id:_active,title:modTabsHtml(_g,_active),merged:true,_pinId:_g.id};
 const _html=builders[_active]?builders[_active](_mm):'';
 return _html||card(_mm,'<div class="modlist"><div class="cnt">暂无内容，切到另一边看看</div></div><div class="cnt" aria-hidden="true">&nbsp;</div>')}
 if(m.custom){const items=customCardItems(m.custom,alive);
@@ -3958,6 +3961,7 @@ function tcPending(){return window._tcCount||0}
 function dismissTc(){try{localStorage.bm_tc_dismissed_date=dlToday();localStorage.removeItem('bm_tc_dismissed')}catch(e){}renderBanner()}
 function fetchTcCount(){if(window._tcCount!==undefined||window._tcFetching||sceneMode)return;window._tcFetching=true;
 fetch('/api/title-clean/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{window._tcCount=d.count||0;window._tcFetching=false;renderBanner();const b=document.getElementById('tc_preview_btn');if(b){b.disabled=!window._tcCount;b.textContent=window._tcCount?'✂️ 标题精简预览（'+window._tcCount+' 条待确认）':'✂️ 标题精简预览（暂无待确认）'}}).catch(()=>{window._tcFetching=false;if(!window._tcRetry){window._tcRetry=true;setTimeout(fetchTcCount,3000)}})}
+function fmtTime(t){return t?new Date(t*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'未知'}
 function syncHeaderH(){const h=document.querySelector('header');if(h&&h.offsetHeight>20)document.documentElement.style.setProperty('--headerH',h.offsetHeight+'px')}
 addEventListener('resize',syncHeaderH);
 function renderBanner(){syncHeaderH();fetchTcCount();const pend=meta.pending_changes;const el=$('banner');
@@ -3994,7 +3998,7 @@ try{if(localStorage.bm_check_banner_dismissed===String(lc.at))return''}catch(e){
 const all=allBookmarks().filter(b=>!b.path.startsWith('重复副本'));
 const c={ok:0,dead:0,likely_dead:0,blocked:0,unreachable:0};
 all.forEach(b=>{const st=statuses[b.url];if(st in c)c[st]++});
-return `<div class="checkline brow"><span class="btext">🩺 链接检测 · 上次 ${fmt(lc.at)}：正常 <b>${c.ok}</b> · 失效 <b>${c.dead+c.likely_dead}</b> · 被拦截 <b>${c.blocked}</b> · 连不上 <b>${c.unreachable}</b></span><button onclick="pick('history')">检查记录</button><button title="关闭，下次检测后再提示" onclick="dismissCheckBanner(${lc.at})">✕</button></div>`})();
+return `<div class="checkline brow"><span class="btext">🩺 链接检测 · 上次 ${fmtTime(lc.at)}：正常 <b>${c.ok}</b> · 失效 <b>${c.dead+c.likely_dead}</b> · 被拦截 <b>${c.blocked}</b> · 连不上 <b>${c.unreachable}</b></span><button onclick="pick('history')">检查记录</button><button title="关闭，下次检测后再提示" onclick="dismissCheckBanner(${lc.at})">✕</button></div>`})();
 const _ps=pendSplit();const nd=_ps.nd,rc=_ps.rc,del=_ps.del;
 if(!nd.length&&!rc.length&&!del.length){
 el.innerHTML=[tcHtml,calHtml,remHtml,dupHtml].filter(Boolean).map(x=>'<div class="brow">'+x+'</div>').join('')+checkHtml;return}
