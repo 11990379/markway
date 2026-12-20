@@ -236,7 +236,7 @@ def _clean_item(p, base=None):
     if isinstance(tags, str):
         tags = [x.strip() for x in re.split(r'[,，、\s]+', tags) if x.strip()]
     it['tags'] = [str(x)[:20] for x in tags
-                  if str(x) not in ('待试', '正在用', '已淘汰')][:8]
+                  if str(x) not in ('待试', '正在用', '已弃用')][:8]
     if base and '自动收录' in (base.get('tags') or []) \
             and '自动收录' not in it['tags']:
         it['tags'].append('自动收录')
@@ -317,7 +317,7 @@ def software_action(p):
                 items[idx]['star'] = not items[idx].get('star')
             elif action == 'add_tag':
                 tag = str(p.get('tag') or '').strip()[:20]
-                if not tag or tag in ('自动收录', '待试', '正在用', '已淘汰'):
+                if not tag or tag in ('自动收录', '待试', '正在用', '已弃用'):
                     return 400, {'error': '标签无效'}
                 cur = items[idx].get('tags') or []
                 if tag not in cur:
@@ -327,7 +327,7 @@ def software_action(p):
                 items[idx]['manual_fields'] = sorted(mf)
             elif action == 'remove_tag':
                 tag = str(p.get('tag') or '').strip()[:20]
-                if not tag or tag in ('自动收录', '待试', '正在用', '已淘汰'):
+                if not tag or tag in ('自动收录', '待试', '正在用', '已弃用'):
                     return 400, {'error': '标签无效'}
                 items[idx]['tags'] = [t for t in (items[idx].get('tags') or []) if t != tag]
                 mf = set(items[idx].get('manual_fields') or []); mf.add('tags')
@@ -651,7 +651,7 @@ b.onclick=()=>{nasf=k;buildNasChips();render()};nfEl.appendChild(b)})}
 buildNasChips();
 const tfEl=$('tagFilter');
 function buildTagChips(){[...tfEl.querySelectorAll('button')].forEach(b=>b.remove());
-let counts={};DATA.forEach(d=>(d.tags||[]).forEach(t=>{if(!['自动收录','待试','正在用','已淘汰'].includes(t))counts[t]=(counts[t]||0)+1}));
+let counts={};DATA.forEach(d=>(d.tags||[]).forEach(t=>{if(!['自动收录','待试','正在用','已弃用'].includes(t))counts[t]=(counts[t]||0)+1}));
 let names=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,15);
 if(!names.includes('装机必备'))names.unshift('装机必备');else names=['装机必备',...names.filter(t=>t!=='装机必备')];
 ['全部',...names].forEach(t=>{
@@ -672,7 +672,7 @@ return es.slice(0,3).map(chip).join('')+
 `<span style="display:none">${es.slice(3).map(chip).join('')}</span>`}
 function isAuto(d){return (d.tags||[]).includes('自动收录')}
 function autoMark(d){return '<span class="automark">自动收录</span>'}
-function tags(d){return (d.tags||[]).filter(t=>!['自动收录','待试','正在用','已淘汰'].includes(t)).map(t=>`<span class="tag">${esc(t)}<button class="tagx" title="删标签" data-tag="${esc(t)}" onclick="removeTag('${d.id}',this.dataset.tag,this)">×</button></span>`).join('')+
+function tags(d){return (d.tags||[]).filter(t=>!['自动收录','待试','正在用','已弃用'].includes(t)).map(t=>`<span class="tag">${esc(t)}<button class="tagx" title="删标签" data-tag="${esc(t)}" onclick="removeTag('${d.id}',this.dataset.tag,this)">×</button></span>`).join('')+
 `<button class="tagadd" title="加标签" onclick="addTag('${d.id}',this)">＋</button>`}
 function addTag(id,btn){let inp=document.createElement('input');inp.className='taginput';inp.placeholder='新标签';inp.maxLength=20;
 btn.replaceWith(inp);inp.focus();let done=false;
@@ -681,7 +681,7 @@ try{DATA=(await api({action:'add_tag',id,tag:v})).items;render()}catch(e){toast(
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')save();if(e.key==='Escape'){done=true;render()}});
 inp.addEventListener('blur',save)}
 async function removeTag(id,tag,btn){try{DATA=(await api({action:'remove_tag',id,tag})).items;render()}catch(e){toast(e.message)}}
-function stTxt(s){return s==='using'?'正在用':s==='try'?'待试':'已淘汰'}
+function stTxt(s){return s==='using'?'正在用':s==='try'?'待试':'已弃用'}
 function stamp(d){return d.status==='try'?'':`<span class="st ${d.status}">${stTxt(d.status)}</span>`}
 function rateHtml(d){let h='';for(let i=1;i<=5;i++)h+=`<span class="${i<=(d.rating||0)?'on':''}" onclick="rate('${d.id}',${i})" title="评分 ${i}">★</span>`;
 return `<span class="rate">${h}</span>`}
@@ -765,13 +765,13 @@ $('dlgBody').innerHTML=`
 <label>名称${mark('name')}</label><input id="f_name" value="${esc(d.name)}">
 <label>分类</label><select id="f_category">${CATS.slice(1).map(c=>`<option ${c===d.category?'selected':''}>${c}</option>`).join('')}</select>
 <label>总结（几个词）${mark('summary')}</label><input id="f_summary" value="${esc(d.summary)}">
-<label>标签（逗号分隔）${mark('tags')}</label><input id="f_tags" value="${esc((d.tags||[]).filter(t=>!['自动收录','待试','正在用','已淘汰'].includes(t)).join(','))}">
+<label>标签（逗号分隔）${mark('tags')}</label><input id="f_tags" value="${esc((d.tags||[]).filter(t=>!['自动收录','待试','正在用','已弃用'].includes(t)).join(','))}">
 <label>链接（官网/下载，快速安装直达）</label><input id="f_url" value="${esc(d.url)}">
 <label>平台 / 版本（只填有的，空着不显示）${mark('platforms')}</label>
 <div class="platgrid">${Object.entries(PLAT).map(([k,v])=>`<label>${v}<input id="fp_${k}" value="${esc((d.platforms||{})[k]||'')}" placeholder="版本"></label>`).join('')}</div>
 <label>收费</label><input id="f_price" value="${esc(d.price)}">
 <label>来源</label><select id="f_source">${['官网','开源','论坛分享'].map(s=>`<option ${s===d.source?'selected':''}>${s}</option>`).join('')}</select>
-<label>状态</label><select id="f_status">${[['using','正在用'],['try','待试'],['out','已淘汰']].map(([v,t])=>`<option value="${v}" ${v===d.status?'selected':''}>${t}</option>`).join('')}</select>
+<label>状态</label><select id="f_status">${[['using','正在用'],['try','待试'],['out','已弃用']].map(([v,t])=>`<option value="${v}" ${v===d.status?'selected':''}>${t}</option>`).join('')}</select>
 <label>包大小 / 快照日期</label><input id="f_size" value="${esc(d.size)}"><input id="f_size_date" value="${esc(d.size_date)}" placeholder="2026-12-19" style="margin-top:6px">
 <label>NAS 安装包关联</label><input id="f_nas" value="${esc(d.nas)}">
 <label>备注</label><input id="f_note" value="${esc(d.note)}">
