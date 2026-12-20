@@ -1211,7 +1211,7 @@ class Handler(BaseHTTPRequestHandler):
             # 界面偏好跨浏览器同步：存 meta.prefs（管理员级），场景只读已在入口拦截
             if not self.admin_authed(): return self.send_json(401, {'error': '未登录或无权限'})
             PREF_KEYS = {'bm_theme','bm_font','bm_display','bm_display_by','bm_sort','bm_sort_dir','bm_group',
-                         'bm_home_modules','bm_home_sizes','bm_home_cols','bm_home_expanded','bm_hot_source',
+                         'bm_home_modules','bm_home_sizes','bm_home_cols','bm_home_expanded','bm_home_modules_desk','bm_home_modules_mob','bm_home_sizes_desk','bm_home_sizes_mob','bm_home_cols_desk','bm_home_cols_mob','bm_home_expanded_desk','bm_home_expanded_mob','bm_home_tabs_desk','bm_home_tabs_mob','bm_hot_source',
                          'bm_rank_range','bm_weather_loc','bm_daily_mode','bm_show_rating',
                          'bm_search_include_trash','bm_recent_folders','bm_folder_collapsed','bm_cal_rem_collapsed'}
             incoming = p.get('prefs') if isinstance(p.get('prefs'), dict) else {}
