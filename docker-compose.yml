@@ -7,11 +7,13 @@ services:
       PORT: "3401"
       BM_DATA_FILE: /data/bookmarks.xbel
       BM_STATUS_FILE: /data/link_status.json
+      BM_SOFTWARE_ENABLED: "${BM_SOFTWARE_ENABLED:-1}"
       BM_PASSWORD: "${BM_PASSWORD:?请在 .env 设置 BM_PASSWORD}"
       BM_CHECK_TOKEN: "${BM_CHECK_TOKEN:-}"
     volumes:
       - ./data:/data
       - ./app.py:/app/app.py:ro
+      - ./markway:/app/markway:ro
       - ./lunar.js:/app/lunar.js:ro
       - ./starter.json:/app/starter.json:ro
     command: ["python3", "/app/app.py"]

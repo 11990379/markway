@@ -1,9 +1,14 @@
 const BASE = 'https://your-domain.example.com';
 
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({ id: 'save-page', title: '📥 收藏此页到先收着', contexts: ['page'] });
-  chrome.contextMenus.create({ id: 'save-link', title: '📥 收藏链接到先收着', contexts: ['link'] });
-});
+function createMenus() {
+  // 标题不带 emoji：浏览器会自动在菜单项前显示扩展图标，
+  // 标题再带 emoji 图标就会出现两个图标（Sze 2026-12-14 反馈）。
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({ id: 'save-page', title: '收藏此页到先收着 · 书途同归', contexts: ['page'] });
+    chrome.contextMenus.create({ id: 'save-link', title: '收藏链接到先收着 · 书途同归', contexts: ['link'] });
+  });
+}
+chrome.runtime.onInstalled.addListener(createMenus);
 
 async function badge(text, color) {
   await chrome.action.setBadgeBackgroundColor({ color });

@@ -1,1 +1,45 @@
-{"action":{"default_icon":{"16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png"},"default_popup":"popup.html","default_title":"收藏到先收着"},"background":{"service_worker":"background.js"},"commands":{"quick-save":{"description":"快速收藏当前页到先收着","suggested_key":{"default":"Ctrl+Shift+S","mac":"Command+Shift+S"}}},"description":"一键把当前页收藏到书途同归（your-domain.example.com），默认存入「📥 先收着」。","host_permissions":["https://your-domain.example.com/*"],"icons":{"128":"icons/icon128.png","16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png"},"manifest_version":3,"name":"先收着 · 书途同归","permissions":["activeTab","contextMenus","storage"],"short_name":"先收着","version":"1.0.0"}
+{
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "收藏到书途同归 · 先收着"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "quick-save": {
+      "description": "快速收藏当前页到书途同归 · 先收着",
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      }
+    }
+  },
+  "description": "一键把当前页收藏到书途同归 Markway（your-domain.example.com），默认存入「先收着」；新建标签页直接打开管理网页。",
+  "host_permissions": [
+    "https://your-domain.example.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "书途同归 · 先收着",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage"
+  ],
+  "short_name": "书途同归",
+  "version": "1.0.9",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}

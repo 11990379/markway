@@ -1,20 +1,24 @@
 const BASE = 'https://your-domain.example.com';
 const $ = id => document.getElementById(id);
+try { $('ver').textContent = 'v' + chrome.runtime.getManifest().version; } catch (e) {}
 let token = '';
 let folderId = 'inbox';
-let folderOpts = [{ id: 'inbox', label: '📥 先收着（默认）' }, { id: 'root', label: '未分组（书签栏根目录）' }];
+let folderOpts = [{ id: 'inbox', label: '先收着（默认）' }, { id: 'root', label: '未分组（书签栏根目录）' }];
 function renderFolderMenu() {
+  folderOpts = folderOpts.filter(o => o && o.id != null && typeof o.label === 'string');
   $('fmenu').innerHTML = folderOpts.map((o, i) =>
     `<div class="csel-opt${o.id === folderId ? ' on' : ''}" data-i="${i}">${o.label.replace(/</g, '&lt;')}${o.id === folderId ? ' <span style="float:right">✓</span>' : ''}</div>`).join('');
   $('fmenu').querySelectorAll('.csel-opt').forEach(el => el.onclick = () => {
-    folderId = folderOpts[+el.dataset.i].id;
-    $('flabel').textContent = folderOpts[+el.dataset.i].label.trim();
+    const o = folderOpts[+el.dataset.i];
+    if (!o) return;
+    folderId = o.id;
+    $('flabel').textContent = o.label.trim();
     $('fwrap').classList.remove('open'); renderFolderMenu();
   });
 }
 function setFolder(id) {
   folderId = id;
-  const o = folderOpts.find(x => x.id === id);
+  const o = folderOpts.find(x => x && x.id === id);
   if (o) $('flabel').textContent = o.label.trim();
   renderFolderMenu();
 }
@@ -61,17 +65,38 @@ async function init() {
 async function loadInfo() {
   $('login').style.display = 'none';
   $('main').style.display = 'block';
-  const { status, d } = await api('/api/ext/info?url=' + encodeURIComponent($('u').value));
+  let status, d;
+  try {
+    ({ status, d } = await api('/api/ext/info?url=' + encodeURIComponent($('u').value)));
+  } catch (e) {
+    $('msg').innerHTML = '<span class="err">连不上服务器，请检查网络</span>';
+    return;
+  }
+  d = d || {};
   if (status === 401) { token = ''; await chrome.storage.local.remove('token'); showLogin('登录已过期，请重新输入密码'); return; }
-  folderOpts = [{ id: 'inbox', label: '📥 先收着（默认）' }, { id: 'root', label: '未分组（书签栏根目录）' }];
-  for (const f of (d.folders || [])) {
+  folderOpts = [{ id: 'inbox', label: '先收着（默认）' }, { id: 'root', label: '未分组（书签栏根目录）' }];
+  for (const f of (Array.isArray(d.folders) ? d.folders : [])) {
+    if (!f || f.id == null || typeof f.title !== 'string') continue;
     if (f.title.includes('先收着')) continue;
-    folderOpts.push({ id: f.id, label: '　'.repeat(f.depth) + f.title });
+    folderOpts.push({ id: f.id, label: '　'.repeat(Math.max(0, f.depth | 0)) + f.title });
   }
   setFolder('inbox');
+  const escH = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   if (d.duplicate) {
-    $('msg').innerHTML = `<span class="warn">⚠️ 这个链接已收藏在「${d.duplicate.folder}」，再保存会多一份。</span>`;
-  } else if (d.suggestion) {
+    $('msg').innerHTML = `<span class="warn">⚠️ 已在「${escH(String(d.duplicate.folder||'未分组').split(' / ').pop())}」，不用再存。</span>`;
+  } else if (d.same_site && !d.same_site.ignored) {
+    const ss = d.same_site;
+    $('msg').innerHTML = `<span class="warn">${ss.count === 1
+      ? `⚠️ 本站已收藏 1 条：「${escH(ss.title)}」（在「${escH(ss.folder)}」），确认还要再收藏吗？`
+      : `⚠️ 本站已收藏 ${ss.count} 条（多在「${escH(ss.folder)}」），确认还要再收藏吗？`}</span>` +
+      ' <a href="#" id="ignoreSite">忽略本站</a>';
+    const a = $('ignoreSite');
+    if (a) a.onclick = async e => {
+      e.preventDefault();
+      const { ok } = await api('/api/same-site-ignore', { method: 'POST', body: JSON.stringify({ domain: ss.domain }) });
+      $('msg').innerHTML = ok ? '已忽略本站，以后添加这个站不再提醒' : '<span class="err">忽略失败，请重试</span>';
+    };
+  } else if (d.suggestion && !(d.same_site && d.same_site.ignored)) {
     $('msg').innerHTML = `同域名（${d.suggestion.domain}）已有 ${d.suggestion.count} 条，多在「${d.suggestion.folder}」。` +
       (d.suggestion.folder_id ? ' <a href="#" id="useSug">存到那里</a>' : '');
     const a = $('useSug');
@@ -115,4 +140,4 @@ $('save').onclick = async () => {
 };
 
 $('openMgr').onclick = () => chrome.tabs.create({ url: BASE + '/' });
-init();
+init().catch(() => { $('msg').innerHTML = '<span class="err">初始化失败，请关掉重开插件</span>'; });
