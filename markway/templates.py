@@ -574,9 +574,11 @@ body.hm-open{overflow:hidden}
 dialog.hmdlg{width:min(1120px,94vw);max-width:94vw;height:min(90dvh,920px);max-height:92dvh;padding:16px 20px;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
 dialog.hmdlg .hmhead{position:static;flex:none;margin:0 0 8px;padding:0 0 10px}
 dialog.hmdlg #dlgBody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.hm-schemes{flex:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.hm-schemes{flex:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
 .hm-schemes .hm-scheme-label{font-size:13px;color:var(--muted)}
-.hm-note{flex:none;font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.hm-note-inline{font-size:12.5px;color:var(--muted)}
+.hm-listhead{display:flex;gap:8px;align-items:center;margin:2px 0 8px}
+.hm-listtitle{font-size:13px;font-weight:650;color:var(--muted)}
 .hm-help{flex:none;font-size:13px;line-height:1.75;color:var(--muted);border:1px solid var(--border);border-radius:10px;background:var(--hover);padding:10px 14px;margin:0 0 8px;max-height:34dvh;overflow-y:auto;overscroll-behavior:contain}
 .hm-help b{color:var(--accent)}
 #hmHelpBtn{margin-left:0}
@@ -2553,10 +2555,10 @@ const _sz=id=>drafts[scheme].sizes[id]==='lg'?'lg':'sm';
 const _cl=id=>{const v=drafts[scheme].cols[id];return v===1||v===2?v:(id==='frequent'?2:1)};
 const curSet=new Set(drafts[scheme].ids);
 const ordered=[...drafts[scheme].ids.map(id=>ALLMOD.find(m=>m.id===id)).filter(Boolean),...ALLMOD.filter(m=>!curSet.has(m.id))];
-showDlg('🏠 自定义首页模块',`<div class="hm-schemes"><span class="hm-scheme-label">布局方案：</span><button type="button" class="hm-scheme" data-scheme="desk">💻 电脑</button><button type="button" class="hm-scheme" data-scheme="mob">📱 手机</button><span class="helpq" id="hmHelpBtn" title="查看说明" role="button" tabindex="0" aria-expanded="false">?</span><button type="button" id="hmCopy" style="margin-left:auto">复制到另一端</button></div>
-<div class="hm-help" id="hmHelp" hidden>勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号顺序自动填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到预览下方隐藏区松开即隐藏。<br><b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效，桌面/手机各存一份。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，左侧开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。</div>
-<p class="hm-note">手机与电脑各存一份，互不影响；手机一列显示，次要模块默认折叠，点标题展开。</p>
-<div class="hm-layout"><div class="hm-left"><p style="margin:2px 0 10px"><button type="button" onclick="closeDlg().then(()=>editCustomCard())">＋ 新建自定义卡片（名称+选书签/文件夹）</button></p>
+showDlg('🏠 自定义首页模块',`<div class="hm-schemes"><span class="hm-scheme-label">布局方案：</span><button type="button" class="hm-scheme" data-scheme="desk">💻 电脑</button><button type="button" class="hm-scheme" data-scheme="mob">📱 手机</button><button type="button" id="hmCopy">复制到另一端</button><span class="hm-note-inline">手机与电脑各存一份，互不影响；手机一列显示，次要模块默认折叠，点标题展开。</span></div>
+<div class="hm-layout"><div class="hm-left"><div class="hm-listhead"><span class="hm-listtitle">模块列表</span><span class="helpq" id="hmHelpBtn" title="查看说明" role="button" tabindex="0" aria-expanded="false">?</span></div>
+<div class="hm-help" id="hmHelp" hidden>勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到预览下方隐藏区松开即隐藏。<br><b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效，桌面/手机各存一份。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，左侧开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。</div>
+<p style="margin:2px 0 10px"><button type="button" onclick="closeDlg().then(()=>editCustomCard())">＋ 新建自定义卡片（名称+选书签/文件夹）</button></p>
 <div id="hmList">${ordered.map(m=>`<div class="hm_row" draggable="true" data-id="${m.id}" style="display:flex;gap:9px;align-items:center;font-size:15px;margin:6px 0;padding:5px 8px;border:1px solid var(--border);border-radius:9px;background:var(--card)">
 <span class="hmgrip" title="拖动排序">${ICO_GRIP}</span>
 <label style="flex:1;display:flex;gap:9px;align-items:center;cursor:pointer;min-width:0"><input type="checkbox" class="hm_mod" value="${m.id}" ${curSet.has(m.id)?'checked':''} style="width:auto"> <span class="hm-title">${m.title}</span></label><button type="button" class="hm_move" data-dir="-1" title="上移">↑</button><button type="button" class="hm_move" data-dir="1" title="下移">↓</button>${HOME_SIZE_FIXED[m.id]?`<span class="hmsize" data-size="sm"><span class="fixed-note" title="内容固定，拉宽无增益">固定小卡</span></span>`:`<span class="hmsize" data-size="${_sz(m.id)}"><button type="button" data-v="sm" class="${_sz(m.id)==='sm'?'on':''}">小</button><button type="button" data-v="lg" class="${_sz(m.id)==='lg'?'on':''}">大</button></span>`}${isColsMod(m.id)?`<span class="hmcols hmsize" data-cols="${_cl(m.id)}" title="条目排几列"><button type="button" data-v="1" class="${_cl(m.id)===1?'on':''}">单排</button><button type="button" data-v="2" class="${_cl(m.id)===2?'on':''}">双排</button></span>`:''}</div>`).join('')}</div></div><div class="hm-right" id="hmRight"><div class="hmpreview" id="hmPreview"></div><div class="hmempty-note" id="hmEmptyNote"></div><div class="hmhidezone" id="hmHideZone">🙈 拖到这里松开，隐藏此模块（不删数据，左侧开关可重新打开）</div></div></div>`,
