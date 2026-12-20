@@ -2011,7 +2011,7 @@ function hideDailyToday(e){if(e)e.stopPropagation();try{localStorage.bm_daily_hi
 function setDailyMode(v){try{localStorage.bm_daily_mode=v;localStorage.removeItem('bm_daily_hidden')}catch(e){}renderDaily()}
 renderDaily();
 
-const PREF_KEYS=['bm_theme','bm_font','bm_display','bm_display_by','bm_sort','bm_sort_dir','bm_group','bm_home_modules','bm_home_sizes','bm_home_cols','bm_home_expanded','bm_home_modules_desk','bm_home_modules_mob','bm_home_sizes_desk','bm_home_sizes_mob','bm_home_cols_desk','bm_home_cols_mob','bm_home_expanded_desk','bm_home_expanded_mob','bm_home_tabs_desk','bm_home_tabs_mob','bm_hot_source','bm_rank_range','bm_weather_loc','bm_daily_mode','bm_show_rating','bm_search_include_trash','bm_recent_folders','bm_folder_collapsed','bm_cal_rem_collapsed'];
+const PREF_KEYS=['bm_theme','bm_font','bm_display','bm_display_by','bm_sort','bm_sort_dir','bm_group','bm_home_modules','bm_home_sizes','bm_home_cols','bm_home_expanded','bm_home_modules_desk','bm_home_modules_mob','bm_home_sizes_desk','bm_home_sizes_mob','bm_home_cols_desk','bm_home_cols_mob','bm_home_expanded_desk','bm_home_expanded_mob','bm_home_tabs_desk','bm_home_tabs_mob','bm_hot_source','bm_rank_range','bm_weather_loc','bm_daily_mode','bm_show_rating','bm_search_include_trash','bm_recent_folders','bm_folder_collapsed','bm_cal_rem_collapsed','bm_check_banner_dismissed'];
 /* 首页模块桌面/手机各存一份：视口<=700 手机份、>700 桌面份，都存服务器 prefs；
    旧共用键首次访问时复制为本端初始值，之后互不影响 */
 function hk(b){const k=b+(window.innerWidth<=700?'_mob':'_desk');try{if(localStorage[k]===undefined&&localStorage[b]!==undefined)localStorage[k]=localStorage[b]}catch(e){}return k}
@@ -2025,7 +2025,8 @@ function prefInit(serverPrefs){if(sceneMode)return;
 if(serverPrefs&&Object.keys(serverPrefs).length){for(const k of PREF_KEYS)if(typeof serverPrefs[k]==='string')localStorage[k]=serverPrefs[k];
 try{applyTheme();const f=localStorage.bm_font;if(['small','large'].includes(f))document.documentElement.dataset.font=f;else delete document.documentElement.dataset.font;
 const ss=$('sortSel');if(ss&&localStorage.bm_sort)ss.value=localStorage.bm_sort;const gs=$('groupSel');if(gs&&localStorage.bm_group)gs.value=localStorage.bm_group;markRailPops()}catch(e){}
-_prefSnap=prefSnapshot()}
+_prefSnap=prefSnapshot();
+if(typeof serverPrefs.bm_check_banner_dismissed!=='string'&&localStorage.bm_check_banner_dismissed){delete _prefSnap.bm_check_banner_dismissed;prefPush()}}
 else{_prefSnap={};prefPush()}
 if(!_prefTimer)_prefTimer=setInterval(prefPush,3000)}
 async function load(){const [r,rm]=await Promise.all([fetch('/api/data'),fetch('/api/meta').catch(()=>null)]);
@@ -4087,7 +4088,7 @@ ${nd.length?'<button onclick="processPending(\'dead\')">新失效移入失效待
 ${rc.length?'<button onclick="processPending(\'recovered\')">已恢复移回原分组</button>':''}
 <button onclick="pick(\'history\')">查看检查记录</button>
 <button style="margin-left:auto" title="关闭，下次复查有新变化再提示" onclick="dismissBanner()">✕</button>`+checkHtml+[tcHtml,calHtml,remHtml,dupHtml].filter(Boolean).map(x=>'<div class="brow">'+x+'</div>').join('')}
-function dismissCheckBanner(at){try{localStorage.bm_check_banner_dismissed=String(at)}catch(e){}renderBanner()}
+function dismissCheckBanner(at){try{localStorage.bm_check_banner_dismissed=String(at)}catch(e){}try{prefPush()}catch(e){}renderBanner()}
 function dismissCalBanner(){try{localStorage.bm_cal_dismissed2=JSON.stringify({d:calTodayStr(),ids:calDueEvents().map(e=>e.id)})}catch(e){}renderBanner()}
 function snoozeCalBanner(){try{localStorage.bm_cal_snooze=JSON.stringify({until:Date.now()+10*60*1000,ids:calDueEvents().map(e=>e.id)})}catch(e){}toast('好，10 分钟后再提醒');renderBanner()}
 async function dismissBanner(){await fetch('/api/dismiss-changes',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
