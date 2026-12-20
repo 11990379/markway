@@ -257,7 +257,10 @@ def _mark_pending_deleted(urls):
     hit = [u for u in pend.get('new_dead', []) + pend.get('recovered', []) if u in gone]
     if not hit: return
     deleted = sorted(set(pend.get('deleted', [])) | set(hit))
-    meta['pending_changes'] = {**pend, 'new_dead': nd, 'recovered': rc, 'deleted': deleted}
+    if nd or rc:
+        meta['pending_changes'] = {**pend, 'new_dead': nd, 'recovered': rc, 'deleted': deleted}
+    else:
+        meta.pop('pending_changes', None)  # 只剩已删除不用处理，不再弹横幅
     save_meta(meta)
 
 def apply_action(children, highest, action, p):
@@ -683,7 +686,7 @@ def process_status_report(source, results, scope_label=None, subset_urls=None):
     pend_rec = sorted({u for u in pend.get('recovered', []) + recovered
                        if u in in_dead and cur.get(u) == 'ok'})
     pend_del = sorted({u for u in pend.get('deleted', []) if u not in titles})
-    if pend_dead or pend_rec or pend_del:
+    if pend_dead or pend_rec:  # deleted 仅附带展示，只剩 deleted 不生成提醒
         meta['pending_changes'] = {'at': int(time.time()), 'source': source,
             'new_dead': pend_dead, 'recovered': pend_rec, 'deleted': pend_del}
     else:

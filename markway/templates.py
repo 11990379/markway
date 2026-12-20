@@ -529,7 +529,7 @@ body.rocket-shake{animation:rocketShake .55s linear}
 .hs-tw{animation:hsTwinkle 2.6s ease-in-out infinite}
 .hs-sway{transform-origin:75px 48px;animation:hsSway 6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.hero-scene *{animation:none!important}}
-.hmpreview{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;grid-auto-flow:dense;grid-auto-rows:2px;align-items:stretch;background:var(--hover);border:1px dashed var(--border);border-radius:12px;padding:10px;margin:8px 0 6px;min-height:44px;transition:border-color .15s ease}
+.hmpreview{position:relative;display:grid;grid-template-columns:repeat(3,1fr);column-gap:3px;row-gap:0;grid-auto-flow:dense;grid-auto-rows:2.4px;align-items:stretch;background:var(--hover);border:1px dashed var(--border);border-radius:12px;padding:10px;margin:8px 0 6px;min-height:44px;transition:border-color .15s ease}
 .hmpreview.drag-active{border-color:var(--accent);border-style:solid}
 .hmempty-note{font-size:12px;color:var(--muted);margin:0 2px 12px;line-height:1.6}
 .hmtile{background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:6px 8px;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1.35;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;position:relative;transition:transform .18s cubic-bezier(.2,.8,.25,1),box-shadow .18s ease,border-color .15s ease,opacity .15s ease}
@@ -569,6 +569,20 @@ dialog.hmdlg .hmhead{display:flex;align-items:center;gap:10px;position:sticky;to
 dialog.hmdlg .hmhead #dlgTitle{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 dialog.hmdlg .hmhead .row{margin:0;flex:none;display:flex;gap:8px;justify-content:flex-end}
 #dlgTitle{cursor:move;user-select:none}
+/* 首页模块弹窗：桌面横屏分栏（左列表右预览各自滚动），手机竖屏上下分区；一屏内完整显示 */
+body.hm-open{overflow:hidden}
+dialog.hmdlg{width:min(1120px,94vw);max-width:94vw;height:min(90dvh,920px);max-height:92dvh;padding:16px 20px;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
+dialog.hmdlg .hmhead{position:static;flex:none;margin:0 0 8px;padding:0 0 10px}
+dialog.hmdlg #dlgBody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.hm-intro{flex:none}
+.hm-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:16px}
+.hm-left,.hm-right{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+.hm-right{display:flex;flex-direction:column}
+.hm-right .hmpreview{flex:none;margin-top:0}
+.hm-right .hmhidezone{position:sticky;bottom:0;flex:none;margin-bottom:4px}
+@media(max-width:760px){dialog.hmdlg{width:calc(100vw - 16px);max-width:calc(100vw - 16px);height:92dvh;max-height:92dvh;padding:12px 14px}
+.hm-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,36%) minmax(0,1fr);gap:10px}
+.hm-right{order:-1}.hm-intro{font-size:12px!important;line-height:1.55!important}.hmpreview{grid-auto-rows:1.1px}.hm-right .hmhidezone{position:static}}
 
 .dashcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow);min-width:0;overflow:hidden;height:100%;box-sizing:border-box}
 .dashcard.empty{padding:11px 14px;align-self:start;height:auto}.dashcard.empty h4{margin-bottom:2px}
@@ -960,7 +974,7 @@ input[type=file]::file-selector-button{border:1px solid var(--border);border-rad
 .wxbar i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#a3e635,#facc15,#fb923c)}
 /* 老黄历精简层级 */
 .hl-core{text-align:center;white-space:normal}
-.hl-yiji{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.hl-yiji{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0 4px} /* 宜/忌各自整行流式排布，数量悬殊不拉长不留大片空白 */
 .hl-yiji .hl-yi,.hl-yiji .hl-ji{margin:0;padding:8px 10px;border-radius:10px;background:rgba(22,163,74,.07)}
 .hl-yiji .hl-ji{background:rgba(220,38,38,.06)}
 .hl-tag{border-radius:99px!important;width:22px;height:22px;line-height:22px!important;text-align:center;padding:0!important}
@@ -1022,7 +1036,11 @@ input[type=file]::file-selector-button{border:1px solid var(--border);border-rad
 .hl-src{margin-top:5px}
 .dashcard .hl-bigsub{white-space:nowrap;font-size:.68rem}
 .hl-chong .seg{white-space:nowrap}
-.dashcard.expanded[data-mod=calendar]{max-height:520px}
+.dashcard.expanded[data-mod=calendar]{max-height:440px;overflow:hidden}
+.dashcard.expanded[data-mod=calendar] .hl-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.dashcard.expanded[data-mod=calendar] .hl-yiji{grid-template-rows:max-content max-content;align-content:start;flex:1;min-height:96px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;padding-right:2px}
+.dashcard.expanded[data-mod=calendar] .hl-chong,.dashcard.expanded[data-mod=calendar] .hl-src{flex:none}
+.dashcard.expanded[data-mod=calendar] .hl-detail{flex:none;max-height:64px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
 .dashcard.expanded[data-mod=calendar] .hl-core{gap:9px;padding:0}
 .dashcard.expanded[data-mod=calendar] .hl-big{padding:5px 8px 4px}
 .dashcard.expanded[data-mod=calendar] .hl-daynum{font-size:1.6rem}
@@ -1116,7 +1134,7 @@ html[data-planet] .wxwarn{background:rgba(69,26,3,.72);color:#fcd34d}
 .dashcard.size-sm[data-mod=calendar] .hl-right{flex:1;min-width:0}
 .dashcard.size-sm[data-mod=calendar] .hl-lunar{white-space:normal;line-height:1.35}
 .dashcard.size-sm[data-mod=calendar] .hl-meta{white-space:normal;line-height:1.55;word-break:break-word}
-.dashcard.size-sm[data-mod=calendar]:not(.expanded) .hl-yiji{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.dashcard.size-sm[data-mod=calendar]:not(.expanded) .hl-yiji{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
 .dashcard.size-sm[data-mod=calendar] .hl-yi,.dashcard.size-sm[data-mod=calendar] .hl-ji{display:flex;gap:6px;align-items:flex-start;min-width:0}
 .dashcard.size-sm[data-mod=calendar] .hl-pills{min-width:0}
 .dashcard.size-sm[data-mod=calendar] .hl-chong{white-space:normal;line-height:1.55}
@@ -2437,8 +2455,8 @@ document.addEventListener('click',hideStatusTip,true);
 const HOME_MODULES=[
 {id:'frequent',title:'📈 最常打开',view:'frequent'},
 {id:'starred',title:'⭐ 星标收藏',view:'starred'},
-{id:'recent',title:'🕐 最近打开\n🆕 最近添加',view:null,group:'recent'},
-{id:'discover',title:'💤 从未打开\n🎲 随机翻旧账',view:null,group:'discover'},
+{id:'recent',title:'最近打开\n最近添加',view:null,group:'recent'},
+{id:'discover',title:'从未打开\n随机翻旧账',view:null,group:'discover'},
 {id:'todo',title:'📌 待处理',view:null},
 {id:'domains',title:'🌐 按域名',view:null},
 {id:'stickies',title:'📝 便签',view:null},
@@ -2451,8 +2469,8 @@ const HOME_MODULES=[
 {id:'hotlist',title:'🔥 热榜',view:null}];
 /* 同类列表卡在首页模块里就是一个组合选项：一张卡、顶部切换看哪一页。
    设置标签分两行写全名，避免横向超行；卡片切换按钮仍用完整名称。 */
-const HOME_GROUPS=[{id:'recent',label:'🕐 最近打开\n🆕 最近添加',members:['recent_open','recent_add'],defaultTab:'recent_add'},
-{id:'discover',label:'💤 从未打开\n🎲 随机翻旧账',members:['never_opened','random'],defaultTab:'never_opened'}];
+const HOME_GROUPS=[{id:'recent',label:'最近打开\n最近添加',members:['recent_open','recent_add'],defaultTab:'recent_add'},
+{id:'discover',label:'从未打开\n随机翻旧账',members:['never_opened','random'],defaultTab:'never_opened'}];
 const HOME_MEMBER_TITLES={recent_open:'🕐 最近打开',recent_add:'🆕 最近添加',never_opened:'💤 从未打开',random:'🎲 随机翻旧账'};
 function homeTabs(){try{const v=JSON.parse(localStorage.bm_home_tabs||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
 /* 合并卡整张共用一个展开/收起状态：两边各记各的会串（这边收起、切过去那边还展开着，高度也跳） */
@@ -2514,12 +2532,11 @@ function homeCols(){try{const v=JSON.parse(localStorage.bm_home_cols||'{}');retu
 function modCols(id){const v=homeCols()[id];return v===1||v===2?v:(id==='frequent'?2:1)}
 function openHomeCustomize(){const cur=homeModules(),curSet=new Set(cur);
 const ALLMOD=allHomeModules();const ordered=[...cur.map(id=>ALLMOD.find(m=>m.id===id)).filter(Boolean),...ALLMOD.filter(m=>!curSet.has(m.id))];
-showDlg('🏠 自定义首页模块',`<p style="font-size:13px;color:var(--muted);line-height:1.7;margin:2px 0 4px">勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号顺序自动填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到下方隐藏区松开即隐藏。${helpBtn('首页模块','<b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效、本机记住。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，下方开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。')}</p>
-<div class="hmpreview" id="hmPreview"></div><div class="hmhidezone" id="hmHideZone">🙈 拖到这里松开，隐藏此模块（不删数据，下方开关可重新打开）</div><div class="hmempty-note" id="hmEmptyNote"></div>
-<p style="margin:2px 0 10px"><button type="button" onclick="closeDlg().then(()=>editCustomCard())">＋ 新建自定义卡片（名称+选书签/文件夹）</button></p>
+showDlg('🏠 自定义首页模块',`<p class="hm-intro" style="font-size:13px;color:var(--muted);line-height:1.7;margin:2px 0 4px">勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号顺序自动填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到预览下方隐藏区松开即隐藏。${helpBtn('首页模块','<b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效、本机记住。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，左侧开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。')}</p>
+<div class="hm-layout"><div class="hm-left"><p style="margin:2px 0 10px"><button type="button" onclick="closeDlg().then(()=>editCustomCard())">＋ 新建自定义卡片（名称+选书签/文件夹）</button></p>
 <div id="hmList">${ordered.map(m=>`<div class="hm_row" draggable="true" data-id="${m.id}" style="display:flex;gap:9px;align-items:center;font-size:15px;margin:6px 0;padding:5px 8px;border:1px solid var(--border);border-radius:9px;background:var(--card)">
 <span class="hmgrip" title="拖动排序">${ICO_GRIP}</span>
-<label style="flex:1;display:flex;gap:9px;align-items:center;cursor:pointer;min-width:0"><input type="checkbox" class="hm_mod" value="${m.id}" ${curSet.has(m.id)?'checked':''} style="width:auto"> <span class="hm-title">${m.title}</span></label><button type="button" class="hm_move" data-dir="-1" title="上移">↑</button><button type="button" class="hm_move" data-dir="1" title="下移">↓</button>${HOME_SIZE_FIXED[m.id]?`<span class="hmsize" data-size="sm"><span class="fixed-note" title="内容固定，拉宽无增益">固定小卡</span></span>`:`<span class="hmsize" data-size="${modSize(m.id)}"><button type="button" data-v="sm" class="${modSize(m.id)==='sm'?'on':''}">小</button><button type="button" data-v="lg" class="${modSize(m.id)==='lg'?'on':''}">大</button></span>`}${isColsMod(m.id)?`<span class="hmcols hmsize" data-cols="${modCols(m.id)}" title="条目排几列"><button type="button" data-v="1" class="${modCols(m.id)===1?'on':''}">单排</button><button type="button" data-v="2" class="${modCols(m.id)===2?'on':''}">双排</button></span>`:''}</div>`).join('')}</div>`,
+<label style="flex:1;display:flex;gap:9px;align-items:center;cursor:pointer;min-width:0"><input type="checkbox" class="hm_mod" value="${m.id}" ${curSet.has(m.id)?'checked':''} style="width:auto"> <span class="hm-title">${m.title}</span></label><button type="button" class="hm_move" data-dir="-1" title="上移">↑</button><button type="button" class="hm_move" data-dir="1" title="下移">↓</button>${HOME_SIZE_FIXED[m.id]?`<span class="hmsize" data-size="sm"><span class="fixed-note" title="内容固定，拉宽无增益">固定小卡</span></span>`:`<span class="hmsize" data-size="${modSize(m.id)}"><button type="button" data-v="sm" class="${modSize(m.id)==='sm'?'on':''}">小</button><button type="button" data-v="lg" class="${modSize(m.id)==='lg'?'on':''}">大</button></span>`}${isColsMod(m.id)?`<span class="hmcols hmsize" data-cols="${modCols(m.id)}" title="条目排几列"><button type="button" data-v="1" class="${modCols(m.id)===1?'on':''}">单排</button><button type="button" data-v="2" class="${modCols(m.id)===2?'on':''}">双排</button></span>`:''}</div>`).join('')}</div></div><div class="hm-right" id="hmRight"><div class="hmpreview" id="hmPreview"></div><div class="hmempty-note" id="hmEmptyNote"></div><div class="hmhidezone" id="hmHideZone">🙈 拖到这里松开，隐藏此模块（不删数据，左侧开关可重新打开）</div></div></div>`,
 async()=>{const rows=[...document.querySelectorAll('.hm_row')];const ids=rows.filter(r=>r.querySelector('.hm_mod').checked).map(r=>r.dataset.id);
 const sizes={},cols={};rows.forEach(r=>{sizes[r.dataset.id]=r.querySelector('.hmsize').dataset.size;
 const c=r.querySelector('.hmcols');if(c)cols[r.dataset.id]=+c.dataset.cols});
@@ -2584,7 +2601,7 @@ _hmBindTile(t,pv)})};
 const _hmD={tile:null,ghost:null,pid:null,sx:0,sy:0,ox:0,oy:0,lx:0,ly:0,active:false,timer:0,overHide:false,suppressUntil:0,origNext:null,raf:0,bound:false,scrollVel:0,scrollFrac:0,coffx:0,coffy:0};
 const _hmRemoveGhosts=()=>document.querySelectorAll('.hm-drag-ghost').forEach(g=>g.remove());
 const _hideZoneOff=()=>{const hz=$('hmHideZone');if(hz){hz.classList.remove('show','over');
-hz.textContent='🙈 拖到这里松开，隐藏此模块（不删数据，下方开关可重新打开）'}};
+hz.textContent='🙈 拖到这里松开，隐藏此模块（不删数据，左侧开关可重新打开）'}};
 const _hmTileName=t=>{const c=t.cloneNode(true);
 c.querySelectorAll('.hmnum,.hmcolstag').forEach(x=>x.remove());return c.textContent.trim().replace(/\s*\n\s*/g,' / ')};
 const _hmRenumber=pv=>{const tiles=[...pv.querySelectorAll('.hmtile:not(.hm-drag-ghost)')];
@@ -2642,7 +2659,7 @@ const gx=Math.max(4,Math.min(window.innerWidth-gw-4,_hmD.lx-_hmD.ox));
 const gy=Math.max(4,Math.min(window.innerHeight-gh-4,_hmD.ly-_hmD.oy));
 g.style.transform=`translate(${gx}px,${gy}px) scale(1.02) rotate(-1deg)`};
 const _hmAutoScroll=()=>{if(!_hmD.active)return;
-const r=dlg.getBoundingClientRect(),edge=84;
+const _sc=$('hmRight')||dlg;const r=_sc.getBoundingClientRect(),edge=84;
 const vTop=Math.max(r.top,0),vBot=Math.min(r.bottom,window.innerHeight);let target=0;
 if(_hmD.ly<vTop+edge)target=-Math.min(12,2.5+((vTop+edge-_hmD.ly)/edge)**2*10);
 else if(_hmD.ly>vBot-edge)target=Math.min(12,2.5+((_hmD.ly-(vBot-edge))/edge)**2*10);
@@ -2651,9 +2668,9 @@ _hmD.scrollVel+=(target-_hmD.scrollVel)*0.18;
 if(Math.abs(_hmD.scrollVel)<0.05&&!target)_hmD.scrollVel=0;
 _hmD.scrollFrac+=_hmD.scrollVel;
 const dy=Math.trunc(_hmD.scrollFrac);_hmD.scrollFrac-=dy;
-if(dy){const before=dlg.scrollTop;dlg.scrollTop+=dy;
+if(dy){const before=_sc.scrollTop;_sc.scrollTop+=dy;
 const pv=$('hmPreview');
-if(pv&&!_hmD.overHide&&dlg.scrollTop!==before){const[ex,ey]=_hmEff();_hmInsertAt(pv,ex,ey,true)}}
+if(pv&&!_hmD.overHide&&_sc.scrollTop!==before){const[ex,ey]=_hmEff();_hmInsertAt(pv,ex,ey,true)}}
 _hmD.raf=requestAnimationFrame(_hmAutoScroll)};
 const _hmActivate=(t,x,y)=>{if(_hmD.active||_hmD.tile!==t)return;
 _hmRemoveGhosts();_hmD.active=true;
@@ -2666,7 +2683,7 @@ dlg.appendChild(g);_hmD.ghost=g;_hmMoveGhost();
 t.classList.remove('pressing');t.classList.add('drag-source');t.style.touchAction='none';
 const pv=$('hmPreview');if(pv)pv.classList.add('drag-active');
 const hz=$('hmHideZone');if(hz){hz.classList.add('show');
-hz.textContent='🙈 松开隐藏「'+_hmTileName(t)+'」（不删数据，下方开关可重新打开）'}
+hz.textContent='🙈 松开隐藏「'+_hmTileName(t)+'」（不删数据，左侧开关可重新打开）'}
 if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}
 _hmShowLine();
 cancelAnimationFrame(_hmD.raf);_hmD.raf=requestAnimationFrame(_hmAutoScroll)};
@@ -2700,7 +2717,7 @@ setTimeout(()=>{t.classList.remove('settle','landed','nohover')},700)}
 if(hide){const row=document.querySelector(`.hm_row[data-id="${id}"]`);
 if(row)row.querySelector('.hm_mod').checked=false;
 renderPreview();_syncRowsFromTiles();
-toast('已隐藏「'+name+'」，保存后生效；下方开关可重新打开')}
+toast('已隐藏「'+name+'」，保存后生效；左侧开关可重新打开')}
 else _syncRowsFromTiles()};
 const _hmResetPress=()=>{clearTimeout(_hmD.timer);
 if(_hmD.tile)_hmD.tile.classList.remove('pressing');
@@ -2759,7 +2776,7 @@ const cols=window.innerWidth<=760?1:3;
 pv.querySelectorAll('.hmtile').forEach(t=>{t.style.gridColumn='span '+Math.min(+t.dataset.span||1,cols);
 t.style.gridRow='span '+(+t.dataset.rowspan||3)})};
 /* 标题与取消/保存同一行右对齐，标题行吸顶，滚动始终可见（只此弹窗） */
-dlg.classList.add('hmdlg');
+dlg.classList.add('hmdlg');document.body.classList.add('hm-open');dlg.addEventListener('close',()=>document.body.classList.remove('hm-open'),{once:true});
 const _head=document.createElement('div');_head.className='hmhead';
 dlg.insertBefore(_head,dlg.firstChild);
 _head.appendChild($('dlgTitle'));
@@ -3998,9 +4015,10 @@ try{if(localStorage.bm_check_banner_dismissed===String(lc.at))return''}catch(e){
 const all=allBookmarks().filter(b=>!b.path.startsWith('重复副本'));
 const c={ok:0,dead:0,likely_dead:0,blocked:0,unreachable:0};
 all.forEach(b=>{const st=statuses[b.url];if(st in c)c[st]++});
-return `<div class="checkline brow"><span class="btext">🩺 链接检测 · 上次 ${fmtTime(lc.at)}：正常 <b>${c.ok}</b> · 失效 <b>${c.dead+c.likely_dead}</b> · 被拦截 <b>${c.blocked}</b> · 连不上 <b>${c.unreachable}</b></span><button onclick="pick('history')">检查记录</button><button title="关闭，下次检测后再提示" onclick="dismissCheckBanner(${lc.at})">✕</button></div>`})();
+const unchecked=all.length-(c.ok+c.dead+c.likely_dead+c.blocked+c.unreachable);
+return `<div class="checkline brow"><span class="btext">🩺 链接检测 · 上次 ${fmtTime(lc.at)}：正常 <b>${c.ok}</b> · 失效 <b>${c.dead+c.likely_dead}</b> · 被拦截 <b>${c.blocked}</b> · 连不上 <b>${c.unreachable}</b>${unchecked>0?` · 未检测 <b>${unchecked}</b>`:''}</span><button onclick="pick('history')">检查记录</button><button title="关闭，下次检测后再提示" onclick="dismissCheckBanner(${lc.at})">✕</button></div>`})();
 const _ps=pendSplit();const nd=_ps.nd,rc=_ps.rc,del=_ps.del;
-if(!nd.length&&!rc.length&&!del.length){
+if(!nd.length&&!rc.length){
 el.innerHTML=[tcHtml,calHtml,remHtml,dupHtml].filter(Boolean).map(x=>'<div class="brow">'+x+'</div>').join('')+checkHtml;return}
 el.innerHTML=`<span class="btext">🩺 链接复查有新变化：${nd.length?`新失效 <b>${nd.length}</b> 条`:''}${nd.length&&rc.length?'，':''}${rc.length?`已恢复 <b>${rc.length}</b> 条`:''}${del.length?`${nd.length||rc.length?'，':''}<s>已删除 <b>${del.length}</b> 条</s>（已不在书签库，不用处理）`:''}</span>
 ${nd.length?'<button onclick="processPending(\'dead\')">新失效移入失效待恢复</button>':''}
@@ -4036,7 +4054,7 @@ else{const groups={};items.forEach(b=>{const k=destOf(b).join('\u0001');
 (groups[k]=groups[k]||{path:destOf(b),ids:[]}).ids.push(b.id)});
 for(const g of Object.values(groups))ok=await mutate('move_to_path',{ids:g.ids,path:g.path})&&ok}
 if(ok){const left={...pend,new_dead:kind==='dead'?[]:_ps2.nd,recovered:kind==='recovered'?[]:_ps2.rc,deleted:_ps2.del};
-if(!left.new_dead.length&&!left.recovered.length&&!left.deleted.length)await dismissBanner();
+if(!left.new_dead.length&&!left.recovered.length)await dismissBanner(); /* 只剩已删除不用处理，直接清掉不再弹 */
 else{meta.pending_changes=left;render()}
 if(kind==='recovered'){await fetch('/api/status-override',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({urls:items.map(b=>b.url),on:true})}).catch(()=>{})}
 toast(kind==='recovered'?`已移回原分组 ${ids.length} 条，状态恢复正常`:`已处理 ${ids.length} 条`)}}
@@ -4142,7 +4160,7 @@ const d=await (await fetch('/api/check-history')).json();
 if(seq!==_histSeq||(!_subModal&&curFolder!=='history'))return;
 const h=d.history||[];
 const _ps3=pendSplit();const _nd=_ps3.nd.length,_rc=_ps3.rc.length,_del=_ps3.del.length;
-const pendBar=(_nd||_rc||_del)?`<div class="viewnote" style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>🩺 待处理变化：${_nd?`新失效 <b>${_nd}</b> 条`:''}${_nd&&_rc?'，':''}${_rc?`已恢复 <b>${_rc}</b> 条`:''}${_del?`${_nd||_rc?'，':''}<s>已删除 <b>${_del}</b> 条</s>（不用处理）`:''}（只提示，确认清单后才移动）</span>${_nd?`<button class="primary" onclick="processPending('dead')">新失效移入失效待恢复</button>`:''}${_rc?`<button class="primary" onclick="processPending('recovered')">已恢复移回原分组</button>`:''}<button onclick="dismissBanner()">忽略本次</button></div>`:'';
+const pendBar=(_nd||_rc)?`<div class="viewnote" style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>🩺 待处理变化：${_nd?`新失效 <b>${_nd}</b> 条`:''}${_nd&&_rc?'，':''}${_rc?`已恢复 <b>${_rc}</b> 条`:''}${_del?`${_nd||_rc?'，':''}<s>已删除 <b>${_del}</b> 条</s>（不用处理）`:''}（只提示，确认清单后才移动）</span>${_nd?`<button class="primary" onclick="processPending('dead')">新失效移入失效待恢复</button>`:''}${_rc?`<button class="primary" onclick="processPending('recovered')">已恢复移回原分组</button>`:''}<button onclick="dismissBanner()">忽略本次</button></div>`:'';
 const checkBtn=`<div class="histwrap">${pendBar}<div style="margin-bottom:10px"><button id="checkbtn" class="primary" onclick="checkNow()" title="只用 VPS 国内一个位置检测全部链接（礼貌限速，预计几分钟，开始后显示预计时长）；想更准用双端检测">🩺 单端检测（国内）</button>
 <button id="dualbtn" onclick="checkDual()" title="手动一键双端：同时触发服务器检测 + GitHub 国外复查（需已在设置里配令牌；不配置则手动双端不生效，定期检测照常。）；礼貌限速，预计几分钟">🌐 双端检测</button>
 <button id="localbtn" onclick="localRecheck()" title="只复测已标被拦截/连不上的异常链接，用你这台电脑的浏览器网络，能打开的自动标记正常；不查全部链接">💻 本机复测异常链接</button>
