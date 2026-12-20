@@ -574,7 +574,12 @@ body.hm-open{overflow:hidden}
 dialog.hmdlg{width:min(1120px,94vw);max-width:94vw;height:min(90dvh,920px);max-height:92dvh;padding:16px 20px;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
 dialog.hmdlg .hmhead{position:static;flex:none;margin:0 0 8px;padding:0 0 10px}
 dialog.hmdlg #dlgBody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.hm-intro{flex:none}
+.hm-schemes{flex:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.hm-schemes .hm-scheme-label{font-size:13px;color:var(--muted)}
+.hm-note{flex:none;font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.hm-help{flex:none;font-size:13px;line-height:1.75;color:var(--muted);border:1px solid var(--border);border-radius:10px;background:var(--hover);padding:10px 14px;margin:0 0 8px;max-height:34dvh;overflow-y:auto;overscroll-behavior:contain}
+.hm-help b{color:var(--accent)}
+#hmHelpBtn{margin-left:0}
 .hm-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:16px}
 .hm-left,.hm-right{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
 .hm-right{display:flex;flex-direction:column}
@@ -582,7 +587,7 @@ dialog.hmdlg #dlgBody{flex:1;min-height:0;display:flex;flex-direction:column;ove
 .hm-right .hmhidezone{position:sticky;bottom:0;flex:none;margin-bottom:4px}
 @media(max-width:760px){dialog.hmdlg{width:calc(100vw - 16px);max-width:calc(100vw - 16px);height:92dvh;max-height:92dvh;padding:12px 14px}
 .hm-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,36%) minmax(0,1fr);gap:10px}
-.hm-right{order:-1}.hm-intro{font-size:12px!important;line-height:1.55!important}.hmpreview{grid-auto-rows:1.1px}.hm-right .hmhidezone{position:static}}
+.hm-right{order:-1}.hmpreview{grid-auto-rows:1.1px}.hm-right .hmhidezone{position:static}}
 
 .dashcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow);min-width:0;overflow:hidden;height:100%;box-sizing:border-box}
 .dashcard.empty{padding:11px 14px;align-self:start;height:auto}.dashcard.empty h4{margin-bottom:2px}
@@ -916,7 +921,8 @@ dialog textarea{width:100%;padding:10px;border:1px solid var(--border);border-ra
 input[type=checkbox]{accent-color:var(--accent)}
 input[type=date]{color-scheme:inherit}
 input[type=file]::file-selector-button{border:1px solid var(--border);border-radius:8px;background:var(--accent-soft);color:var(--accent);padding:6px 12px;margin-right:10px;cursor:pointer;font-family:inherit;font-weight:600}
-#cfm{width:min(400px,92vw)}#cfmBody{font-size:14px;line-height:1.7;color:var(--muted);white-space:pre-line;margin-top:10px}
+#cfm{width:min(400px,92vw)}#cfmBody{font-size:14.5px;line-height:1.7;color:var(--text);white-space:pre-line;margin-top:10px}
+#cfmBody .cfm-sub{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}
 [data-theme=dark] .wxwarn,[data-theme=forest] .wxwarn{background:#451a03;color:#fcd34d}
 .wxhour{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
 .wxhour span{flex:none;text-align:center;background:var(--hover);border-radius:9px;padding:6px 8px;font-size:12px;line-height:1.5;min-width:52px}
@@ -2547,9 +2553,9 @@ const _sz=id=>drafts[scheme].sizes[id]==='lg'?'lg':'sm';
 const _cl=id=>{const v=drafts[scheme].cols[id];return v===1||v===2?v:(id==='frequent'?2:1)};
 const curSet=new Set(drafts[scheme].ids);
 const ordered=[...drafts[scheme].ids.map(id=>ALLMOD.find(m=>m.id===id)).filter(Boolean),...ALLMOD.filter(m=>!curSet.has(m.id))];
-showDlg('🏠 自定义首页模块',`<p class="hm-intro" style="font-size:13px;color:var(--muted);line-height:1.7;margin:2px 0 4px">勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号顺序自动填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到预览下方隐藏区松开即隐藏。${helpBtn('首页模块','<b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效，桌面/手机各存一份。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，左侧开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。')}</p>
-<div class="hm-schemes" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 8px"><span style="font-size:13px;color:var(--muted)">布局方案：</span><button type="button" class="hm-scheme" data-scheme="desk">💻 电脑</button><button type="button" class="hm-scheme" data-scheme="mob">📱 手机</button><button type="button" id="hmCopy" style="margin-left:auto">复制到另一端</button></div>
-<p class="hm-note" style="font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 8px">手机与电脑各存一份，互不影响；手机一列显示，次要模块默认折叠，点标题展开。</p>
+showDlg('🏠 自定义首页模块',`<div class="hm-schemes"><span class="hm-scheme-label">布局方案：</span><button type="button" class="hm-scheme" data-scheme="desk">💻 电脑</button><button type="button" class="hm-scheme" data-scheme="mob">📱 手机</button><span class="helpq" id="hmHelpBtn" title="查看说明" role="button" tabindex="0" aria-expanded="false">?</span><button type="button" id="hmCopy" style="margin-left:auto">复制到另一端</button></div>
+<div class="hm-help" id="hmHelp" hidden>勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号顺序自动填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到预览下方隐藏区松开即隐藏。<br><b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效，桌面/手机各存一份。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，左侧开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。</div>
+<p class="hm-note">手机与电脑各存一份，互不影响；手机一列显示，次要模块默认折叠，点标题展开。</p>
 <div class="hm-layout"><div class="hm-left"><p style="margin:2px 0 10px"><button type="button" onclick="closeDlg().then(()=>editCustomCard())">＋ 新建自定义卡片（名称+选书签/文件夹）</button></p>
 <div id="hmList">${ordered.map(m=>`<div class="hm_row" draggable="true" data-id="${m.id}" style="display:flex;gap:9px;align-items:center;font-size:15px;margin:6px 0;padding:5px 8px;border:1px solid var(--border);border-radius:9px;background:var(--card)">
 <span class="hmgrip" title="拖动排序">${ICO_GRIP}</span>
@@ -2570,7 +2576,9 @@ try{if(_hmD.active||_hmD.pid!==null)_hmCleanup();else _hmRemoveGhosts()}catch(_)
 /* 与实际首页同算法模拟：实际列数 + dense packing + 按卡片真实高度(无实测用估值)缩放行跨度 */
 const dg=document.querySelector('.dashgrid');
 let cols=scheme==='mob'?1:3;
-pv.style.maxWidth=scheme==='mob'?'360px':'';pv.style.margin=scheme==='mob'?'0 auto':'';pv.style.minWidth=scheme==='desk'&&window.innerWidth<=700?'520px':'';
+pv.style.width=scheme==='mob'?'100%':'';pv.style.maxWidth=scheme==='mob'?'260px':'';pv.style.margin=scheme==='mob'?'0 auto':'';
+/* 手机预览紧凑瓷砖：不套桌面大卡高度，一屏多看几个模块 */
+pv.style.gridAutoRows=scheme==='mob'?'68px':'';pv.style.rowGap=scheme==='mob'?'6px':'';pv.style.minWidth=scheme==='desk'&&window.innerWidth<=700?'520px':'';
 if(scheme==='desk'&&window.innerWidth>700){if(dg){const t=getComputedStyle(dg).gridTemplateColumns.split(' ').filter(Boolean).length;if(t>0)cols=t}
 else{const dw=($('dash')||document.querySelector('main')||{}).clientWidth||0;
 /* 首页列数公式与 .dashgrid 的 auto-fill minmax(340px,1fr)+gap12 一致，不在首页打开弹窗也不猜 3 列 */
@@ -2605,7 +2613,7 @@ return{m,sz,h,colsLabel:_c?(_c.dataset.cols==='2'?'双排':'单排'):'',colSpan:
 /* 行跨度与首页 layoutDashGrid 完全同一公式：ceil((真实高度+12)/8)；预览只是把 8px 行高
    缩成 2px、12px 间距缩成 3px（同比例），列数/列跨度/dense 填缝都与首页一致，
    CSS 网格排布只看跨度不看像素，所以预览落位=首页落位，所见即所得 */
-rowSpan:Math.max(1,Math.ceil((h+12)/8))}});
+rowSpan:scheme==='mob'?1:Math.max(1,Math.ceil((h+12)/8))}});
 pv.innerHTML=_shown.map((it,idx)=>`<div class="hmtile ${it.colSpan>1?'lg':''}" style="grid-column:span ${it.colSpan};grid-row:span ${it.rowSpan}" data-id="${it.m.id}" data-h="${it.h}" data-rowspan="${it.rowSpan}" data-span="${it.colSpan}" title="${HOME_SIZE_FIXED[it.m.id]?'拖动排序 · 固定小卡':'拖动排序 · 双击切换大小'}"><span class="hmnum">${idx+1}</span>${it.m.title}${it.colsLabel?`<small class="hmcolstag">${it.colsLabel}</small>`:''}</div>`).join('')||'<div class="cnt" style="grid-column:1/-1;text-align:center">暂无显示模块</div>';
 pv.querySelectorAll('.hmtile').forEach(t=>{
 t.ondblclick=()=>{if(Date.now()<_hmD.suppressUntil||_hmD.active)return;
@@ -2829,10 +2837,20 @@ b.style.background=on?'var(--accent)':'';b.style.color=on?'#fff':'';b.style.font
 renderPreview()}
 document.querySelectorAll('.hm-scheme').forEach(b=>b.onclick=()=>{if(b.dataset.scheme===scheme)return;
 captureDraft();scheme=b.dataset.scheme;applyDraft()});
-$('hmCopy').onclick=()=>{captureDraft();const other=scheme==='desk'?'mob':'desk';
-if(!confirm(`把当前${scheme==='desk'?'电脑':'手机'}方案复制覆盖${other==='desk'?'电脑':'手机'}方案？保存后生效。`))return;
+(function(){const hb=$('hmHelpBtn'),hp=$('hmHelp');if(!hb||!hp)return;
+const toggle=()=>{hp.hidden=!hp.hidden;hb.setAttribute('aria-expanded',String(!hp.hidden))};
+hb.onclick=e=>{e.stopPropagation();toggle()};
+hb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+if(window._hmHelpKey)document.removeEventListener('keydown',window._hmHelpKey,true);
+window._hmHelpKey=e=>{const p=$('hmHelp');if(e.key==='Escape'&&p&&!p.hidden){e.preventDefault();e.stopPropagation();
+p.hidden=true;const b=$('hmHelpBtn');if(b){b.setAttribute('aria-expanded','false');b.focus()}}};
+document.addEventListener('keydown',window._hmHelpKey,true)})();
+$('hmCopy').onclick=async()=>{captureDraft();const other=scheme==='desk'?'mob':'desk';
+const _from=scheme==='desk'?'电脑':'手机',_to=other==='desk'?'电脑':'手机';
+if(!await confirmDlg(`把${_from}方案复制到${_to}，覆盖${_to}现在的布局？`,'复制并覆盖','复制布局',true,null,
+`复制后切到${_to}方案，点保存才生效；取消不改任何东西。`))return;
 drafts[other]=JSON.parse(JSON.stringify(drafts[scheme]));scheme=other;applyDraft();
-toast(`已复制到${other==='desk'?'电脑':'手机'}方案，可继续改，点保存生效`)};
+toast(`已复制到${_to}方案，可继续改，点保存生效`)};
 applyDraft();
 let dragRow=null;document.querySelectorAll('.hm_row').forEach(row=>{
 row.addEventListener('dragstart',e=>{if(e.target.closest('.hmsize')){e.preventDefault();return}dragRow=row;requestAnimationFrame(()=>row.classList.add('dragging'));
@@ -3703,11 +3721,13 @@ document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open'))},
 addEventListener('resize',()=>document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open')));
 // ===== 自定义确认框（替代原生 confirm）=====
 let _cfmResolve=null;
-function confirmDlg(msg,okText,title,danger,altText){return new Promise(res=>{
-$('cfmTitle').textContent=title||'确认';$('cfmBody').textContent=msg;
+function confirmDlg(msg,okText,title,danger,altText,sub){return new Promise(res=>{
+$('cfmTitle').textContent=title||'确认';
+$('cfmBody').innerHTML=esc(msg)+(sub?`<div class="cfm-sub">${esc(sub)}</div>`:'');
 const ok=$('cfmOk');ok.textContent=okText||'确定';ok.className=danger?'danger':'primary';
 const alt=$('cfmAlt');alt.style.display=altText?'':'none';if(altText)alt.textContent=altText;
-_cfmResolve=res;const _cf=$('cfm');_cf.style.position='';_cf.style.margin='';_cf.style.left='';_cf.style.top='';_cf.showModal();ok.focus()})}
+_cfmResolve=res;const _cf=$('cfm');_cf.style.position='';_cf.style.margin='';_cf.style.left='';_cf.style.top='';_cf.showModal();
+(danger?$('cfmCancel'):ok).focus()})}
 function cfmDone(v){const c=$('cfm');if(c.open)c.close();
 if(_cfmResolve){_cfmResolve(v);_cfmResolve=null}}
 function dlgSnapshot(){return [...dlg.querySelectorAll('#dlgBody input,#dlgBody select,#dlgBody textarea')].map(el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value).join('\u0001')}
