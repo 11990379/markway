@@ -16,8 +16,16 @@ def parse_xbel(raw: bytes):
     normalized = re.sub(rb'<!--+\s*(highestId\s*:\d+:[^>]*?)-+>',
                         rb'<!-- \1 -->', raw, count=1)
     root = ET.fromstring(normalized)
+    def _dec(t):
+        # 浏览器同步回来的标题可能把实体当字面量（如 Markway&#x27;s），读入即解码，
+        # 免得显示错位、又被标题精简反复提醒；正常标题无实体不受影响
+        for _ in range(3):
+            d = html.unescape(t)
+            if d == t: break
+            t = d
+        return t
     def conv(elem):
-        node = {'id': elem.get('id'), 'title': elem.findtext('title') or ''}
+        node = {'id': elem.get('id'), 'title': _dec(elem.findtext('title') or '')}
         if elem.tag == 'bookmark':
             node.update(type='bookmark', url=elem.get('href') or '')
         else:
@@ -39,15 +47,16 @@ def render_xbel(children, highest):
              '<xbel version="1.0">',
              f'<!--- highestId :{highest}: for Floccus bookmark sync browser extension -->', '']
     def esc(s): return html.escape(s or '', quote=True)
+    def esc_text(s): return html.escape(s or '', quote=False)  # 标题是文本节点，撇号不转实体，防同步端当字面量
     def emit(n, indent):
         pad = '  ' * indent
         if n['type'] == 'bookmark':
             lines.append(f'{pad}<bookmark href="{esc(n["url"])}" id="{n["id"]}">')
-            lines.append(f'{pad}  <title>{esc(n["title"])}</title>')
+            lines.append(f'{pad}  <title>{esc_text(n["title"])}</title>')
             lines.append(f'{pad}</bookmark>')
         else:
             lines.append(f'{pad}<folder id="{n["id"]}">')
-            lines.append(f'{pad}  <title>{esc(n["title"])}</title>')
+            lines.append(f'{pad}  <title>{esc_text(n["title"])}</title>')
             for c in n['children']: emit(c, indent + 1)
             lines.append(f'{pad}</folder>')
     for c in children: emit(c, 0)

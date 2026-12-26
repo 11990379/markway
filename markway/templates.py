@@ -25,10 +25,11 @@ button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;backg
 .trust{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted);cursor:pointer}
 .trust input{width:auto;margin:0}</style></head><body>
 <div class="card"><h1 id="apptitle" title="书途同归 Markway"><img src="/icon.svg?v=teal2" alt="" style="width:1.15em;height:1.15em;vertical-align:-.22em;border-radius:24%"> 书途同归 Markway</h1><p>输入密码进入书签管理<br><span style="font-size:12px">场景密码可只读查看关联文件夹</span></p>
-<input id="pw" type="password" placeholder="密码" autofocus>
+<input id="pw" name="bm-login-password" type="password" placeholder="密码" autocomplete="current-password" autofocus>
 <label class="trust"><input id="trust" type="checkbox">信任此设备，30 天内免登录</label>
 <p style="margin:8px 0 0;font-size:12px">不勾选则 30 分钟无操作后需重新登录，关浏览器即失效</p>
 <button onclick="login()">登录</button><div id="err"></div></div>
+__ICP_BEIAN_FOOTER__
 <script>
 async function login(){const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({password:document.getElementById('pw').value,trust:document.getElementById('trust').checked})});
@@ -53,7 +54,7 @@ input,.csel-btn,.csel-menu{background:#1e2735;color:#e6ecf5;border-color:#2b3850
 .csel-opt:hover{background:#26334a}.csel-opt.on{background:#24365a;color:#5b9bff}}
 #msg{margin-top:10px;font-size:13px;color:#68758a}</style></head><body>
 <h3 style="margin:0"><img src="/icon.svg?v=teal2" alt="" style="width:1.15em;height:1.15em;vertical-align:-.22em;border-radius:24%"> 收藏书签</h3>
-<label>标题</label><input id="t"><label>网址</label><input id="u">
+<label>标题</label><input id="t" name="bm-quick-title" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"><label>网址</label><input id="u" name="bm-quick-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')">
 <label>文件夹</label><div class="csel" id="fwrap"><button type="button" class="csel-btn" id="fbtn"><span class="csel-label" id="flabel">加载中…</span><span class="csel-caret">▾</span></button><div class="csel-menu" id="fmenu"></div></div>
 <button onclick="save()">保存</button><div id="msg"></div>
 <script>
@@ -217,6 +218,8 @@ aside.preview{display:flex!important;position:fixed;left:0;top:57px;height:calc(
 #expandBtn{display:flex;position:fixed;left:10px;bottom:9px;z-index:40;width:46px;height:46px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.22);align-items:center;justify-content:center;background:var(--card);border:1px solid var(--border);color:var(--text);font-size:16px;cursor:pointer;opacity:.38;transition:opacity .2s ease,border-color .2s ease,color .2s ease}
 aside:hover~#expandBtn,#edgeHover:hover+#expandBtn,#expandBtn:hover,#expandBtn:focus-visible{opacity:1;border-color:var(--accent);color:var(--accent)}
 #bottomnav{display:none}
+.softframe{width:100%;height:calc(100dvh - 158px);border:0;display:block;background:transparent}
+@media(max-width:700px){.softframe{height:calc(100dvh - 196px)}body.view-software .searchwrap{display:none!important}body.view-software .softframe{height:calc(100dvh - 86px)}}
 #sideScrim{display:none}
 .drawerhead{display:none}
 .folder{height:30px;min-height:30px;padding:0 8px 0 4px;margin:0 2px;border-radius:6px;cursor:pointer;font-size:.9rem;line-height:1.5;border:1px solid transparent;display:flex;align-items:center;gap:3px;position:relative}
@@ -435,18 +438,33 @@ border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-
 .planet-nav{margin:10px 2px 4px;border:1.5px dashed #a78bfa!important;background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(219,39,119,.08))!important;border-radius:12px}
 .planet-nav .ftitle{font-weight:750;color:#7c3aed}[data-theme=dark] .planet-nav .ftitle,[data-theme=forest] .planet-nav .ftitle{color:#c4b5fd}
 .planet-tag{flex:none;font-size:10px;color:#7c3aed;border:1px solid #c4b5fd;border-radius:99px;padding:0 6px;line-height:17px}
-.planet-hero{grid-column:1/-1;border-radius:16px;padding:16px 18px;color:#fff;background:radial-gradient(2px 2px at 18% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 22%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 86% 62%,#fde68a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 42% 74%,#fff 50%,transparent 51%),linear-gradient(135deg,#312e81,#6d28d9 58%,#be185d);box-shadow:0 10px 26px rgba(109,40,217,.32)}
-.planet-hero h3{margin:0;font-size:1.25rem;letter-spacing:.04em}.planet-hero p{margin:5px 0 0;opacity:.88;font-size:.86rem}
-.planet-hero .ph-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.planet-hero button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(4px)}
-.planet-hero button:hover{background:rgba(255,255,255,.28)}
-.planet-folder{border-left:4px solid #8b5cf6!important;background:linear-gradient(90deg,rgba(139,92,246,.13),transparent 65%)!important;font-size:1rem!important}
-.planet-folder .cnt{color:#7c3aed;font-weight:700}
+.planet-hero{grid-column:1/-1;border-radius:14px;padding:14px 16px;color:#fff;background:radial-gradient(2px 2px at 18% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 22%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 86% 62%,#fde68a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 42% 74%,#fff 50%,transparent 51%),linear-gradient(135deg,#312e81,#6d28d9 58%,#be185d);box-shadow:0 10px 26px rgba(109,40,217,.32)}
+.planet-hero h3{margin:0;font-size:1.15rem;letter-spacing:.03em}.planet-hero p{margin:4px 0 0;opacity:.88;font-size:.85rem}
+.planet-hero .ph-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.planet-hero button{padding:4px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c9cdf5;font-size:13px;min-height:30px}
+.planet-hero button:hover{background:rgba(139,92,246,.16);border-color:rgba(165,180,255,.28);color:#fff}
+.seghead.planet-folder{position:relative;cursor:default;margin-bottom:2px}
+.planet-folder .pf-name{font-size:17px;font-weight:750;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.planet-folder .cnt{color:var(--faint);font-size:12px;font-weight:400;white-space:nowrap}
+.planet-folder .pf-sp{flex:1}
+.pf-acts{display:flex;align-items:center;gap:2px;flex:none;transition:opacity .12s}
+.pf-ghost{white-space:nowrap;padding:4px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:13px;min-height:30px;cursor:pointer}
+.pf-ghost:hover{background:var(--hover);color:var(--text);border-color:var(--border)}
+.pf-dots{padding:4px 9px;font-size:16px;line-height:1}
+.pf-menu{display:none;position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:168px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:6px}
+.pf-menu.show{display:block}
+.pf-menu button{display:flex;width:100%;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:13.5px;cursor:pointer;text-align:left;min-height:34px}
+.pf-menu button:hover{background:var(--hover)}
+.pf-menu .pf-danger{color:var(--danger,#dc2626)}
+.pf-menu hr{border:0;border-top:1px solid var(--border);margin:5px 4px}
+@media(hover:hover){.planet-folder .pf-acts{opacity:0;pointer-events:none}.planet-folder:hover .pf-acts,.planet-folder:focus-within .pf-acts{opacity:1;pointer-events:auto}}
+@media(hover:none){.planet-folder .pf-acts{opacity:.9}}
+@media(max-width:760px){.planet-folder .pf-name{font-size:16px}}
 .trash-head{opacity:.75;cursor:pointer}.trash-head:hover{opacity:1}
 /* 神秘星球整站皮肤：仅在星球内（html[data-planet]），离开/锁定即摘除，原主题变量不被改写 */
-html[data-planet]{color-scheme:dark;--bg:#171d47;--side:rgba(27,33,78,.62);--card:rgba(42,48,102,.58);--input:rgba(20,25,64,.88);
---text:#eef0ff;--muted:#bcc3f2;--faint:#959ed2;--border:rgba(165,180,255,.30);--accent:#a78bfa;--folder:#93c5fd;
---accent-soft:rgba(139,92,246,.30);--hover:rgba(139,92,246,.16);--shadow:0 2px 10px rgba(2,4,20,.45),0 10px 30px rgba(2,4,20,.30);
+html[data-planet]{color-scheme:dark;--bg:#171d47;--side:rgba(27,33,78,.62);--card:#262e63;--input:rgba(20,25,64,.88);
+--text:#eef0ff;--muted:#bcc3f2;--faint:#959ed2;--border:rgba(165,180,255,.30);--accent:#a78bfa;--folder:#c4b5fd;
+--accent-soft:rgba(139,92,246,.30);--hover:rgba(139,92,246,.16);--shadow:0 1px 3px rgba(2,4,20,.35),0 4px 14px rgba(2,4,20,.25);
 --bar:#1d2257;--bar-text:#eef0ff;--danger:#fb7185;
 --st-ok:#4ade80;--st-ok-bg:#14532d;--st-ok-fg:#bbf7d0;--st-bad:#fb923c;--st-bad-bg:#431407;--st-bad-fg:#fed7aa;
 --st-dead:#f87171;--st-dead-bg:#450a0a;--st-dead-fg:#fecaca;--st-blocked:#c4b5fd;--st-blocked-bg:#2e1065;--st-blocked-fg:#ede9fe;
@@ -462,14 +480,13 @@ html[data-planet] header{background:rgba(22,28,72,.88);border-bottom-color:rgba(
 html[data-planet] aside{background:var(--side);transition:background .4s ease}
 html[data-planet] main{background:transparent}
 html[data-planet] .item{transition:background .35s ease,border-color .2s,box-shadow .2s}
-html[data-planet] .item:hover{border-color:rgba(167,139,250,.55);box-shadow:0 4px 18px rgba(76,29,149,.45),0 0 0 1px rgba(167,139,250,.18)}
+html[data-planet] .item:hover{border-color:rgba(167,139,250,.55)}
 html[data-planet] .item.sel{border-color:var(--accent);background:rgba(76,29,149,.42)}
 html[data-planet] .planet-hero{background:linear-gradient(135deg,rgba(76,29,149,.52),rgba(30,27,75,.34) 62%,rgba(30,58,138,.30));border:1px solid rgba(167,139,250,.38);box-shadow:0 12px 34px rgba(2,4,20,.42),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 html[data-planet] .planet-nav{border-color:rgba(167,139,250,.65)!important;background:linear-gradient(135deg,rgba(124,58,237,.30),rgba(37,99,235,.16))!important}
 html[data-planet] .planet-nav .ftitle{color:#ddd6fe}
 html[data-planet] .planet-tag{color:#c4b5fd;border-color:rgba(196,181,253,.55)}
-html[data-planet] .planet-folder{background:linear-gradient(90deg,rgba(139,92,246,.22),transparent 65%)!important}
-html[data-planet] .planet-folder .cnt{color:#c4b5fd}
+html[data-planet] .pf-ghost{color:#c9cdf5}html[data-planet] .pf-ghost:hover{color:#fff}
 html[data-planet] .trash-head{color:var(--muted)}
 html[data-planet] dialog{background:rgba(28,34,84,.95);border:1px solid rgba(151,164,255,.26);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 html[data-planet] dialog::backdrop{background:rgba(3,5,18,.66)}
@@ -563,6 +580,12 @@ body.rocket-shake{animation:rocketShake .55s linear}
 .ftrow .ftname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ftguide{flex:none;width:13px;align-self:stretch;border-left:1px solid var(--border);margin-left:5px}
 @media(max-width:700px){.ftree{max-height:210px}.ftrow{min-height:44px;font-size:15px}}
+/* 文件夹选择：一级可折叠，默认只展开选中分支，列表不拉长（Sze 2026-12-22） */
+.fttoggle{flex:none;width:32px;align-self:stretch;margin:-6px 0 -6px -8px;border:0;background:none;cursor:pointer;color:var(--muted);font-size:13px;padding:0;border-radius:7px;line-height:1}
+.fttoggle:hover{background:var(--hover);color:var(--accent)}
+.fttogsp{flex:none;width:24px}
+.ftdot{flex:none;width:7px;height:7px;border-radius:99px;background:var(--accent);display:none}
+@media(max-width:700px){.fttoggle{width:36px}.fttogsp{width:28px}}
 dialog.detaildlg .dquick{display:block}
 dialog.detaildlg .dquick .addstar{margin-top:10px}
 dialog.hmdlg .hmhead{display:flex;align-items:center;gap:10px;position:sticky;top:-24px;z-index:7;background:color-mix(in srgb,var(--card) 90%,var(--bg));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:-8px 0 8px;padding:14px 0 10px;border-bottom:1px solid var(--border)}
@@ -634,9 +657,10 @@ dialog.hmdlg #dlgBody{flex:1;min-height:0;display:flex;flex-direction:column;ove
 .dashcard.merged:not(.expanded) .modlist{height:365px;overflow:hidden;align-content:start}
 .dashcard.merged.cols-2:not(.expanded) .modlist,.dashcard.merged.size-lg:not(.cols-1):not(.expanded) .modlist{height:180px}
 @media(max-width:760px){.dashcard.merged:not(.expanded) .modlist{height:365px!important}}
-.dashcard.merged>.cnt{margin:6px 0 0;height:18px;line-height:18px}
+.dashcard.merged>.cnt{margin:6px 0 0;min-height:22px;line-height:1.65;padding-bottom:3px;box-sizing:border-box;overflow:visible}
+.dashcard.merged{padding-bottom:16px}
 .dashcard.merged{position:relative}
-.dashcard.merged .merged-actions{position:absolute;right:14px;bottom:13px;height:18px;display:flex;gap:12px;align-items:center;margin:0}
+.dashcard.merged .merged-actions{position:absolute;right:14px;bottom:16px;min-height:22px;display:flex;gap:12px;align-items:center;margin:0}
 .dashcard.merged .merged-actions .more{font-size:12px;color:var(--accent);cursor:pointer;font-weight:500;white-space:nowrap}
 .hotselwrap{margin-left:auto;flex:none}
 .dashcard h4 .hotselwrap+.more,.dashcard h4 .ranktoggle+.more{margin-left:8px}
@@ -654,7 +678,85 @@ dialog.hmdlg #dlgBody{flex:1;min-height:0;display:flex;flex-direction:column;ove
 .srcfold{border:1px dashed color-mix(in srgb,var(--border) 80%,transparent);border-radius:9px;padding:6px 10px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
 .srcicon:hover{color:#0e7490;background:color-mix(in srgb,#0891b2 14%,transparent)}
 .notesum{font-size:.84rem;color:#c2410c;text-decoration:none;border-bottom:none;font-style:italic;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;line-height:1.35}
+/* 书签详情（同软件页逻辑）：同一只读内容，手机整页推入、桌面居中面板，点「编辑」再改 */
+#bmDetailPage{display:flex;position:fixed;inset:0;z-index:90;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:rgba(15,23,42,.45);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
+#bmDetailPage.open{opacity:1;visibility:visible}
+#bmDetailBody{width:min(640px,100%);max-height:calc(100dvh - 48px);overflow-y:auto;overflow-x:hidden;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.28);padding:0 22px 22px;box-sizing:border-box}
+body.bmdetail-noscroll{overflow:hidden}
+#bmDetailPage .bdpbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 0 8px;background:var(--bg)}
+#bmDetailPage .bdpback{border:none;background:none;color:var(--accent);font-size:16px;font-weight:600;padding:6px 8px 6px 0;min-height:40px;cursor:pointer}
+#bmDetailPage .bdpbaracts{display:flex;gap:8px;flex:none}
+#bmDetailPage .bdpedit,#bmDetailPage #d_archive button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:50%;width:40px;height:40px;min-height:40px;padding:0;font-size:17px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#bmDetailPage #d_archive{display:inline-flex}
+#bmDetailPage .bdphead{display:flex;gap:12px;align-items:center;margin-top:2px}
+#bmDetailPage .bdpfav .favwrap{width:44px;height:44px}
+#bmDetailPage .bdpfav .favletter{border-radius:13px;font-size:22px}
+#bmDetailPage .bdpfav img.fav{border-radius:13px}
+#bmDetailPage .bdpheadmain{min-width:0;flex:1}
+#bmDetailPage .bdptitlerow{display:flex;align-items:center;gap:6px;min-width:0}
+#bmDetailPage h3{margin:0;font-size:1.15rem;line-height:1.22;overflow-wrap:anywhere;min-width:0;flex:1}
+#bmDetailPage .bdpstar{border:none;background:none;font-size:19px;line-height:1;padding:0 2px;flex:none;color:var(--faint)}
+#bmDetailPage .bdpstar.on{color:#f59e0b}
+#bmDetailPage .bdpsummary{margin-top:2px;color:var(--muted);font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+#bmDetailPage .bdpfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px;margin-top:14px;text-align:center}
+#bmDetailPage .bdpfact{min-width:0}
+#bmDetailPage .bdpfact .k{color:var(--faint);font-size:11px;margin-bottom:2px;white-space:nowrap}
+#bmDetailPage .bdpfact .v{font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+#bmDetailPage .bdpsec{margin-top:12px;border-top:1px solid var(--border);padding-top:8px}
+#bmDetailPage .bdpsec>h4{margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+#bmDetailPage .bdpnote{color:color-mix(in srgb,var(--text) 86%,var(--muted));font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+#bmDetailPage .bdplink{display:flex;align-items:center;gap:10px;padding:10px 2px;min-height:44px;color:var(--text);text-decoration:none;font-size:14px;border-bottom:1px solid var(--border);box-sizing:border-box}
+#bmDetailPage .bdplink:last-child{border-bottom:none}
+#bmDetailPage .bdplink .lb{flex:none;font-weight:600}
+#bmDetailPage .bdplink .sub{flex:1;min-width:0;color:var(--faint);font-size:12.5px;overflow-wrap:anywhere}
+#bmDetailPage .bdplink .act{flex:none;color:var(--accent);font-size:13.5px;font-weight:600}
+#bmDetailPage .bdprow{display:flex;gap:10px;padding:7px 2px;font-size:13.5px;line-height:1.55;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)}
+#bmDetailPage .bdprow:last-child{border-bottom:none}
+#bmDetailPage .bdprow .k{flex:none;width:64px;color:var(--faint);font-size:12.5px;padding-top:1px}
+#bmDetailPage .bdprow .v{flex:1;min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+.notesum{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#bmDetailPage{display:block;padding:0;background:var(--bg);overflow-y:auto;overflow-x:hidden;opacity:1;transform:translateX(102%);transition:transform .26s ease,visibility .26s}
+#bmDetailPage.open{transform:translateX(0)}
+#bmDetailBody{width:auto;max-width:640px;max-height:none;overflow:visible;margin:0 auto;border:none;border-radius:0;box-shadow:none;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+}
 .notemark{flex:none;font-size:.85em;cursor:pointer}
+.altmark{position:absolute;right:-5px;bottom:-5px;z-index:2;display:inline-flex;width:13px;height:13px;padding:1.5px;box-sizing:border-box;color:var(--muted);background:var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--border)}.altmark svg{width:100%;height:100%;display:block}
+.altlabel{display:flex!important;align-items:center;gap:6px}.altlabel .altadd{flex:none;width:24px;height:24px;min-height:24px;font-size:15px;margin-left:2px}.altadd:disabled{opacity:.35;cursor:default}
+.altedit{display:flex;flex-direction:column;gap:6px;margin:2px 0 4px}
+.altrow{display:flex;gap:6px;align-items:center}.altrow input{flex:1;min-width:0}
+.altrow button{flex:none;min-height:34px;padding:2px 10px}
+.altrow .altnet{flex:none;min-height:26px;padding:2px 9px;border-radius:999px;font-size:12px;line-height:1.4;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer}
+.altrow .altnet[data-net=lan]{color:#15803d;border-color:color-mix(in srgb,#22c55e 55%,var(--border));background:color-mix(in srgb,#22c55e 12%,var(--surface))}
+.altrow .altnet[data-net=wan]{color:#9333ea;border-color:color-mix(in srgb,#a855f7 55%,var(--border));background:color-mix(in srgb,#a855f7 12%,var(--surface))}
+.altrow .altnet.local{cursor:default;color:var(--muted)}
+.ac-status .netback{margin-left:8px;min-height:26px;padding:2px 10px;border-radius:999px;font-size:12.5px}
+.althelp{font-size:12.5px;color:var(--muted);line-height:1.6}
+.altadd{width:36px;height:36px;min-height:36px;padding:0;font-size:18px;line-height:1;border-radius:50%}
+#batchAltMenu{display:none;position:fixed;left:0;z-index:80;min-width:220px;max-width:320px;max-height:min(46vh,340px);overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.28);padding:6px}
+#batchAltMenu.show{display:block}
+#batchAltMenu .mvitem{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;font-size:13.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#batchAltMenu .mvitem:hover{background:var(--hover)}
+@media(max-width:700px){.altmark{width:12px;height:12px;right:-4px;bottom:-4px}}
+.altcompact{border-top:1px solid color-mix(in srgb,var(--border) 55%,transparent);margin-top:0;padding:9px 0 2px;display:flex;flex-direction:column;gap:7px}
+.altcompact .ac-head{font-weight:650;font-size:15px}
+.altcompact .ac-item{display:flex;align-items:center;gap:7px;min-width:0;font-size:14px}
+.altcompact .ac-item>span:first-child{font-weight:600;white-space:nowrap}
+.altcompact .ac-adv{font-size:14px;color:var(--muted)}
+.altcompact .ac-adv summary{cursor:pointer;padding:2px 0}
+.altcompact .ac-adv .ac-item{margin-top:6px}
+.altcompact .altprobe-inputwrap{margin-left:auto;display:flex;gap:6px;flex:none}
+.altcompact .altprobe-inputwrap input{width:220px;max-width:220px;box-sizing:border-box;font-family:ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:640px){.altcompact .altprobe-inputwrap{flex:1}.altcompact .altprobe-inputwrap input{flex:1;width:auto;max-width:none;min-width:0}}
+.altcompact .netseg{flex:none}
+.altcompact .netseg button{min-height:36px;padding:7px 12px;font-size:14px}
+.altcompact .ac-status{font-size:12.5px;color:var(--muted);line-height:1.6}
+.altcompact .probe-rows{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.altcompact .probe-row{display:flex;gap:6px;align-items:center}
+.altcompact .probe-row .plabel{width:76px;flex:none}
+.altcompact .probe-row .purl{flex:1;min-width:0;width:220px;max-width:320px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.altcompact .probe-row button{flex:none;min-height:36px;font-size:14px;padding:2px 10px}
+@media(max-width:640px){.altcompact .netseg{margin-left:0}.altcompact .probe-row .purl{max-width:none}}
 .mode-compact .info{display:flex;align-items:center;gap:9px;min-width:0}
 .mode-compact .info a{flex:0 1 auto;min-width:0}
 .mode-compact .compactnote{flex:1 1 auto;min-width:0;margin-top:0;cursor:pointer}
@@ -687,7 +789,8 @@ font-size:.94rem;color:var(--text);text-decoration:none;transition:background .1
 .iconwall .freqcnt{margin-left:1px;flex:none;font-size:11px;color:var(--faint);font-weight:400;white-space:nowrap}
 .bigsearch{width:100%;padding:15px 18px;font-size:17px;border:1px solid var(--border);border-radius:14px;
 background:var(--input);color:var(--text);margin-bottom:14px;box-shadow:var(--shadow)}
-.seghead{display:flex;align-items:center;gap:9px;margin:20px 0 10px;cursor:pointer;font-weight:700;font-size:15px}
+.seghead{display:flex;align-items:center;gap:9px;margin:20px 0 10px;cursor:pointer;font-weight:700;font-size:15px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.seghead:active{background:var(--accent-soft);border-radius:10px}
 .segbar{width:5px;height:20px;border-radius:3px;background:var(--accent)}
 .seghead .cnt{color:var(--faint);font-size:12px;font-weight:400}
 .seglist{display:flex;flex-direction:column}
@@ -777,6 +880,8 @@ background:color-mix(in srgb,var(--accent-soft) 88%,var(--card));backdrop-filter
 #banner button{flex:none;white-space:nowrap}
 #banner .checkline{flex-wrap:nowrap}
 @media(max-width:700px){#banner{left:12px;right:12px}}
+/* 桌面横幅吸顶占位：滑回顶部时推开标题不遮挡，滚动时仍停在顶栏下 */
+@media(min-width:701px){#banner{position:sticky;top:calc(var(--headerH,57px) + 8px);margin:8px 16px 0}}
 dialog label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
 dialog input,dialog select{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:var(--input);color:var(--text)}
 dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
@@ -785,6 +890,9 @@ dialog.detaildlg h3{font-size:16px;margin-bottom:8px!important}
 dialog.detaildlg label{margin:7px 0 3px;font-size:12px}
 dialog.detaildlg input,dialog.detaildlg select,dialog.detaildlg textarea{padding:7px 9px;font-size:14px;border-radius:8px}
 dialog.detaildlg textarea{width:100%;border:1px solid var(--border);background:var(--input);color:var(--text);font-family:inherit;line-height:1.45;resize:vertical;min-height:38px}
+/* 标题框默认一行，长标题自动长高最多三行内滚，不占地方（Sze 2026-12-22） */
+dialog textarea.titlegrow{resize:none;overflow-y:hidden;line-height:1.45;box-sizing:border-box}
+dialog textarea.titlegrow::placeholder{font-size:12.5px;color:var(--faint)}
 dialog.detaildlg .row{margin-top:12px}
 dialog.detaildlg .dinfo{font-size:12.5px;line-height:1.5;color:var(--muted);background:var(--hover);border-radius:9px;padding:5px 10px}
 dialog.detaildlg .dinfo .dwarn{color:#b45309}
@@ -804,12 +912,21 @@ dialog.detaildlg .dmore{margin:10px 0 0;border:1px dashed color-mix(in srgb,var(
 dialog.detaildlg .dmore summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
 dialog.detaildlg .dmore[open] summary{color:var(--accent)}
 dialog.detaildlg .dquick{display:block}
-dialog.detaildlg .dquick .addstar{width:auto;margin:0;min-height:36px}
+dialog.detaildlg .dquick .addstar{width:100%;margin:14px 0 2px;min-height:38px}
+dialog.detaildlg .dmore{padding:8px 12px 10px}
+dialog.detaildlg .dmore[open] summary{margin-bottom:2px}
+dialog.detaildlg .diconlabel{display:flex;align-items:center;gap:7px}
+dialog.detaildlg .diconlabel img{width:20px;height:20px;flex:none;border-radius:5px;object-fit:contain;background:var(--hover)}
+dialog.detaildlg .diconrow{display:flex;gap:8px;align-items:stretch}
+dialog.detaildlg .diconrow input{flex:1;min-width:0;height:38px}
+dialog.detaildlg .diconrow button{flex:none;height:38px;min-height:38px;padding:0 14px}
+dialog.detaildlg .diconhelp{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.55}
 #ctxmenu{display:none;position:fixed;z-index:50;background:var(--card);border:1px solid var(--border);border-radius:12px;
 box-shadow:0 12px 36px rgba(0,0,0,.22);padding:6px;min-width:168px;max-height:calc(100vh - 16px);overflow-y:auto;scrollbar-width:thin}
 #ctxmenu div{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px}
 #ctxmenu div:hover{background:var(--hover)}#ctxmenu .danger{color:var(--danger)}
-#toasts{position:fixed;bottom:20px;right:20px;z-index:60;display:flex;flex-direction:column;gap:8px}
+#toasts{position:fixed;bottom:20px;right:20px;z-index:130;display:flex;flex-direction:column;gap:8px}
+#bmDetailPage .bdpedit.copied{color:#15803d;border-color:#22c55e;background:color-mix(in srgb,#22c55e 14%,var(--card))}
 .toast{background:var(--bar);color:var(--bar-text);padding:11px 16px;border-radius:11px;font-size:14px;
 box-shadow:0 8px 26px rgba(0,0,0,.25);animation:tin .18s ease-out;max-width:86vw}
 .toast.err{background:var(--danger);color:#fff}
@@ -1045,11 +1162,13 @@ input[type=file]::file-selector-button{border:1px solid var(--border);border-rad
 .hl-src{margin-top:5px}
 .dashcard .hl-bigsub{white-space:nowrap;font-size:.68rem}
 .hl-chong .seg{white-space:nowrap}
-.dashcard.expanded[data-mod=calendar]{max-height:440px;overflow:hidden}
-.dashcard.expanded[data-mod=calendar] .hl-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
-.dashcard.expanded[data-mod=calendar] .hl-yiji{grid-template-rows:max-content max-content;align-content:start;flex:1;min-height:96px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;padding-right:2px}
-.dashcard.expanded[data-mod=calendar] .hl-chong,.dashcard.expanded[data-mod=calendar] .hl-src{flex:none}
-.dashcard.expanded[data-mod=calendar] .hl-detail{flex:none;max-height:64px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+/* 黄历展开：卡高加一行多冗余（桌面468/手机488，底部来源行完整露出），整个正文只留一个滚动区（宜忌/详情不再各自滚动） */
+.dashcard.expanded[data-mod=calendar]{max-height:468px;overflow:hidden;padding-top:8px;padding-bottom:8px}
+.dashcard.expanded[data-mod=calendar] h4{margin-bottom:3px}
+@media(max-width:760px){.dashcard.expanded[data-mod=calendar]{max-height:488px}}
+.dashcard.expanded[data-mod=calendar] .hl-wrap{flex:1;min-height:0;display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;padding-right:2px}
+.dashcard.expanded[data-mod=calendar] .hl-yiji{grid-template-rows:max-content max-content;align-content:start;overflow:visible}
+.dashcard.expanded[data-mod=calendar] .hl-detail{max-height:none;overflow:visible}
 .dashcard.expanded[data-mod=calendar] .hl-core{gap:9px;padding:0}
 .dashcard.expanded[data-mod=calendar] .hl-big{padding:5px 8px 4px}
 .dashcard.expanded[data-mod=calendar] .hl-daynum{font-size:1.6rem}
@@ -1071,13 +1190,13 @@ html[data-planet] .hl-chong{background:rgba(30,36,88,.45)}
 html[data-planet] .dashcard[data-mod=calendar] .calcell.today{background:rgba(153,27,27,.55);color:#fecaca}
 html[data-planet] .wx-hero{background:linear-gradient(135deg,#1e3a5f,#274b7a 55%,#35507e);box-shadow:0 6px 18px rgba(15,23,64,.5)}
 html[data-planet] .wxwarn{background:rgba(69,26,3,.72);color:#fcd34d}
-.dashcard.expanded[data-mod=calendar] .hl-yiji{margin:5px 0 0;gap:5px}
-.dashcard.expanded[data-mod=calendar] .hl-yiji .hl-yi,.dashcard.expanded[data-mod=calendar] .hl-yiji .hl-ji{padding:4px 7px}
+.dashcard.expanded[data-mod=calendar] .hl-yiji{margin:4px 0 0;gap:4px}
+.dashcard.expanded[data-mod=calendar] .hl-yiji .hl-yi,.dashcard.expanded[data-mod=calendar] .hl-yiji .hl-ji{padding:3px 7px}
 .dashcard.expanded[data-mod=calendar] .hl-pills{gap:4px}
 .dashcard.expanded[data-mod=calendar] .hl-pills i{padding:0 7px;font-size:.8rem;line-height:1.5}
-.dashcard.expanded[data-mod=calendar] .hl-chong{margin-top:4px;padding:4px 8px;line-height:1.45}
-.dashcard.expanded[data-mod=calendar] .hl-detail{margin-top:5px;padding-top:5px;line-height:1.5;font-size:.82rem}
-.dashcard.expanded[data-mod=calendar] .hl-src{margin-top:4px}
+.dashcard.expanded[data-mod=calendar] .hl-chong{margin-top:3px;padding:3px 8px;line-height:1.42}
+.dashcard.expanded[data-mod=calendar] .hl-detail{margin-top:4px;padding-top:4px;line-height:1.45;font-size:.82rem}
+.dashcard.expanded[data-mod=calendar] .hl-src{margin-top:3px}
 /* 天气大卡横向充实：hero 拉开、chips 均布、逐时条填满；老黄历小卡紧凑、展开占大卡 */
 .dashcard.size-lg[data-mod=weather_today] .wx-hero{padding:10px 16px}
 .dashcard.size-lg[data-mod=weather_today] .wx-top{gap:22px}
@@ -1211,6 +1330,9 @@ background:color-mix(in srgb,var(--sc) 9%,var(--card));border-radius:10px;paddin
 }
 
 .dashcard.expanded[data-mod=weather_today]{max-height:640px;overflow-y:auto;scrollbar-width:thin}
+.dashcard[data-mod=weather_today]:not(.expanded) .wx-metrics{display:none!important}
+.dashcard[data-mod=weather_today]:not(.expanded) .wx-chips{display:flex!important}
+.dashcard.expanded[data-mod=weather_today] .wx-chips{display:none!important}
 /* 内容自适应高度：同行不等高拉伸，避免大空白；空模块由 JS 隐藏 */
 .dashgrid{align-items:start}
 .dashcard{height:auto;align-self:start;display:flex;flex-direction:column}
@@ -1299,6 +1421,11 @@ color:var(--text);background:color-mix(in srgb,var(--card) 88%,transparent);bord
 border:1px solid var(--border);color:var(--faint);font-size:11px;font-weight:400;cursor:pointer;vertical-align:2px;margin-left:5px;flex:none}
 .helpq:hover{color:var(--accent);border-color:var(--accent)}
 .helpbody{font-size:13.5px;line-height:1.85;color:var(--text)}
+dialog.helppop{position:fixed;inset:0;margin:auto;width:fit-content;max-width:calc(100vw - 40px);height:fit-content;max-height:calc(100dvh - 40px);border:0;padding:0;background:transparent;overflow:visible}
+dialog.helppop::backdrop{background:rgba(15,23,42,.45)}
+.helppopcard{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;max-width:min(440px,100%);max-height:80dvh;overflow:auto;padding:18px 20px;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.helppopcard h4{margin:0 0 8px;font-size:15px}
+.helppopcard .row{display:flex;justify-content:flex-end;margin-top:14px}
 .helpbody b{color:var(--accent)}
 .guide details{border-bottom:1px dashed var(--border);padding:8px 2px}
 .guide details:last-child{border-bottom:0}
@@ -1336,7 +1463,14 @@ border:1px solid var(--border);color:var(--faint);font-size:11px;font-weight:400
 .dashcard.cols-1 .modlist{display:flex;flex-direction:column}
 @media(max-width:760px){.dashcard.cols-2 .modlist{grid-template-columns:1fr}}
 /* 手机最常打开单列：双列标题只剩一字，单列标题/域名/次数都看全（桌面不动） */
-@media(max-width:700px){.dashcard[data-mod=frequent] .iconwall{grid-template-columns:1fr}.dashcard[data-mod=frequent] .iconwall a .tiledom{max-width:38%}}
+@media(max-width:700px){.dashcard[data-mod=frequent] .iconwall,.dashcard[data-mod=frequent].cols-2 .iconwall{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
+.dashcard[data-mod=frequent] .iconwall a{flex-wrap:nowrap;overflow:hidden;box-sizing:border-box;height:100%}
+.dashcard[data-mod=frequent] .iconwall a .tiletitle{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dashcard[data-mod=frequent] .iconwall a .tiledom{display:none}
+.dashcard[data-mod=frequent] .iconwall a .freqcnt{flex:none;margin-left:auto}
+.dashcard[data-mod=frequent] h4{flex-wrap:nowrap;white-space:nowrap}
+.dashcard[data-mod=frequent] .ranktoggle{margin-left:auto}
+.dashcard[data-mod=frequent] .ranktoggle button{padding:2px 7px;font-size:11.5px}}
 .hmcolstag{display:block;font-size:10.5px;color:var(--faint);font-weight:400;margin-top:2px}
 .hmtile{flex-direction:column}
 .dashcard[data-mod=todo] .dashrow{display:flex;width:auto;margin-right:0}
@@ -1418,11 +1552,12 @@ border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 32px rgba(0,
 .addprev img{width:28px;height:28px;border-radius:8px;flex:none;background:var(--card)}
 .addprev .dom{font-weight:650}
 .addprev .cnt{font-size:12px}
-.addstar{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;min-height:42px;width:100%;text-align:left}
-.addstar .st{font-size:19px;line-height:1;color:var(--faint)}
+.addstar{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;min-height:42px;width:100%;max-width:100%;overflow:hidden;text-align:left}
+.addstar .st{flex:none;font-size:19px;line-height:1;color:var(--faint)}
+.addstar .addstar-txt{flex:none;white-space:nowrap}
 .addstar.on{border-color:#f59e0b;color:var(--text);background:color-mix(in srgb,#f59e0b 10%,transparent)}
 .addstar.on .st{color:#f59e0b}
-.addstar .cnt{margin-left:auto;font-size:12px;color:var(--faint);text-align:right}
+.addstar .cnt{flex:1 1 auto;min-width:0;margin-left:auto;font-size:12px;line-height:1.35;color:var(--faint);text-align:right;white-space:normal;word-break:break-all}
 #f_hint:not(:empty){display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:var(--hover);font-size:12.5px}
 #f_hint.warn{background:#fef3c7;color:#92400e;font-weight:600;border-radius:10px;line-height:1.6}
 [data-theme=dark] #f_hint.warn{background:#3a2f14;color:#fcd34d}
@@ -1454,15 +1589,15 @@ html.modal-open,body.modal-open{overflow:hidden!important;overscroll-behavior:no
 .setwrap .setwide input[type=text],.setwrap .setwide input:not([type]){max-width:560px}
 .setwrap .viewcard label{margin:10px 0 4px}
 .setwrap .viewcard p{margin:6px 0}
-.setgroup{margin:14px 2px -2px}
+.setgroup{margin:16px 2px 8px;border-bottom:2px solid var(--border);padding-bottom:7px}
 .setgroup:first-child{margin-top:0}
 .setgroup h3{margin:0;font-size:1.02rem;display:flex;align-items:center;gap:8px}
 .setgroup p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
-.setrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--border)}
+.setrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--border) 55%,transparent)}
 .setrow:first-of-type{border-top:0;padding-top:2px}
 .setrow button{margin-left:auto}
 .setgroup h3{font-size:16px;font-weight:700;line-height:1.4}
-.setwrap .viewcard h4{font-size:15px;font-weight:650;line-height:1.45}
+.setwrap .viewcard h4{font-size:15px;font-weight:650;line-height:1.45;border-bottom:1px solid var(--border);padding-bottom:7px}
 .setrow{font-size:14px;line-height:1.55}
 .setrow>span:first-child,.setrow>label{font-size:14px;font-weight:600;color:var(--text)}
 .setrow .cnt{font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.55}
@@ -1482,31 +1617,31 @@ html.modal-open,body.modal-open{overflow:hidden!important;overscroll-behavior:no
 .cscheck{display:flex!important;align-items:center;gap:8px;margin:10px 0 0!important;color:var(--text)!important;font-size:14px!important;font-weight:600;cursor:pointer;white-space:nowrap}
 .cscheck input[type=checkbox]{width:18px!important;height:18px;max-width:none!important;flex:none;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
 .csrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.csrow>span{font-weight:600;line-height:40px}
+.csrow>span{font-weight:600;line-height:32px}
 .csrow label{display:flex!important;align-items:center;gap:8px;margin:0!important;font-size:14px;font-weight:600}
-.csrow select,.csrow input[type=time],.csrow button{height:40px;min-height:40px;box-sizing:border-box;margin:0;padding-top:0;padding-bottom:0;vertical-align:middle}
+.csrow select,.csrow input[type=time],.csrow button{height:32px;min-height:32px;box-sizing:border-box;margin:0;padding-top:0;padding-bottom:0;vertical-align:middle}
 .csrow select,.csrow input[type=time]{width:124px;max-width:124px;flex:none}
 .csrow select,.csrow input[type=time]{display:block;margin-top:4px;width:150px;max-width:150px}
 .csrow button{flex:none}
-.schedulebox{display:inline-flex;align-items:stretch;height:40px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);box-sizing:border-box}
+.schedulebox{display:inline-flex;align-items:stretch;height:32px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);box-sizing:border-box}
 .schedulebox label{display:flex!important;margin:0!important}
-.schedulebox select,.schedulebox input[type=time]{border:0!important;border-radius:0!important;background:transparent!important;height:38px!important;min-height:38px!important;margin:0!important;box-shadow:none!important}
-.schedulebox select{width:92px!important;max-width:92px!important;padding-left:12px}
+.schedulebox select,.schedulebox input[type=time]{border:0!important;border-radius:0!important;background:transparent!important;height:30px!important;min-height:30px!important;margin:0!important;box-shadow:none!important;font-size:14px;font-family:inherit}
+.schedulebox select{width:76px!important;max-width:76px!important;padding-left:10px}
 .schedulebox input[type=time]{width:128px!important;max-width:128px!important;border-left:1px solid var(--border)!important;padding-left:12px}
-.scopegrid{display:grid;grid-template-columns:110px minmax(0,1.55fr) minmax(0,1fr);gap:10px 18px;margin-top:10px;font-size:14px;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px;align-items:start}
-.scopegrid>span{font-weight:600;padding-top:2px;white-space:nowrap}
-.scopegrid label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;align-items:start;margin:0;line-height:1.5;cursor:pointer}
-.scopegrid input{width:auto;margin:4px 0 0}
+.scopegrid{display:grid;grid-template-columns:110px minmax(0,1.55fr) minmax(0,1fr);gap:10px 18px;margin-top:10px;font-size:14px;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px;align-items:center}
+.scopegrid>span{font-weight:600;white-space:nowrap}
+.scopegrid label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;align-items:center;margin:0;line-height:1.5;cursor:pointer}
+.scopegrid input{width:auto;margin:0}
 .scopegrid small{display:block;color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px}
 @media(max-width:760px){.scopegrid{grid-template-columns:1fr}.scopegrid>span{padding-top:0}}
 .setrow,.setrow>span:first-child,.setrow>label,.setrow select,.setrow button{font-size:14px}
 .setrow>span:first-child,.setrow>label{font-weight:600;color:var(--text)}
 .switch{display:inline-flex!important;align-items:center;gap:8px;margin:0!important;cursor:pointer;white-space:nowrap}
 .switch input{position:absolute;opacity:0;width:0!important;height:0!important;max-width:none!important;margin:0;padding:0}
-.switch .track{width:42px;height:24px;flex:none;border-radius:99px;background:var(--border);position:relative;transition:background .15s}
-.switch .track::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .15s}
-.switch input:checked+.track{background:var(--accent)}
-.switch input:checked+.track::after{left:21px}
+.switch .track{width:32px;height:18px;flex:none;border-radius:99px;background:var(--border);position:relative;transition:background .15s}
+.switch .track::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .15s}
+.switch input:checked+.track{background:#7a8aa0}
+.switch input:checked+.track::after{left:16px}
 .switch input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
 .setrow button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:640px){.csrow{gap:10px}.csrow label{flex:1 1 120px}.csrow select,.csrow input[type=time]{width:100%;max-width:none}.csrow button{flex:1 1 100%}}
@@ -1666,7 +1801,10 @@ body:not(:has(.item.sel)) .toolbar .trow:first-child>label{display:none}
 .toolbar .trow:first-child>label{display:none!important}
 .seltag{display:none!important}
 .item .starbtn:not(.on){display:none}
-.mode-cards{grid-template-columns:1fr;gap:8px}
+.mode-cards{grid-template-columns:minmax(0,1fr);gap:8px}
+#list>.seghead{margin-top:12px;margin-bottom:0}
+#list>.seghead:first-child{margin-top:0}
+.seglist{min-width:0;max-width:100%}.mode-cards .item{min-width:0;max-width:100%}
 .mode-cards .item{flex-direction:row;align-items:flex-start;padding:10px 12px;height:auto;gap:10px}
 .mode-cards .item:has(.starbtn) .fav,.mode-cards .item:has(.starbtn) .favletter{margin-top:0}
 
@@ -1732,16 +1870,21 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media(max-width:700px){
 .mobonly{display:flex!important}
 #mobGear{display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:42px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:19px;cursor:pointer;flex:none}
-.headright .primary{display:none}
+.headright{display:none!important}
 #homeModBtn,#addBmBtn{display:none!important}
-#mobFloat{display:flex;flex-direction:column;gap:8px;position:fixed;left:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:42}
-#mobFloat button{width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.14);background:color-mix(in srgb,var(--card) 72%,transparent);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);color:var(--text);cursor:pointer;font-size:20px;line-height:1;opacity:.62;transition:opacity .15s ease}
+#mobFloat{display:flex;flex-direction:column;gap:8px;position:fixed;left:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:42;opacity:0;transform:translateX(-72px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#mobFloat.show{opacity:1;transform:none;pointer-events:auto}
+#mobFloat button{width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.14);background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:20px;line-height:1;opacity:.95;transition:opacity .15s ease}
 #mobFloat button:active{opacity:1}
 #mobFloat button.primary{font-size:26px}
 #mobFloat button.primary{background:color-mix(in srgb,var(--accent) 62%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:#fff;font-weight:700}
 #mobFloat button.primary:active{background:var(--accent);border-color:var(--accent)}
 /* 底部留白：滚到底最后一行不被左下悬浮钮挡住 */
-main{padding-bottom:calc(186px + env(safe-area-inset-bottom))}
+main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+body.view-software #mobFloat{display:none!important}
+body.view-software main{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+.dashcard.merged>.cnt{padding-left:54px;box-sizing:border-box}
+.dashgrid{padding-bottom:64px}
 body.readonly #mobGear,body.readonly #mobFloat{display:none!important}
 /* 添加弹窗紧凑：星标只小图标（右上角），保存行吸底，键盘起来可见 */
 dialog.adddlg{padding:12px 16px 12px;max-height:92dvh}
@@ -1858,10 +2001,17 @@ body.readonly #dailyLearn{display:none!important}
 .mode-list .acts{opacity:1;justify-self:end}
 @media(max-width:1100px){.mode-list .item{grid-template-columns:28px minmax(160px,1fr) minmax(140px,200px) minmax(90px,140px) 30px}.mode-list .lcol-date{display:none}}
 @media(max-width:760px){.mode-list .item{grid-template-columns:28px minmax(0,1fr) minmax(76px,118px) 30px;padding-left:12px;column-gap:9px}.mode-list .lcol-folder{display:none}.mode-list .item input[type=checkbox]{display:none}}
+/* 手机星标盖戳往左上角外挪：星标右边缘不进网站图标范围，不盖图标（桌面不变） */
+@media(max-width:700px){
+.mode-cards .item .titlerow .starbtn{top:-13px;left:-10px;width:26px;height:26px;min-width:26px;min-height:26px;font-size:22px;line-height:26px}
+.mode-cards .item:has(.starbtn.on)>.favletter,.mode-cards .item:has(.starbtn.on)>.favwrap,.mode-cards .item:has(.starbtn.on)>.favcol{margin-left:8px}
+.mode-list .item .titlerow .starbtn{top:-11px;left:-11px;width:20px;height:20px;min-width:20px;min-height:20px;font-size:17px;line-height:20px}
+.mode-title .starbtn{top:-8px;left:-8px;width:20px;height:20px;min-width:20px;min-height:20px;padding:0;font-size:15px;line-height:20px}
+}
 
 #apptitle{display:flex;align-items:center;gap:6px}
 #apptitle .brandicon{width:auto}
-#apptitle .brandicon img{width:32px;height:32px;display:block;border-radius:24%}
+#apptitle .brandicon img,#apptitle .brandicon svg{width:32px;height:32px;display:block;border-radius:24%}
 .wm{display:inline-flex;flex-direction:column;line-height:1}
 .wm-en{font-size:15.5px;font-weight:700;letter-spacing:.015em;color:var(--text);white-space:nowrap}
 .wm-en{position:relative}.wm-ver{position:absolute;left:calc(100% + 3px);top:0;font-size:9px;font-weight:600;color:var(--faint);letter-spacing:0}
@@ -1869,12 +2019,11 @@ body.readonly #dailyLearn{display:none!important}
 .wm-line{height:1.5px;background:var(--accent);opacity:.75;margin:2.5px 0 3px;border-radius:2px}
 .wm-zh{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:var(--muted)}
 [data-theme=dark] .wm-zh,[data-theme=forest] .wm-zh{color:#c3cede}
-/* 日期行与图标左边缘齐平,宽度与字标块(图标+Markway)接近,不再旧缩进 */
 #clock{padding-left:0}
 @media(min-width:701px){header{padding-top:8px;padding-bottom:8px}}
 </style></head><body>
 <header>
-<div class="brand"><h1 id="apptitle" title="回到首页"><span class="brandicon"><img src="/icon.svg?v=teal2" alt=""></span><span class="wm"><span class="wm-en">Markway<span class="wm-ver">__MARKWAY_VERSION__</span></span><span class="wm-line"></span><span class="wm-zh"><span>书</span><span>途</span><span>同</span><span>归</span></span></span></h1><div class="brandsub"><span id="clock" aria-label="当前时间"></span><div id="dailyLearn"></div></div></div>
+<div class="brand"><h1 id="apptitle" aria-label="回到首页"><span class="brandicon"><svg viewBox="0 0 512 512" aria-hidden="true"><rect x="2" y="2" width="508" height="508" rx="104" fill="#00b08c"/><polygon points="256,150 40,84 40,372 256,442" fill="#ffffff"/><polygon points="256,150 472,84 472,372 256,442" fill="#dff7ec"/><polygon points="256,120 293,221 400.6,225 315.9,291.5 345.3,395 256,335 166.7,395 196.1,291.5 111.4,225 219,221" fill="#006b52"/><polygon id="netStar" points="256,156 284.2,233.2 366.3,236.2 301.7,286.8 324.2,365.8 256,320 187.8,365.8 210.3,286.8 145.7,236.2 227.8,233.2" fill="#ffc400"/></svg></span><span class="wm"><span class="wm-en">Markway<span class="wm-ver">__MARKWAY_VERSION__</span></span><span class="wm-line"></span><span class="wm-zh"><span>书</span><span>途</span><span>同</span><span>归</span></span></span></h1><div class="brandsub"><span id="clock" aria-label="当前时间"></span><div id="dailyLearn"></div></div></div>
 <button id="menubtn" class="iconbtn" title="文件夹"><svg class="fsvg" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></button>
 <span class="searchwrap"><input type="search" id="q" name="bm-search-q" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索书签 · Ctrl+K" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" title="回车打开搜索结果第一条；布尔：工具 not 失效、邮箱 or 邮件；前缀：/g Google、/b 百度、/gh GitHub；domain:/status:/folder: 组合" autocomplete="off"><div id="engines">
 <button data-eng="bm" class="on" title="在书签里搜">🔖 书签</button><button data-eng="/g" title="Google 搜">Google</button><button data-eng="/b" title="百度搜">百度</button><button data-eng="/gh" title="GitHub 搜">GitHub</button><span id="inclTrashSlot"></span></div><div id="searchHist"></div></span>
@@ -1882,9 +2031,9 @@ body.readonly #dailyLearn{display:none!important}
 <span class="modebtns" id="modebtns" title="显示方式：卡片 / 列表 / 紧凑 / 极简 / 导航（全局可用，按页面记住）">
 <button data-mode="cards" title="卡片显示" aria-label="卡片显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M8 5V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg><span class="modelabel">卡片</span></button><button data-mode="list" title="列表显示" aria-label="列表显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg><span class="modelabel">列表</span></button>
 <button data-mode="compact" title="紧凑显示" aria-label="紧凑显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 9.5h16M4 14h16M4 18.5h16"/></svg><span class="modelabel">紧凑</span></button><button data-mode="minimal" title="极简显示（多列密排）" aria-label="极简显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg><span class="modelabel">极简</span></button><button data-mode="title" title="导航瓷砖显示" aria-label="导航瓷砖显示"><svg class="modeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span class="modelabel">导航</span></button></span>
-<button id="mobGear" onclick="pick('settings')" title="设置" aria-label="设置">⚙️</button><button onclick="location.href='/software'" title="软件收藏">🧩 软件</button><button class="primary" onclick="openAdd()">+ 书签</button></div>
+<button id="mobGear" onclick="pick('settings')" title="设置" aria-label="设置">⚙️</button><button onclick="pick('software')" title="软件收藏" style="display:inline-flex;align-items:center;gap:6px"><svg class="fsvg" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>软件</button><button class="primary" onclick="openAdd()">+ 书签</button></div>
 </header>
-<div id="palette"><div id="paletteBox"><input id="paletteInput" placeholder="搜书签、文件夹、功能…（拼音首字母也行）" autocomplete="off">
+<div id="palette"><div id="paletteBox"><input id="paletteInput" name="bm-palette-q" placeholder="搜书签、文件夹、功能…（拼音首字母也行）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')">
 <div id="paletteList"></div><div id="paletteFoot"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span><span>Ctrl+K 唤出</span></div></div></div>
 <div id="banner"></div>
 <div class="layout"><aside id="side"><div class="drawerhead"><span>文件夹</span><button onclick="$('side').classList.remove('show')" aria-label="关闭文件夹">✕</button></div><div id="sideScroll"></div>
@@ -1912,9 +2061,10 @@ body.readonly #dailyLearn{display:none!important}
 <div id="edgeHover"></div><button id="expandBtn" onclick="togglePanel()" title="折叠侧边栏">⮜</button>
 <nav id="bottomnav">
 <button data-panel="bookmarks" onclick="railGo('bookmarks')"><svg class="fsvg" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></svg><small>书签</small></button>
-<button data-panel="software" onclick="location.href='/software'"><span style="font-size:18px;line-height:1">🧩</span><small>软件</small></button>
 <button data-panel="home" onclick="railGo('home')"><svg class="fsvg" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg><small>首页</small></button>
-</nav><div id="mobFloat"><button onclick="railGo('folders')" title="选文件夹" aria-label="选文件夹">📁</button><button class="primary" onclick="openAdd()" title="添加书签" aria-label="添加书签">＋</button></div><main>
+<button data-panel="software" onclick="pick('software')"><svg class="fsvg" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><small>软件</small></button>
+<button data-panel="settings" onclick="pick('settings')"><svg class="fsvg" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><small>设置</small></button>
+</nav><div id="mobFloat"><button onclick="railGo('folders')" title="选文件夹" aria-label="选文件夹">📁</button></div><main>
 <div id="pagehead"></div>
 <div class="toolbar" id="toolbar"><div class="trow"><label style="cursor:pointer;white-space:nowrap"><input type="checkbox" id="selall"> 全选</label>
 <span id="listinfo" style="display:none"></span>
@@ -1931,16 +2081,17 @@ body.readonly #dailyLearn{display:none!important}
 <option value="time">按添加时间分组</option><option value="domain">按域名分组</option>
 <option value="none">不分组</option></select>
 <span id="draghint" style="display:none"></span></div></div>
-<div id="dash"></div><div id="list"></div></main></div>
+<div id="dash"></div><div id="list"></div><footer id="beianFoot" style="display:none;text-align:center;padding:18px 12px 28px;font-size:12.5px;color:var(--muted)"></footer></main></div>
 <div id="batchbar"><span id="batchinfo"></span>
 <button class="primary" id="batchBack" onclick="batchMoveBackOrig()" style="display:none" title="移回原文件夹，状态恢复正常">🏠 移回原分组</button>
 <span class="movewrap" id="moveWrap"><button type="button" id="moveBtn" onclick="toggleMoveMenu(event)" title="移动到其他文件夹（点选后确认）"><span id="moveLabel">📁 移动到…</span><span class="movecaret">▾</span></button><span id="moveMenu"></span></span><select id="moveTarget" style="display:none"></select>
 <button id="batchOk" onclick="batchMarkNormal()" title="把选中的异常书签标记为正常（只改状态，不移动位置），后续检查不再判失效">✅ 标记正常</button>
 <button id="batchToDead" onclick="batchMoveToDead()" style="display:none" title="把选中的失效/大概率失效书签移入失效待恢复（不删除）">🗂 移入失效</button>
-<button id="batchDetail" onclick="batchDetailEdit()" style="display:none" title="查看状态/出处/存档，改标题/备注/星标/待看">ℹ️ 详情 / 编辑</button>
+<button id="batchDetail" onclick="batchDetailEdit()" style="display:none" title="查看状态/备注/出处/存档，点编辑再改">ℹ️ 详情</button>
+<span class="movewrap" id="batchAltWrap" style="display:none"><button type="button" id="batchAltBtn" onclick="toggleBatchAltMenu(event)" title="打开备用地址">备用地址 ▾</button><span id="batchAltMenu"></span></span>
 <button id="batchCheck" onclick="checkSelected()">🩺 检测选中</button>
-<button id="batchToPrivate" onclick="batchMoveToPrivate()" style="display:none">🪐 移入神秘星球</button>
-<button id="batchFromPrivate" onclick="batchMoveFromPrivate()" style="display:none">↩ 移出神秘星球</button>
+<button id="batchToPrivate" onclick="batchMoveToPrivate()" style="display:none"></button>
+<button id="batchFromPrivate" onclick="batchMoveFromPrivate()" style="display:none"></button>
 <button id="batchOpenBtn" onclick="batchOpen()">↗ 批量打开</button>
 <button class="danger" id="batchDelBtn" onclick="batchDelete()">批量删除</button>
 <button onclick="clearSel()">取消选择</button></div>
@@ -1948,6 +2099,7 @@ body.readonly #dailyLearn{display:none!important}
 <button type="button" class="cf-pill" id="cfPill" onclick="cfPillClick()"><span id="cfText">🩺 检测中</span><span class="cf-x" title="关闭" onclick="event.stopPropagation();closeCheckFloat()">✕</span></button></div>
 <button id="addBmBtn" onclick="openAdd()" title="添加书签（Alt+N）" style="display:none">＋ 添加书签</button>
 <button id="rocketBtn" onclick="launchRocket(this)" title="🚀 发射（没事点一点）" style="display:none">🚀</button>
+<div id="bmDetailPage" role="dialog" aria-modal="true" aria-label="书签详情" onclick="if(event.target===this)closeBmDetail()"><div id="bmDetailBody"></div></div>
 <div id="ctxmenu"></div><div id="toasts"></div>
 <dialog id="dlg"><h3 id="dlgTitle" style="margin:0"></h3><div id="dlgBody"></div>
 <div class="row"><button id="dlgCancel" onclick="closeDlg()">取消</button>
@@ -2004,16 +2156,18 @@ function favFallback(el){if(!el.isConnected)return;const step=+(el.dataset.step|
 /* 不再前端直连 Google/DuckDuckGo 图标服务：无图标时它们返回 404 状态带灰地球图体，
    浏览器 img 会当加载成功，卡片就停在灰地球不降级字母。服务端 /api/favicon 已按状态码
    正确判定过这两家，前端不再重试，失败即彩色字母占位 */
-{FAV_FAIL[origin]=Date.now();(el.closest('.favwrap')||el).outerHTML=favLetter(d,'')}} /* 服务端已多级兜底并失败缓存7天，前端不再直连重试，直接字母占位 */
+{FAV_FAIL[origin]=Date.now();const _w=el.closest('.favwrap'),_m=_w?_w.querySelector('.altmark'):null;(_w||el).outerHTML='<span class="favwrap">'+favLetter(d,'')+(_m?_m.outerHTML:'')+'</span>'}} /* 服务端已多级兜底并失败缓存7天，前端不再直连重试，直接字母占位 */
 const FAV_FAIL={};function favLoaded(el){if(el.naturalWidth>0){delete el.dataset.since;el.classList.add('loaded')}else favFallback(el)}
 /* 兜底链某一步挂住不返回（境外图标服务常见）时超时跳步，字母占位垫底保证永不空白 */
 setInterval(()=>{if(document.hidden)return;const now=Date.now();document.querySelectorAll('img.fav[data-since]').forEach(el=>{if(now-(+el.dataset.since)>2500)favFallback(el)})},1000);
-function faviconHtml(b){const d=domainOf(b.url);let origin='';
+function faviconHtml(b,altObj){const d=domainOf(b.url);let origin='';const _am=altMarkHtml(altObj);
+const ci=((meta.notes||{})[b.url]||{}).custom_icon; /* 自定义图标优先于自动抓取 */
+if(ci)return `<span class="favwrap">${favLetter(d,b.title)}<img class="fav loaded" src="${esc(ci)}" alt="" loading="lazy" onerror="this.remove()">${_am}</span>`;
 try{origin=new URL(b.url).origin}catch(e){}
-if(!origin||!/^https?:/.test(b.url))return favLetter(d,b.title);
-if(FAV_FAIL[origin]&&Date.now()-FAV_FAIL[origin]<604800000)return favLetter(d,b.title); /* 失败7天内直接字母占位，周检测复查后再试 */
-return `<span class="favwrap">${favLetter(d,b.title)}<img class="fav" src="/api/favicon?u=${encodeURIComponent(origin)}" alt="" loading="lazy"
-data-origin="${esc(origin)}" data-domain="${esc(d)}" data-since="${Date.now()}" onload="favLoaded(this)" onerror="favFallback(this)"></span>`}
+if(!origin||!/^https?:/.test(b.url))return `<span class="favwrap">${favLetter(d,b.title)}${_am}</span>`;
+if(FAV_FAIL[origin]&&Date.now()-FAV_FAIL[origin]<604800000)return `<span class="favwrap">${favLetter(d,b.title)}${_am}</span>`; /* 失败7天内直接字母占位，周检测复查后再试 */
+return `<span class="favwrap">${favLetter(d,b.title)}<img class="fav" src="/api/favicon?v=2&u=${encodeURIComponent(origin)}" alt="" loading="lazy"
+data-origin="${esc(origin)}" data-domain="${esc(d)}" data-since="${Date.now()}" onload="favLoaded(this)" onerror="favFallback(this)">${_am}</span>`}
 function tickClock(){const el=$('clock');if(!el)return;const d=new Date(),p=n=>String(n).padStart(2,'0');
 el.textContent=`${d.getMonth()+1}月${d.getDate()}日 周${'日一二三四五六'[d.getDay()]} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`}
 tickClock();setInterval(()=>{if(!document.hidden)tickClock()},1000);
@@ -2054,7 +2208,7 @@ function hideDailyToday(e){if(e)e.stopPropagation();try{localStorage.bm_daily_hi
 function setDailyMode(v){try{localStorage.bm_daily_mode=v;localStorage.removeItem('bm_daily_hidden')}catch(e){}renderDaily()}
 renderDaily();
 
-const PREF_KEYS=['bm_theme','bm_font','bm_display','bm_display_by','bm_sort','bm_sort_dir','bm_group','bm_home_modules','bm_home_sizes','bm_home_cols','bm_home_expanded','bm_home_modules_desk','bm_home_modules_mob','bm_home_sizes_desk','bm_home_sizes_mob','bm_home_cols_desk','bm_home_cols_mob','bm_home_expanded_desk','bm_home_expanded_mob','bm_home_tabs_desk','bm_home_tabs_mob','bm_hot_source','bm_rank_range','bm_weather_loc','bm_daily_mode','bm_show_rating','bm_search_include_trash','bm_recent_folders','bm_folder_collapsed','bm_cal_rem_collapsed','bm_check_banner_dismissed'];
+const PREF_KEYS=['bm_theme','bm_font','bm_display','bm_display_by','bm_sort','bm_sort_dir','bm_group','bm_home_modules','bm_home_sizes','bm_home_cols','bm_home_expanded','bm_home_modules_desk','bm_home_modules_mob','bm_home_sizes_desk','bm_home_sizes_mob','bm_home_cols_desk','bm_home_cols_mob','bm_home_expanded_desk','bm_home_expanded_mob','bm_home_tabs_desk','bm_home_tabs_mob','bm_hot_source','bm_rank_range','bm_weather_loc','bm_daily_mode','bm_show_rating','bm_alt_auto','bm_alt_cache_min','bm_alt_probe_url','bm_alt_probe_urls','bm_icp_beian','bm_search_include_trash','bm_recent_folders','bm_folder_collapsed','bm_cal_rem_collapsed','bm_check_banner_dismissed'];
 /* 首页模块桌面/手机各存一份：视口<=700 手机份、>700 桌面份，都存服务器 prefs；
    旧共用键首次访问时复制为本端初始值，之后互不影响 */
 function hk(b){const k=b+(window.innerWidth<=700?'_mob':'_desk');try{if(localStorage[k]===undefined&&localStorage[b]!==undefined)localStorage[k]=localStorage[b]}catch(e){}return k}
@@ -2078,14 +2232,14 @@ const d=await r.json();tree=d.tree;hash=d.hash;statuses=d.statuses||{};window._t
 sceneMode=d.scene||null;document.body.classList.toggle('readonly',!!sceneMode);
 if(sceneMode){const t=$('apptitle');if(t&&!t.querySelector('.scenebadge'))t.insertAdjacentHTML('beforeend',`<span class="scenebadge">👀 只读 · ${esc(sceneMode.name||'')} / ${esc(sceneMode.folder_title||'')}</span>`)}
 try{meta=rm?await rm.json():{}}catch(e){meta={}}
-try{prefInit(meta.prefs)}catch(e){}
+try{prefInit(meta.prefs)}catch(e){}try{renderBeian()}catch(e){}try{netInit()}catch(e){}
 const dg=dupUrls().size;
 if(!sceneMode&&(meta.dup_known===undefined||dg<meta.dup_known)){meta.dup_known=dg;
 fetch('/api/dup-ack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({count:dg})})}
 // 刷新恢复的视图若已不存在/只读模式不允许，回首页
-const _specialViews=['all','root','settings','history','activity','backups','import','starred','frequent','never_opened','recent_add','recent_open','random','source_follow'];
+const _specialViews=['all','root','software','settings','history','activity','backups','import','starred','frequent','never_opened','recent_add','recent_open','random','source_follow'];
 if(curFolder!=='private'&&!_specialViews.includes(curFolder)&&!curFolder.startsWith('domain:')&&!findFolder(curFolder)){homeMode=true;curFolder='all'}
-if(sceneMode&&['settings','history','activity','backups','import','private'].includes(curFolder)){homeMode=true;curFolder='all'}
+if(sceneMode&&['software','settings','history','activity','backups','import','private'].includes(curFolder)){homeMode=true;curFolder='all'}
 render()}
 function folders(){const out=[{id:'root',title:'未分组（根目录）',depth:0,path:[]}];
 (function walk(nodes,depth,path){for(const n of nodes)if(n.type==='folder'){
@@ -2335,7 +2489,7 @@ const eb=$('expandBtn');if(eb){eb.textContent='⮞';eb.title='展开侧边栏';e
 const sb=$('settingsBtn');if(sb)sb.classList.toggle('on',curFolder==='settings');
 document.querySelectorAll('#bottomnav button[data-panel]').forEach(b=>{
 const p=b.dataset.panel;
-const on=p==='home'?homeMode:p==='bookmarks'?(!homeMode&&(curFolder==='all'||curFolder==='root'||!!findFolder(curFolder))):p==='settings'?curFolder==='settings':(panel===p&&!homeMode);
+const on=p==='home'?homeMode:p==='bookmarks'?(!homeMode&&(curFolder==='all'||curFolder==='root'||!!findFolder(curFolder))):p==='settings'?curFolder==='settings':p==='software'?curFolder==='software':(panel===p&&!homeMode);
 b.className=on?(p==='views'?'onv':'on'):''});
 const _prevMove=$('moveTarget').value;
 $('moveTarget').innerHTML=pickableFolders().map(f=>`<option value="${f.id}">${'　'.repeat(f.depth)}${esc(f.title)}</option>`).join('');
@@ -2359,7 +2513,7 @@ _subModal=$('subModalBody');
 ({backups:renderBackups,activity:renderActivity,import:renderImport,history:renderHistory}[kind]||(()=>{}))()}
 function closeSubModal(){const ov=$('subModalOv');if(ov)ov.remove();_subModal=null;document.body.classList.remove('modal-open');document.documentElement.classList.remove('modal-open');document.body.style.top='';if(window._modalScrollY!==undefined){window.scrollTo(0,window._modalScrollY);window._modalScrollY=undefined}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSubModal()});
-function pick(id){if(sceneMode&&['settings','history','activity','backups','import','private'].includes(id)){toast('只读登录，不能使用此功能',true);return}
+function pick(id){if(sceneMode&&['software','settings','history','activity','backups','import','private'].includes(id)){toast('只读登录，不能使用此功能',true);return}
 if(curFolder==='settings'&&['backups','activity','import','history'].includes(id)){openSubModal(id,{backups:'💾 备份与恢复',activity:'📜 使用记录',import:'📥 导入书签',history:'🩺 检查记录'}[id]);return}homeMode=false;curFolder=id;levelOnly=false;lastSelIdx=null;clearSearchState();
 if(isSmartView())setPanel('views');
 else if(findFolder(id)||id==='root')setPanel('folders');
@@ -2404,7 +2558,7 @@ const r=routeOf(q);
 if(r){const home={'/g':'https://www.google.com','/b':'https://www.baidu.com','/gh':'https://github.com'}[r.prefix];
 window.open(r.query?ROUTES[r.prefix](r.query):home,'_blank','noopener');return}
 $('q').value=q;const first=visible()[0];
-if(first){markOpened(first.url);window.open(first.url,'_blank','noopener')}
+if(first){const _fa=altUrlsOf(noteOf(first));if(_fa.length)openSmart(first.url,_fa,()=>markOpened(first.url),altNetOf(noteOf(first)));else{markOpened(first.url);window.open(first.url,'_blank','noopener')}}
 else toast('没有匹配的书签',true)}
 function visible(){let items=allBookmarks();
 if(curFolder==='recent_add'){items=items.filter(b=>addedOf(b)).sort((a,b)=>addedOf(b)-addedOf(a))}
@@ -2464,7 +2618,8 @@ if(b.trashId)return `<div class="item">${faviconHtml(b)}<div class="info">
 <div class="meta"><span class="domain">${esc(d)}</span><span>回收站</span></div></div>
 <div class="acts" style="opacity:1"><button onclick="restoreTrash('${b.trashId}')">↩ 恢复</button>
 <button onclick="delTrash('${b.trashId}')">🗑</button></div></div>`;
-const titleLink=`<a href="${esc(b.url)}" target="_blank" rel="noopener" onclick="markOpened('${esc(b.url)}')" title="${hoverTip(b)}">${esc(b.title)||esc(b.url)}</a>`;
+const _alts=altUrlsOf(n);
+const titleLink=`<a href="${esc(b.url)}" target="_blank" rel="noopener" onclick="${_alts.length?`return openSmartBm(event,'${b.id}')`:`markOpened('${esc(b.url)}')`}" title="${hoverTip(b)}">${esc(b.title)||esc(b.url)}</a>`;
 const starBtn=`<button type="button" class="starbtn ${n.starred?'on':''}" title="${n.starred?'取消星标':'星标收藏'}" onclick="event.stopPropagation();toggleStar('${b.id}')">${n.starred?'★':'☆'}</button>`;
 const cb=`<input type="checkbox" title="选择（Shift 连选）" ${selected.has(b.id)?'checked':''} onclick="toggleSel(event,'${b.id}',${idx})">`;
 const acts=`<div class="acts"><button title="更多操作" onclick="ctxMenu(event,'${b.id}')">⋯</button></div>`;
@@ -2473,8 +2628,8 @@ const grip=canDragMove()?'<span class="grip" title="拖到左侧文件夹移动�
 const open=`<div class="item ${selected.has(b.id)?'sel':''}" data-id="${b.id}" data-idx="${idx}"
 ${canDragMove()?'draggable="true"':''} onclick="cardClick(event,'${b.id}',${idx})" oncontextmenu="return ctxMenu(event,'${b.id}')">`;
 const noteMark=n.note?`<span class="notemark" title="备注：${esc(n.note)}" onclick="event.stopPropagation();openDetail('${b.id}')">💬</span>`:'';
-if(m==='title'||m==='minimal')return `${open}${seltag}${cb}${faviconHtml(b)}<div class="info"><div class="titlerow">${titleLink}${starBtn}</div></div>${noteMark}</div>`;
-if(m==='compact')return `${open}${seltag}${cb}${faviconHtml(b)}
+if(m==='title'||m==='minimal')return `${open}${seltag}${cb}${faviconHtml(b,n)}<div class="info"><div class="titlerow">${titleLink}${starBtn}</div></div>${noteMark}</div>`;
+if(m==='compact')return `${open}${seltag}${cb}${faviconHtml(b,n)}
 <div class="info"><div class="titlerow">${titleLink}${starBtn}</div>${n.note?`<span class="notesum compactnote" title="备注：${esc(n.note)}" onclick="event.stopPropagation();openDetail('${b.id}')">💬 ${esc(n.note)}</span>`:''}</div>
 ${d?`<span class="domain" style="color:var(--muted);font-size:.8rem;white-space:nowrap">${esc(d)}</span>`:''}
 ${bd||st==='ok'?(changed&&changed.level==='risk'?`<span class="statuswrap" data-tip="⚠️ 风险·内容已变慎点（域名可能已易主，不要轻易打开）" role="img" aria-label="风险·内容已变慎点" style="font-size:13px;line-height:1">⚠️</span>`:`<span class="statuswrap" data-tip="${esc(bd2?bd2[0]:manualOk?'正常（手动标记）':inferred?'正常（同域名推断：同站有正常条，本条被限流/拦截）':'正常')}" role="img" aria-label="链接状态"><span class="statusdot sd-${st}"></span></span>`):''}
@@ -2485,7 +2640,7 @@ const badgesHtml=b.path.startsWith('失效待恢复')&&st==='ok'?'<span class="b
 const statusText=b.path.startsWith('失效待恢复')&&st==='ok'?(manualOk?'已恢复（手动标记正常）':inferred?'已恢复（同域名推断）':'已恢复'):b.path.startsWith('失效待恢复')&&st==='blocked'?'被拦截·待确认':bd2?(changed?(changed.level==='risk'?'⚠️ 风险·内容已变慎点（页面标题已变成「'+(changed.page_title||'')+'」，域名可能已易主，不要轻易打开，只提示）':'内容可能已变（页面标题已变成「'+(changed.page_title||'')+'」，可能改版或易主，弱提示）'):bd2[0]):st==='ok'?(manualOk?'正常（手动标记）':inferred?'正常（同域名推断：同站有正常条，本条被限流/拦截）':'正常'):'';
 const cardDot=m==='cards'&&statusText?(changed&&changed.level==='risk'?`<span class="statuswrap" data-tip="${esc(statusText)}" role="img" aria-label="风险·内容已变慎点" style="font-size:13px;line-height:1">⚠️</span>`:`<span class="statuswrap" data-tip="${esc(statusText)}" role="img" aria-label="链接状态"><span class="statusdot sd-${st}"></span></span>`):'';
 const openCnt=$('sortSel').value==='open_count'&&openInfo(b).count?`<span class="opencnt" title="打开次数：${openInfo(b).count} 次（仅统计管理网页内点击）">${openInfo(b).count}</span>`:'';
-const favHtml=openCnt?`<span class="favcol">${faviconHtml(b)}${openCnt}</span>`:faviconHtml(b);
+const favHtml=openCnt?`<span class="favcol">${faviconHtml(b,n)}${openCnt}</span>`:faviconHtml(b,n);
 const metaHtml=`<div class="meta"><span class="metaline">${d?`<span class="domain" title="${esc(d)}">${esc(d.replace(/^www\./,''))}</span>`:''}${m==='cards'?sourceIconHtml(b):''}
 ${m==='cards'?'':badgesHtml}
 </span>
@@ -2495,7 +2650,7 @@ ${(meta.reminders||{})[b.url]?`<span title="待看提醒">⏰ ${new Date(meta.re
 if(m==='list'){const _dot=changed&&changed.level==='risk'?`<span class="statuswrap" data-tip="⚠️ 风险·内容已变慎点（域名可能已易主，不要轻易打开）" role="img" aria-label="风险·内容已变慎点" style="font-size:13px;line-height:1">⚠️</span>`:`<span class="statuswrap" data-tip="${esc(statusText||'未检测')}" role="img" aria-label="链接状态"><span class="statusdot ${st?'sd-'+st:'sd-unknown'}"></span></span>`;
 const _cnt=openInfo(b).count?`<span class="opencnt" title="打开次数：${openInfo(b).count} 次（仅统计管理网页内点击）">${openInfo(b).count}</span>`:'';
 const _date=createdOf(b)?new Date(createdOf(b)*1000).toLocaleDateString('zh-CN'):'';
-return `${open}${seltag}${cb}${grip}<span class="favcol">${faviconHtml(b)}${_cnt}</span>
+return `${open}${seltag}${cb}${grip}<span class="favcol">${faviconHtml(b,n)}${_cnt}</span>
 <div class="info"><div class="titlerow">${titleLink}${starBtn}${sourceIconHtml(b)}${rating}</div>${note}</div>
 <span class="lcol lcol-domain">${_dot}${d?`<span class="domain" title="${esc(d)}">${esc(d.replace(/^www\./,''))}</span>`:''}${badgesHtml}</span>
 <span class="lcol lcol-folder"><span class="mpath" title="${esc(b.path||'未分组')}">${b.path?folderSvg(false)+`<span class="mpathtext">${esc(b.path.replace(/^📥 /,''))}</span>`:pinSvg()+'<span class="mpathtext">未分组</span>'}</span></span>
@@ -2608,7 +2763,7 @@ const _cl=id=>{const v=drafts[scheme].cols[id];return v===1||v===2?v:(id==='freq
 const curSet=new Set(drafts[scheme].ids);
 const ordered=[...drafts[scheme].ids.map(id=>ALLMOD.find(m=>m.id===id)).filter(Boolean),...ALLMOD.filter(m=>!curSet.has(m.id))];
 showDlg('🏠 自定义首页模块',`<div class="hm-schemes"><span class="hm-scheme-label">布局方案：</span><button type="button" class="hm-scheme" data-scheme="desk">💻 电脑</button><button type="button" class="hm-scheme" data-scheme="mob">📱 手机</button><button type="button" id="hmCopy">复制到另一端</button><span class="hm-unsaved" id="hmUnsaved" hidden>● 未保存</span><span class="hm-note-inline">手机与电脑各存一份，互不影响；手机一列显示，次要模块默认折叠，点标题展开。</span></div>
-<div class="hm-layout"><div class="hm-left"><div class="hm-listhead"><span class="hm-listtitle">模块列表</span><span class="helpq" id="hmHelpBtn" title="查看说明" role="button" tabindex="0" aria-expanded="false">?</span></div>
+<div class="hm-layout"><div class="hm-left"><div class="hm-listhead"><span class="hm-listtitle">模块列表</span><span class="helpq" id="hmHelpBtn" title="点击查看说明" role="button" tabindex="0" aria-expanded="false">?</span></div>
 <div class="hm-help" id="hmHelp" hidden>勾选显示、拖动瓷砖排序；预览和首页是同一套排版（按编号填缝），摆成什么样首页就是什么样。双击瓷砖切换大小，列表里可选单排/双排；拖到预览下方隐藏区松开即隐藏。<br><b>小卡</b>占 1 列、<b>大卡</b>占 2 列，每种大小单独排内容，不是拉伸。<br><b>固定小卡</b>：内容固定、拉宽没增益，所以不能改大小。<br>待办/倒计时/热榜默认关，勾选才显示；数据存在服务器，换设备一致。<br><b>自定义卡片</b>：自己起名，选文件夹或单条书签拼一张卡，默认显示 6 条，展开在卡内滚动。<br><b>单排/双排</b>：书签列表型模块（最常打开/最近打开与添加/从未打开与随机/星标/待处理/自定义卡）可选条目排几列，预览瓷砖有标注，保存生效，桌面/手机各存一份。<br><b>单排/双排默认</b>：最常打开双排、其余单排。<br><b>隐藏</b>：把瓷砖拖到预览下方隐藏区松开即隐藏，不删数据，左侧开关可重新打开。<br><b>一键全开</b>：超过 6 条会三选——取消、只开前 6 条、全部打开。<br><b>合并卡</b>：「最近打开 / 最近添加」「从未打开 / 随机翻旧账」各是一个组合选项，勾选后首页显示一张卡，顶部切换看哪一页（记住上次看的）；取消勾选则整张卡不显示。</div>
 <p style="margin:2px 0 10px"><button type="button" onclick="closeDlg().then(()=>editCustomCard())">＋ 新建自定义卡片（名称+选书签/文件夹）</button></p>
 <div id="hmList">${ordered.map(m=>`<div class="hm_row" draggable="true" data-id="${m.id}" style="display:flex;gap:9px;align-items:center;font-size:15px;margin:6px 0;padding:5px 8px;border:1px solid var(--border);border-radius:9px;background:var(--card)">
@@ -2960,10 +3115,10 @@ return out}
 function editCustomCard(id){const c=id?customCards().find(x=>x.id===id):null;
 const selF=new Set(c?c.folder_ids||[]:[]),selU=new Set(c?c.urls||[]:[]);
 const bms=allBookmarks().filter(b=>!b.path.startsWith('回收站'));
-showDlg(c?'编辑自定义卡片':'新建自定义卡片',`<label>卡片名称${helpBtn('自定义卡片','选<b>文件夹</b>=整夹（含子文件夹）书签都进卡片，文件夹里增删会自动跟随；选<b>书签</b>=只放勾选的几条。<br>默认显示 6 条，「展开全部」在卡内滚动。数据存服务器。')}</label><input id="cc_name" placeholder="如：工作常用 / 摸鱼专区" value="${esc(c?c.name:'')}">
+showDlg(c?'编辑自定义卡片':'新建自定义卡片',`<label>卡片名称${helpBtn('自定义卡片','选<b>文件夹</b>=整夹（含子文件夹）书签都进卡片，文件夹里增删会自动跟随；选<b>书签</b>=只放勾选的几条。<br>默认显示 6 条，「展开全部」在卡内滚动。数据存服务器。')}</label><input id="cc_name" name="bm-cc-name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="如：工作常用 / 摸鱼专区" value="${esc(c?c.name:'')}">
 <label>排序方式</label><select id="cc_sort">${[['orig','原顺序（默认）'],['freq','点击频次（打开次数多在前）'],['recent','最近打开（最近打开在前）']].map(([v,t])=>`<option value="${v}" ${(c&&c.sort||'orig')===v?'selected':''}>${t}</option>`).join('')}</select>
 <label>选文件夹（整夹书签都进卡片，含子文件夹）</label><div class="scenefolders">${normalFolders().map(f=>`<label style="padding-left:${8+Math.max(0,f.depth-1)*18}px"><input type="checkbox" class="cc_folder" value="${f.id}" ${selF.has(f.id)?'checked':''}><span>${esc(f.title.replace(/^📥 /,''))}</span></label>`).join('')}</div>
-<label>选书签（可搜索勾选）</label><input id="cc_search" placeholder="搜索书签标题/域名过滤">
+<label>选书签（可搜索勾选）</label><input id="cc_search" name="bm-cc-search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索书签标题/域名过滤">
 <div class="scenefolders" id="cc_bms" style="margin-top:6px">${bms.map(b=>`<label class="cc_bm" data-s="${esc((b.title+' '+domainOf(b.url)).toLowerCase())}"><input type="checkbox" class="cc_url" value="${esc(b.url)}" ${selU.has(b.url)?'checked':''}><span>${esc(b.title)||esc(b.url)} <small class="cnt">${esc(domainOf(b.url))}</small></span></label>`).join('')}</div>
 ${c?`<p><button type="button" class="danger" onclick="delCustomCard('${c.id}')">删除这张卡片</button></p>`:''}`,
 async()=>{const name=$('cc_name').value.trim();if(!name){toast('请填卡片名称',true);return false}
@@ -2989,7 +3144,14 @@ toast(blocked?`已打开 ${items.length-blocked} 个，${blocked} 个被浏览�
 async function openCustomCard(id){const c=customCards().find(x=>x.id===id);if(!c)return;
 const alive=allBookmarks().filter(b=>!b.path.startsWith('回收站')&&!b.path.startsWith('失效待恢复')&&!b.path.startsWith('重复副本'));
 await openMany(customCardItems(c,alive),c.name,6)}
-function helpBtn(title,html){return `<span class="helpq" title="说明" onclick="event.stopPropagation();showHelp('${title}',this.dataset.h)" data-h="${esc(html)}">?</span>`}
+function helpBtn(title,html){return `<span class="helpq" title="点击查看说明" onclick="event.stopPropagation();showHelp('${title}',this.dataset.h)" data-h="${esc(html)}">?</span>`}
+function helpBtnPop(title,html){return `<span class="helpq" title="点击查看说明" role="button" tabindex="0" aria-label="${title}说明" onclick="event.stopPropagation();showHelpPop('${title}',this.dataset.h)" data-h="${esc(html)}">?</span>`}
+function showHelpPop(title,html){document.querySelectorAll('.helppop').forEach(e=>{try{e.close()}catch(_){}e.remove()});
+const d=document.createElement('dialog');d.className='helppop';
+d.innerHTML=`<div class="helppopcard"><h4>💡 ${esc(title)}</h4><div class="helpbody">${html}</div><div class="row"><button type="button" class="primary">知道了</button></div></div>`;
+d.onclick=e=>{if(e.target===d||e.target.closest('button'))d.close()};
+d.addEventListener('close',()=>d.remove());
+document.body.appendChild(d);d.showModal()}
 function showHelp(title,html){showDlg('💡 '+title,`<div class="helpbody">${html}</div>`,async()=>true);
 $('dlgOk').textContent='知道了';$('dlgCancel').style.display='none'}
 function rankRange(){const v=localStorage.bm_rank_range;
@@ -3022,7 +3184,7 @@ async function stickyAct(action,id,text,color){const r=await fetch('/api/stickie
 const d=await r.json().catch(()=>({}));if(r.ok){meta.stickies=d.stickies;refreshStickiesCard()}else toast('便签保存失败',true)}
 function addSticky(){const v=$('stickyNew').value.trim();if(v)stickyAct('add',null,v)}
 function editSticky(id){const it=(meta.stickies||[]).find(x=>x.id===id);if(!it)return;
-showDlg('编辑便签',`<label>内容</label><textarea id="st_text" rows="4">${esc(it.text)}</textarea>`,
+showDlg('编辑便签',`<label>内容</label><textarea id="st_text" name="bm-sticky-text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" rows="4">${esc(it.text)}</textarea>`,
 async()=>{await stickyAct('update',id,$('st_text').value);return true})}
 async function delSticky(id){if(await confirmDlg('删除这条便签？','删除','删除便签',true))stickyAct('delete',id)}
 function copySticky(id){const it=(meta.stickies||[]).find(x=>x.id===id);if(it)navigator.clipboard.writeText(it.text).then(()=>toast('已复制'))}
@@ -3035,7 +3197,7 @@ const same=d.toDateString()===now.toDateString();
 return same?d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})
 :(d.getMonth()+1)+'/'+d.getDate()+' '+d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})}
 function stickiesHtml(limit){const all=[...(meta.stickies||[])].sort((a,b)=>(b.pinned-a.pinned)||(b.updated-a.updated));const items=limit?all.slice(0,limit):all;
-return `<div class="stickynew"><input id="stickyNew" placeholder="记一条…回车保存（事件看板 / 跨端传文本）" onkeydown="if(event.key==='Enter')addSticky()"><button class="primary" onclick="addSticky()" style="min-height:38px">＋</button></div>`+
+return `<div class="stickynew"><input id="stickyNew" name="bm-sticky-new" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="记一条…回车保存（事件看板 / 跨端传文本）" onkeydown="if(event.key==='Enter')addSticky()"><button class="primary" onclick="addSticky()" style="min-height:38px">＋</button></div>`+
 (items.map(it=>{const lines=String(it.text||'').split('\n');const head=lines[0],rest=lines.slice(1).join('\n');
 return `<div class="stickycard${it.pinned?' pinned':''}" style="--sc:${STICKY_COLORS[it.color]||'var(--accent)'}">
 ${it.pinned?'<span class="pinmark" title="已置顶">📌</span>':''}
@@ -3086,9 +3248,9 @@ function renderWeather(d,loc){const expanded=isExpanded('weather_today'),wxLg=mo
 try{
 const c=d.current,dy=d.daily,hr=d.hourly;
 let hours='';
-if((expanded||wxLg)&&hr&&hr.time){const _n=new Date();const nowH=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0')+'T'+String(_n.getHours()).padStart(2,'0');
+if(expanded&&hr&&hr.time){const _n=new Date();const nowH=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0')+'T'+String(_n.getHours()).padStart(2,'0');
 let i=hr.time.findIndex(t=>t.slice(0,13)>=nowH);if(i<0)i=0;
-hours='<div class="wxhour" id="wxHour">'+hr.time.slice(i,i+(expanded?24:12)).map((t,k)=>`<div class="wh"><div>${k===0?'现在':t.slice(11,16)}</div><div class="ic">${(WMO[hr.weather_code[i+k]]||'').split(' ')[0]}</div><b>${Math.round(hr.temperature_2m[i+k])}°</b>${hr.precipitation_probability&&hr.precipitation_probability[i+k]!=null?`<div class="pp">💧${hr.precipitation_probability[i+k]}%</div>`:''}</div>`).join('')+'</div>'}
+hours='<div class="wxhour" id="wxHour">'+hr.time.slice(i,i+24).map((t,k)=>`<div class="wh"><div>${k===0?'现在':t.slice(11,16)}</div><div class="ic">${(WMO[hr.weather_code[i+k]]||'').split(' ')[0]}</div><b>${Math.round(hr.temperature_2m[i+k])}°</b>${hr.precipitation_probability&&hr.precipitation_probability[i+k]!=null?`<div class="pp">💧${hr.precipitation_probability[i+k]}%</div>`:''}</div>`).join('')+'</div>'}
 let days='',todayLine='';
 if(dy&&dy.time){todayLine=`最高 ${Math.round(dy.temperature_2m_max[0])}° · 最低 ${Math.round(dy.temperature_2m_min[0])}°${dy.precipitation_probability_max&&dy.precipitation_probability_max[0]!=null?' · 降水概率 '+dy.precipitation_probability_max[0]+'%':''}`;
 if(true){const wkMin=Math.min(...dy.temperature_2m_min),wkMax=Math.max(...dy.temperature_2m_max),span=Math.max(wkMax-wkMin,1);
@@ -3100,7 +3262,7 @@ else if(d.cma_daily&&d.cma_daily[0]){const x=d.cma_daily[0];todayLine=`最高 ${
 days=d.cma_daily.slice(0,7).map(x=>`<div class="wxday"><span class="wd">${esc((x.date||'').slice(5))}</span><span style="flex:1">${esc(x.dayText||'')} / ${esc(x.nightText||'')}</span><span class="wl">${esc(x.low??'')}°</span><span class="wh2">${esc(x.high??'')}°</span></div>`).join('')}
 
 let precipHtml='',adviceHtml='';
-if((wxLg||expanded)&&hr&&hr.time){const _n2=new Date();const nowH2=_n2.getFullYear()+'-'+String(_n2.getMonth()+1).padStart(2,'0')+'-'+String(_n2.getDate()).padStart(2,'0')+'T'+String(_n2.getHours()).padStart(2,'0');
+if(expanded&&hr&&hr.time){const _n2=new Date();const nowH2=_n2.getFullYear()+'-'+String(_n2.getMonth()+1).padStart(2,'0')+'-'+String(_n2.getDate()).padStart(2,'0')+'T'+String(_n2.getHours()).padStart(2,'0');
 let i2=hr.time.findIndex(t=>t.slice(0,13)>=nowH2);if(i2<0)i2=0;
 const slice12=hr.time.slice(i2,i2+12);
 const probs=slice12.map((t,k)=>hr.precipitation_probability?hr.precipitation_probability[i2+k]:null);
@@ -3122,7 +3284,7 @@ const travel=snow?'有降雪，路面易滑，开车慢行留车距，能公共�
 const warnN=groupWarnings(d.warnings,loc).length;
 adviceHtml=`<div class="wx-advice"><div><b>👕 穿衣建议</b>${cloth}${clothExtra?'；'+clothExtra:''}</div>
 <div><b>🚗 出行建议</b>${travel}${warnN?'；另有 '+warnN+' 条气象预警，见上方':''}</div></div>`}
-const aqi=d.aqi&&d.aqi.us_aqi!=null?`AQI ${Math.round(d.aqi.us_aqi)} ${aqiText(d.aqi.us_aqi)}${(expanded||wxLg)&&d.aqi.pm2_5!=null?' · PM2.5 '+Math.round(d.aqi.pm2_5):''}`:'';
+const aqi=d.aqi&&d.aqi.us_aqi!=null?`AQI ${Math.round(d.aqi.us_aqi)} ${aqiText(d.aqi.us_aqi)}${expanded&&d.aqi.pm2_5!=null?' · PM2.5 '+Math.round(d.aqi.pm2_5):''}`:'';
 const detail=[c.apparent_temperature!=null?'体感 '+Math.round(c.apparent_temperature)+'°':'',
 c.relative_humidity_2m!=null?'湿度 '+Math.round(c.relative_humidity_2m)+'%':'',
 c.wind_speed_10m!=null?windDir(c.wind_direction_10m)+' '+Math.round(c.wind_speed_10m)+'km/h':'',aqi].filter(Boolean).join(' · ');
@@ -3138,7 +3300,7 @@ const locLine=`<div class="wx-loc"><span>📍 ${esc(loc.name||'')}${loc.admin?' 
 <span><a onclick="setWeatherCity(true)">换城市</a> · <a onclick="setWeatherCity()">${loc.src==='ip'?'定位更准':'定位'}</a></span></div>`;
 const srcLine=`<div class="wx-src">数据来源：${esc(d.source||'Open-Meteo 多模式预报 · 中央气象台预警')}</div>`;
 const todayEl=$('weatherTodayBody'),forecastEl=$('weatherForecastBody');
-if(todayEl)todayEl.innerHTML=warnHtml(d,loc,false)
+if(todayEl)todayEl.innerHTML=warnHtml(d,loc,expanded)
 +`<div class="wx-hero">${locLine}
 <div class="wx-top"><div class="wx-temp">${c.temperature_2m!=null?Math.round(c.temperature_2m)+'°':''}</div>
 <div class="wx-cond"><b>${WMO[c.weather_code]||esc((d.cma_now||{}).weather||'')}</b>
@@ -3146,7 +3308,7 @@ ${todayLine?`<div class="wx-range">${todayLine}</div>`:''}</div>
 ${metrics?`<div class="wx-metrics">${metrics}</div>`:''}</div>
 ${chips?`<div class="wx-chips">${chips}</div>`:''}</div>`
 +hours+precipHtml+adviceHtml
-+(expanded&&!wxLg&&dy&&dy.sunrise?`<div class="wx-detail" style="margin-top:8px">🌅 ${dy.sunrise[0].slice(11,16)} 日出 · 🌇 ${dy.sunset[0].slice(11,16)} 日落${dy.uv_index_max?' · 紫外线 '+Math.round(dy.uv_index_max[0]):''}</div>`:'')
++(expanded&&dy&&dy.sunrise?`<div class="wx-detail" style="margin-top:8px">🌅 ${dy.sunrise[0].slice(11,16)} 日出 · 🌇 ${dy.sunset[0].slice(11,16)} 日落${dy.uv_index_max?' · 紫外线 '+Math.round(dy.uv_index_max[0]):''}</div>`:'')
 +srcLine;
 if(forecastEl)forecastEl.innerHTML=locLine+(days||'<div class="cnt">暂无预报数据</div>')
 +(dy&&dy.sunrise?`<div class="wx-detail" style="margin-top:8px">🌅 ${dy.sunrise[0].slice(11,16)} 日出 · 🌇 ${dy.sunset[0].slice(11,16)} 日落${dy.uv_index_max?' · 紫外线 '+Math.round(dy.uv_index_max[0]):''}</div>`:'')
@@ -3207,7 +3369,7 @@ dlg._snap=undefined;dlg.close();saveWeatherLoc(x.name,x.lat,x.lon,x.admin,'manua
 function setWeatherCity(manual){
 if(manual){let loc=null;try{loc=JSON.parse(localStorage.bm_weather_loc||'null')}catch(e){}
 showDlg('换城市',`<label>搜索城市 / 区县</label>
-<input id="wx_q" placeholder="如：郑州、金水区、深圳南山" value="${esc((loc&&(loc.district||loc.city||loc.name))||'')}">
+<input id="wx_q" name="bm-weather-city" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="如：郑州、金水区、深圳南山" value="${esc((loc&&(loc.district||loc.city||loc.name))||'')}">
 <div id="wx_results" style="margin-top:8px"><div class="cnt">输入后自动搜索，点候选即可，精确到区县并记住</div></div>`,
 async()=>{await searchWeatherCity();return false});
 $('dlgOk').textContent='搜索';
@@ -3243,13 +3405,13 @@ async function calDoneAll(ids){for(const id of ids){if(!await calEventAct('done'
 function openCalEvent(dateStr,id){const ev=id?calEvents().find(x=>x.id===id):null;
 const date=ev?ev.date:(dateStr||calTodayStr());
 showDlg(ev?'编辑重要事项':'圈日期 · 加重要事项',`<label>日期</label><input id="ce_date" type="date" value="${esc(date)}">
-<label>事项</label><input id="ce_title" placeholder="如：交房租、生日、续费到期" value="${esc(ev?ev.title:'')}">
-<label>备注（可空）</label><input id="ce_note" value="${esc(ev?ev.note||'':'')}">
+<label>事项</label><input id="ce_title" name="bm-event-title" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="如：交房租、生日、续费到期" value="${esc(ev?ev.title:'')}">
+<label>备注（可空）</label><input id="ce_note" name="bm-event-note" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(ev?ev.note||'':'')}">
 <label>提前提醒</label><select id="ce_remind">${[[0,'当天提醒'],[1,'提前 1 天'],[3,'提前 3 天'],[7,'提前 7 天']].map(([v,t])=>`<option value="${v}"${ev&&ev.remind_days===v?' selected':''}>${t}</option>`).join('')}</select>`,
 async()=>{const ok=await calEventAct(ev?'update':'add',ev?ev.id:null,{date:$('ce_date').value,title:$('ce_title').value,note:$('ce_note').value,remind_days:+$('ce_remind').value});
 if(ok)toast(ev?'事项已保存':'已圈上，首页到期会提醒');return ok})}
 async function delCalEvent(id){if(await confirmDlg('删除这个重要事项？','删除','删除事项',true))calEventAct('delete',id)}
-function huangliHtml(expanded){if(!ensureLunar())return '<div class="cnt">今日黄历加载中…</div>';
+function huangliHtml(){/* 黄历始终完整显示，无收起/展开 */if(!ensureLunar())return '<div class="cnt">今日黄历加载中…</div>';
 const now=new Date(),sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const solar=Solar.fromYmd(sel.getFullYear(),sel.getMonth()+1,sel.getDate()),l=solar.getLunar();
 const prev=l.getPrevJieQi(),next=l.getNextJieQi();
@@ -3266,7 +3428,7 @@ ${fests.length?'<br>🎉 '+fests.join(' · '):''}${hol?`<br>${hol.isWork()?'💼
 <div class="hl-yi"><span class="hl-tag">宜</span><span class="hl-pills">${l.getDayYi().map(x=>`<i>${x}</i>`).join('')||'—'}</span></div>
 <div class="hl-ji"><span class="hl-tag">忌</span><span class="hl-pills">${l.getDayJi().map(x=>`<i>${x}</i>`).join('')||'—'}</span></div></div>
 <div class="hl-chong"><span class="seg">冲煞 <b>冲${l.getDayChongShengXiao()}（${l.getDayChong()}）煞${l.getDaySha()}</b></span> · <span class="seg">建除 <b>${l.getZhiXing()}日</b></span> · <span class="seg">值神 <b>${l.getDayTianShen()}（${l.getDayTianShenType()}·${l.getDayTianShenLuck()}）</b></span></div>`;
-if(expanded)detail+=`<div class="hl-detail">
+detail+=`<div class="hl-detail">
 <div>纳音：${l.getDayNaYin()}</div><div>方位：财神${l.getDayPositionCaiDesc()} · 喜神${l.getDayPositionXiDesc()} · 福神${l.getDayPositionFuDesc()}</div>
 <div>吉神：${l.getDayJiShen().join(' ')||'—'}</div><div>胎神：${l.getDayPositionTai()}</div>
 <div>凶煞：${l.getDayXiongSha().join(' ')||'—'}</div><div>彭祖百忌：${l.getPengZuGan()}；${l.getPengZuZhi()}</div></div>`;
@@ -3337,7 +3499,7 @@ function saveHomeOrder(ids){localStorage[hk('bm_home_modules')]=JSON.stringify(i
 const ICO_GRIP='<svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor"><circle cx="2.5" cy="2.5" r="1.3"/><circle cx="7.5" cy="2.5" r="1.3"/><circle cx="2.5" cy="7" r="1.3"/><circle cx="7.5" cy="7" r="1.3"/><circle cx="2.5" cy="11.5" r="1.3"/><circle cx="7.5" cy="11.5" r="1.3"/></svg>';
 function modHead(m,more){return `${m.title}${more||''}`}
 /* 手机做减法：次要模块默认折叠（点标题展开，记住选择），桌面配置不变 */
-const MOB_FOLD=['weather_today','weather_forecast','calendar','monthcal','stickies','hotlist','checklist','countdown','domains','random'];
+const MOB_FOLD=['weather_today','weather_forecast','monthcal','stickies','hotlist','checklist','countdown','domains','random'];
 function mobOpen(){try{return new Set(JSON.parse(localStorage.bm_mob_open||'[]'))}catch(e){return new Set()}}
 function isMobFold(id){return window.innerWidth<=700&&MOB_FOLD.includes(id)&&!mobOpen().has(id)}
 function toggleMobFold(ev,id){if(ev.target.closest('button,select,a,input,.more,.helpq'))return;
@@ -3354,13 +3516,17 @@ if(curFolder!=='all'||!homeMode||$('statusFilter').value!=='all'){el.innerHTML='
 const searching=$('q').value.trim()&&!routeOf($('q').value);
 const all=allBookmarks();
 const alive=all.filter(b=>!b.path.startsWith('回收站')&&!b.path.startsWith('失效待恢复')&&!b.path.startsWith('重复副本'));
-const row=b=>`<div class="dashrow">${faviconHtml(b)}<a href="${esc(b.url)}" target="_blank" rel="noopener" onclick="markOpened('${esc(b.url)}')" title="${hoverTip(b)}">${esc(b.title)||esc(b.url)}</a><span class="dom">${esc(domainOf(b.url))}</span></div>`;
-const card=(m,body,more)=>{const _pid=m._pinId||m.id;return `<div class="dashcard size-${modSize(_pid)}${isColsMod(_pid)?' cols-'+modCols(_pid):''}${m.merged?' merged':''}${body?'':' empty'}${isExpanded(m.id)?' expanded':''}${isMobFold(m.id)?' mobfold':''}" data-mod="${m.id}"><h4 onclick="toggleMobFold(event,'${m.id}')">${modHead(m,m.merged?'':more)}</h4>${body||'<div class="cnt">暂无</div>'}${m.merged&&more?`<div class="merged-actions">${more}</div>`:''}</div>`};
+const row=b=>`<div class="dashrow">${faviconHtml(b,noteOf(b))}<a href="${esc(b.url)}" target="_blank" rel="noopener" onclick="${altUrlsOf(noteOf(b)).length?`return openSmartBm(event,'${b.id}')`:`markOpened('${esc(b.url)}')`}" title="${hoverTip(b)}">${esc(b.title)||esc(b.url)}</a><span class="dom">${esc(domainOf(b.url))}</span></div>`;
+const card=(m,body,more)=>{const _pid=m._pinId||m.id;return `<div class="dashcard size-${modSize(_pid)}${isColsMod(_pid)?' cols-'+modCols(_pid):''}${m.merged?' merged':''}${body?'':' empty'}${(isExpanded(m.id)||m.id==='calendar')?' expanded':''}${isMobFold(m.id)?' mobfold':''}" data-mod="${m.id}"><h4 onclick="toggleMobFold(event,'${m.id}')">${modHead(m,m.merged?'':more)}</h4>${body||'<div class="cnt">暂无</div>'}${m.merged&&more?`<div class="merged-actions">${more}</div>`:''}</div>`};
 const pendN=pendActiveN();
 const todo=all.filter(b=>b.path.startsWith('📥 先收着')||b.path.startsWith('待整理')||b.folderId==='root').length;
 const followStale=alive.filter(b=>{const n=noteOf(b);return n.source_url&&n.source_follow&&(!n.source_last||Date.now()/1000-n.source_last>30*86400)}).length;
 const staleTodo=all.filter(b=>b.path.startsWith('待看')&&createdOf(b)&&Date.now()/1000-createdOf(b)>30*86400&&!openInfo(b).count).length;
-const listMod=(m,items,preview=m.merged?10:5)=>items.length?card(m,`<div class="modlist">${(isExpanded(m.id)?items:items.slice(0,preview)).map(row).join('')}</div>${m.merged?'<div class="cnt" aria-hidden="true">&nbsp;</div>':''}`,expandBtn(m.id,items.length,preview)):'';
+/* 双排预览取偶数 6（三行满排）：固定 5 时星标总共 6 条也要折 1 条、末行还空一格。
+   只比预览多 1 条时直接全显不折叠（为 1 条出「展开全部」不值得），展开按钮随之不出现 */
+const listMod=(m,items,preview=m.merged?10:(modCols(m._pinId||m.id)===2?6:5))=>{if(!items.length)return'';
+const pv=items.length<=preview+1?items.length:preview;
+return card(m,`<div class="modlist">${(isExpanded(m.id)?items:items.slice(0,pv)).map(row).join('')}</div>${m.merged?'<div class="cnt" aria-hidden="true">&nbsp;</div>':''}`,expandBtn(m.id,items.length,pv))};
 const builders={
 frequent:m=>{const exp=isExpanded(m.id),range=rankRange();
 const rows=rankingRows(alive),total=rows.length;
@@ -3371,8 +3537,9 @@ const fb=alive.filter(b=>(b.path.startsWith('常用网址')||b.folderId==='root'
 const toggle=`<span class="ranktoggle"><button class="${range==='7d'?'on':''}" onclick="setRankRange('7d')">近7天</button><button class="${range==='30d'?'on':''}" onclick="setRankRange('30d')">近30天</button><button class="${range==='all'?'on':''}" onclick="setRankRange('all')">全部</button></span>`;
 if(!items.length)return card(m,`<div class="freqempty"><div class="iconwall">${'<span class="freqph"></span>'.repeat(12)}</div><div class="cnt">${range!=='all'?`近${range==='30d'?30:7}天暂无点击记录，切「全部」看累计最常打开`:'暂无点击记录，在管理网页点开书签后统计'}</div></div>`,toggle);
 return `<div class="dashcard size-${modSize(m.id)} cols-${modCols(m.id)}${exp?' expanded':''}" data-mod="${m.id}"><h4>${m.title}${helpBtn('最常打开','按在<b>管理网页里打开</b>的次数排序（浏览器书签栏打开的统计不到）。<br><b>近7天/近30天</b>是滚动窗口：从现在往前数，不是自然周/自然月。<br>默认显示 12 条，展开最多 30 条。')}${toggle}</h4>
-<div class="iconwall">${items.map(x=>`<a href="${esc(x.b.url)}" target="_blank" rel="noopener" onclick="markOpened('${esc(x.b.url)}')" title="${hoverTip(x.b)}${x.n?'\n'+(range==='all'?'累计':'近'+(range==='30d'?30:7)+'天')+'打开 '+x.n+' 次':''}">${faviconHtml(x.b)}<span class="tiletitle">${esc(x.b.title)||esc(domainOf(x.b.url))}</span><small class="tiledom">${esc(domainOf(x.b.url).replace(/^www\./,''))}</small>${x.n?`<small class="freqcnt">${x.n}次</small>`:''}</a>`).join('')}${exp?'':'<span class="freqph"></span>'.repeat(Math.max(0,12-items.length))}</div>${total>12?`<button type="button" class="freqmore" onclick="toggleExpand('${m.id}')">${exp?'收起':'展开全部（最多 30 条）'}</button>`:''}</div>`},
-starred:m=>listMod(m,alive.filter(b=>noteOf(b).starred)),
+<div class="iconwall">${items.map(x=>`<a href="${esc(x.b.url)}" target="_blank" rel="noopener" onclick="${altUrlsOf(noteOf(x.b)).length?`return openSmartBm(event,'${x.b.id}')`:`markOpened('${esc(x.b.url)}')`}" title="${hoverTip(x.b)}${x.n?'\n'+(range==='all'?'累计':'近'+(range==='30d'?30:7)+'天')+'打开 '+x.n+' 次':''}">${faviconHtml(x.b,noteOf(x.b))}<span class="tiletitle">${esc(x.b.title)||esc(domainOf(x.b.url))}</span><small class="tiledom">${esc(domainOf(x.b.url).replace(/^www\./,''))}</small>${x.n?`<small class="freqcnt">${x.n}次</small>`:''}</a>`).join('')}${exp?'':'<span class="freqph"></span>'.repeat(Math.max(0,12-items.length))}</div>${total>12?`<button type="button" class="freqmore" onclick="toggleExpand('${m.id}')">${exp?'收起':'展开全部（最多 30 条）'}</button>`:''}</div>`},
+/* 星标默认 5 行：单排 5 条、双排 10 条；手机双排实际一列，按 5 条算免拉太长 */
+starred:m=>listMod(m,alive.filter(b=>noteOf(b).starred),(window.innerWidth>760&&modCols('starred')===2)?10:5),
 recent_open:m=>listMod(m,[...alive].filter(b=>openInfo(b).last).sort((a,b)=>openInfo(b).last-openInfo(a).last)),
 recent_add:m=>{const items=[...alive].filter(b=>addedOf(b)).sort((a,b)=>addedOf(b)-addedOf(a));const pv=m.merged?10:5;
 if(!items.length)return'';
@@ -3397,16 +3564,16 @@ ${staleTodo?`<div class="dashrow"><a href="javascript:void(0)" onclick="pick('ne
 ${followStale?`<div class="dashrow"><a href="javascript:void(0)" onclick="pick('source_follow')">↩ ${followStale} 条关注的原帖超 30 天没回看，瞄一眼有没有更新</a></div>`:''}
 <div class="dashrow"><a href="javascript:void(0)" onclick="setFilter('bad')">⚠️ 查看异常链接</a></div></div>`),
 stickies:m=>card(m,stickiesHtml(isExpanded(m.id)?0:3),expandBtn(m.id,(meta.stickies||[]).length,3)),
-weather_today:m=>{setTimeout(loadWeather,0);return card(m,'<div id="weatherTodayBody"><div class="cnt">加载中…</div></div>',expandBtn(m.id))},
+weather_today:m=>{setTimeout(loadWeather,0);return card(m,'<div id="weatherTodayBody"><div class="cnt">加载中…</div></div>',`<span class="more" onclick="toggleExpand('${m.id}')">${isExpanded(m.id)?'收起':'展开逐时'}</span>`)},
 weather_forecast:m=>{setTimeout(loadWeather,0);return card(m,'<div id="weatherForecastBody"><div class="cnt">加载中…</div></div>')},
-calendar:m=>card(m,huangliHtml(isExpanded(m.id)),expandBtn(m.id)),
+calendar:m=>card(m,huangliHtml()),
 monthcal:m=>card(m,monthHtml()),
 checklist:m=>{const items=[...(meta.todos||[])];const doneN=items.filter(x=>x.done).length;
-return card(m,`<div class="stickynew"><input id="todoNew" placeholder="记一条待办…回车保存" onkeydown="if(event.key==='Enter')addTodo()"><button class="primary" onclick="addTodo()" style="min-height:38px">＋</button></div>
+return card(m,`<div class="stickynew"><input id="todoNew" name="bm-todo-new" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="记一条待办…回车保存" onkeydown="if(event.key==='Enter')addTodo()"><button class="primary" onclick="addTodo()" style="min-height:38px">＋</button></div>
 <div class="checklist">${items.map(it=>`<div class="checkrow${it.done?' done':''}"><input type="checkbox" ${it.done?'checked':''} onchange="homeData('todos','toggle',{id:'${it.id}'})"><span class="t">${esc(it.text)}</span><button class="rowdel" title="删除" onclick="homeData('todos','delete',{id:'${it.id}'})">✕</button></div>`).join('')||'<div class="cnt">暂无待办</div>'}</div>
 ${doneN?`<div class="cnt" style="margin-top:6px">已完成 ${doneN} 条 <a onclick="homeData('todos','clear_done')">清除</a></div>`:''}`)},
 countdown:m=>{const items=[...(meta.countdowns||[])];const today=new Date(calTodayStr()+'T12:00');
-return card(m,`<div class="cdadd"><input id="cdTitle" placeholder="如：发工资 / 假期"><input type="date" id="cdDate"><button class="primary" onclick="addCountdown()">＋</button></div>
+return card(m,`<div class="cdadd"><input id="cdTitle" name="bm-countdown-title" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="如：发工资 / 假期"><input type="date" id="cdDate"><button class="primary" onclick="addCountdown()">＋</button></div>
 <div class="cdlist">${items.map(it=>{const diff=Math.round((new Date(it.date+'T12:00')-today)/86400000);
 return `<div class="cdrow"><span class="t"><b>${esc(it.title)}</b><br><small class="cnt">${esc(it.date)}</small></span><span class="cddays${diff<0?' past':''}">${diff===0?'就是今天':diff>0?'还有 '+diff+' 天':'已过 '+(-diff)+' 天'}</span><button class="rowdel" title="删除" onclick="homeData('countdowns','delete',{id:'${it.id}'})">✕</button></div>`}).join('')||'<div class="cnt">暂无倒计时，加一个重要日子</div>'}</div>`)},
 hotlist:m=>{setTimeout(loadHot,0);const src=hotSource();
@@ -3430,7 +3597,7 @@ return _html||card(_mm,'<div class="modlist"><div class="cnt">暂无内容，切
 if(m.custom){const items=customCardItems(m.custom,alive);
 const exp=isExpanded(m.id);const show=exp?items:items.slice(0,6);
 return `<div class="dashcard size-${modSize(m.id)} cols-${modCols(m.id)}${exp?' expanded':''}" data-mod="${m.id}"><h4>${modHead(m,(items.length>1?`<span class="more" title="在新标签页打开这张卡片的全部 ${items.length} 条链接" onclick="openCustomCard('${m.custom.id}')">↗ 全开 ${items.length}</span>`:'')+`<span class="more" onclick="editCustomCard('${m.custom.id}')">✎ 编辑</span>`+expandBtn(m.id,items.length,6))}</h4>
-<div class="iconwall">${show.map(b=>`<a href="${esc(b.url)}" target="_blank" rel="noopener" onclick="markOpened('${esc(b.url)}')" title="${hoverTip(b)}">${faviconHtml(b)}<span class="tiletitle">${esc(b.title)||esc(domainOf(b.url))}</span><small class="tiledom">${esc(domainOf(b.url).replace(/^www\./,''))}</small></a>`).join('')||'<div class="cnt">卡片里暂无书签，点编辑添加</div>'}</div></div>`}
+<div class="iconwall">${show.map(b=>`<a href="${esc(b.url)}" target="_blank" rel="noopener" onclick="${altUrlsOf(noteOf(b)).length?`return openSmartBm(event,'${b.id}')`:`markOpened('${esc(b.url)}')`}" title="${hoverTip(b)}">${faviconHtml(b,noteOf(b))}<span class="tiletitle">${esc(b.title)||esc(domainOf(b.url))}</span><small class="tiledom">${esc(domainOf(b.url).replace(/^www\./,''))}</small></a>`).join('')||'<div class="cnt">卡片里暂无书签，点编辑添加</div>'}</div></div>`}
 return builders[m.id]?builders[m.id](m):''}).join('');
 el.innerHTML=`${searching?'':`<div class="dashgrid">${gridHtml}</div>`}
 ${searching||gridHtml?'':'<div class="empty">首页模块都关掉了或暂无内容，点「首页模块」勾选要显示的模块</div>'}
@@ -3521,16 +3688,20 @@ function syncPlanetSkin(){const on=!!privateUnlocked; // 神秘模式全局：�
 const rb=$('rocketBtn');if(rb)rb.style.display=on?'':'none';
 if(on){document.documentElement.dataset.planet='1';planetFxOn()}
 else{delete document.documentElement.dataset.planet;planetFxOff()}}
+function fitSoftFrame(){const f=$('softFrame');if(!f||curFolder!=='software')return;const nav=matchMedia('(max-width:700px)').matches?58:0;const top=f.getBoundingClientRect().top+window.scrollY;f.style.height=Math.max(320,window.innerHeight-(top-window.scrollY)-nav)+'px'}
+window.addEventListener('resize',()=>{try{fitSoftFrame()}catch(e){}});
 function render(){try{syncPlanetSkin()}catch(e){}
 try{updateAddBtn()}catch(e){}
 try{ // 记住当前视图，浏览器刷新后恢复原位置（全新打开仍默认首页；神秘星球不恢复、搜索词不恢复）
 if(curFolder==='private')sessionStorage.removeItem('bm_view');
 else if(!$('q').value.trim())sessionStorage.bm_view=JSON.stringify({home:homeMode,folder:curFolder})}catch(e){}
 for(const fn of [enhanceSelects,syncCustomSelects,syncModeBtns,renderStats,renderSide,renderBanner,renderDash]){try{fn()}catch(e){console.error(fn.name,e)}}
+document.body.classList.toggle('view-software',curFolder==='software');
 const isHome=homeMode&&curFolder==='all'&&(!$('q').value.trim()||!!routeOf($('q').value))&&$('statusFilter').value==='all';
-$('toolbar').style.display=(isHome||['history','activity','settings','backups','import','private'].includes(curFolder))?'none':'';
-if(isHome||['history','activity','settings','backups','import','private'].includes(curFolder))$('pagehead').innerHTML='';
+$('toolbar').style.display=(isHome||['software','history','activity','settings','backups','import','private'].includes(curFolder))?'none':'';
+if(isHome||['software','history','activity','settings','backups','import','private'].includes(curFolder))$('pagehead').innerHTML='';
 if(isHome){$('list').innerHTML='';$('list').className='';updateBatch();return}
+if(curFolder==='software'){$('dash').innerHTML='';if(!$('softFrame')){$('list').className='';$('list').innerHTML='<iframe id="softFrame" class="softframe" src="/software?embed=1" title="软件收藏"></iframe>'}fitSoftFrame();updateBatch();return}
 if(curFolder==='history'){$('dash').innerHTML='';renderHistory();return}
 if(curFolder==='private'){$('dash').innerHTML='';renderPrivate();updateBatch();return}
 if(curFolder==='activity'){$('dash').innerHTML='';renderActivity();return}
@@ -3560,7 +3731,7 @@ const groups={};items.forEach(b=>{(groups[normUrl(b.url)]=groups[normUrl(b.url)]
 window._dupKeep=window._dupKeep||{};
 const dupScore=b=>{const n=noteOf(b);let sc=0;
 if((meta.manual_titles||{})[normUrl(b.url)]===b.title)sc+=1000;
-if(n.note)sc+=500;if(n.alt_url||n.source_url)sc+=300;
+if(n.note)sc+=500;if(altUrlsOf(n).length||n.source_url)sc+=300;
 if(n.starred)sc+=100;sc+=(n.rating||0)*10;sc+=Math.min(openInfo(b).count||0,50);
 if(b.path&&!b.path.startsWith('📥 先收着'))sc+=5;return sc};
 const dupReason=b=>{const n=noteOf(b),r=[];
@@ -3678,7 +3849,7 @@ if(ev.target.closest('a,button,input,select,label,.acts'))return;
 applySel(ev,id,idx,!selected.has(id));if(dup)render()}
 function clearSel(){selected.clear();lastSelIdx=null;syncSelUI()}
 function batchDetailEdit(){if(selected.size!==1)return;const id=[...selected][0];
-if(curFolder==='private')openPrivateEdit(id);else openDetailEdit(id)}
+if(curFolder==='private')openPrivateEdit(id);else openDetail(id)}
 function updateBatch(){if(window.innerWidth<=700&&selected.size&&$('statusFilter').value!=='dup'){selected.clear();lastSelIdx=null;document.querySelectorAll('.item.sel').forEach(el=>el.classList.remove('sel'));document.querySelectorAll('.seltag').forEach(el=>el.remove())}
 $('batchbar').style.display=selected.size&&window.innerWidth>700?'flex':'none';
 $('batchinfo').textContent=`已选 ${selected.size} 条`;
@@ -3696,8 +3867,14 @@ const inPriv=curFolder==='private';
 const show=(id,on)=>{const el=$(id);if(el)el.style.display=on?'':'none'};
 show('moveWrap',!inPriv);show('batchDelBtn',!inPriv);
 show('batchOpenBtn',!inPriv);show('batchCheck',!inPriv);show('batchDetail',selected.size===1);
-show('batchToPrivate',!inPriv&&privateUnlocked);
-show('batchFromPrivate',inPriv);
+(()=>{const el=$('batchAltWrap');if(!el)return;let on=false;
+if(selected.size===1){const id=[...selected][0];
+if(inPriv){const pb=privateItems.find(x=>String(x.id)===String(id));on=!!(pb&&altUrlsOf(pb).length)}
+else{const bb=allBookmarks().find(x=>String(x.id)===String(id));on=!!(bb&&altUrlsOf(noteOf(bb)).length)}}
+el.style.display=on?'inline-flex':'none';if(!on)hideBatchAltMenu()})();
+show('batchToPrivate',!inPriv&&privateUnlocked);show('batchFromPrivate',inPriv);
+const _bp=$('batchToPrivate');if(_bp)_bp.textContent=(!inPriv&&privateUnlocked)?'🪐 移入神秘星球':'';
+const _bf=$('batchFromPrivate');if(_bf)_bf.textContent=inPriv?'↩ 移出神秘星球':'';
 if(inPriv){show('batchOk',false);show('batchBack',false);show('batchToDead',false)}}
 async function mutate(action,payload,_retry){if(sceneMode){toast('只读登录，不能修改',true);return false}const r=await fetch('/api/mutate',{method:'POST',
 headers:{'Content-Type':'application/json'},body:JSON.stringify({action,hash,...payload})});
@@ -3716,15 +3893,32 @@ function enhanceSelect(sel){if(sel._csel||sel.id==='moveTarget'||!sel.parentNode
 if(sel.classList.contains('folderpick')){ /* 文件夹树选择：一眼看全，点选高亮；隐藏 select 仍是数据源，保存逻辑不变 */
 sel.style.display='none';
 const tree=document.createElement('div');tree.className='ftree';tree.setAttribute('role','listbox');tree.setAttribute('aria-label','选择文件夹');
-tree.innerHTML=pickableFolders().map(f=>`<div class="ftrow" role="option" data-fid="${esc(f.id)}" title="${esc(f.path.join(' / ')||f.title)}">${'<span class="ftguide"></span>'.repeat(Math.max(0,f.depth-1))}${f.title.startsWith('📥')?inboxSvg():folderSvg(false)}<span class="ftname">${esc(f.title.replace(/^📥 /,''))}</span><span class="ftck" style="display:none">✓</span></div>`).join('');
+const _fl=pickableFolders();let _top=null;_fl.forEach(f=>{if(f.depth===1)_top=f.id;f._top=f.depth>=1?_top:null});
+const _kids=new Set(_fl.filter(f=>f.depth>=2).map(f=>String(f._top)));
+const _selTop=(_fl.find(f=>String(f.id)===String(sel.value))||{})._top;
+const _collapsed=new Set([..._kids].filter(id=>String(id)!==String(_selTop)));
+tree.innerHTML=_fl.map(f=>`<div class="ftrow" role="option" data-fid="${esc(f.id)}" data-depth="${f.depth}" data-top="${esc(f._top||'')}" title="${esc(f.path.join(' / ')||f.title)}">${f.depth===1?(_kids.has(f.id)?`<button type="button" class="fttoggle" aria-label="展开或收起子文件夹" aria-expanded="${!_collapsed.has(f.id)}">${_collapsed.has(f.id)?'▸':'▾'}</button>`:'<span class="fttogsp"></span>'):'<span class="ftguide"></span>'.repeat(Math.max(0,f.depth-1))}${f.title.startsWith('📥')?inboxSvg():folderSvg(false)}<span class="ftname">${esc(f.title.replace(/^📥 /,''))}</span><span class="ftdot" title="里面有选中项"></span><span class="ftck" style="display:none">✓</span></div>`).join('');
 sel.after(tree);sel._csel=tree;
-const sync=(scroll)=>{tree.querySelectorAll('.ftrow').forEach(r=>{const on=String(r.dataset.fid)===String(sel.value);
+const applyFold=()=>{const _sr=[...tree.querySelectorAll('.ftrow')].find(r=>String(r.dataset.fid)===String(sel.value));
+tree.querySelectorAll('.ftrow').forEach(r=>{const d=+r.dataset.depth;
+r.style.display=(d>=2&&_collapsed.has(r.dataset.top))?'none':'';
+const tg=r.querySelector('.fttoggle');if(tg){const c=_collapsed.has(r.dataset.fid);tg.textContent=c?'▸':'▾';tg.setAttribute('aria-expanded',String(!c))}
+const dt=r.querySelector('.ftdot');if(dt)dt.style.display=(_collapsed.has(r.dataset.fid)&&_sr&&+_sr.dataset.depth>=2&&String(_sr.dataset.top)===String(r.dataset.fid))?'block':'none'})};
+tree.querySelectorAll('.fttoggle').forEach(tg=>tg.onclick=e=>{e.stopPropagation();e.preventDefault();
+/* 任何分支都能折叠，包括选中所在分支：选中不丢，父行圆点提示里面有选中（Sze 2026-12-22 真机点箭头没反应） */
+const top=tg.closest('.ftrow').dataset.fid;
+_collapsed.has(top)?_collapsed.delete(top):_collapsed.add(top);applyFold()});
+applyFold();
+const sync=(scroll)=>{const _sr=[...tree.querySelectorAll('.ftrow')].find(r=>String(r.dataset.fid)===String(sel.value));
+if(scroll&&_sr&&+_sr.dataset.depth>=2&&_collapsed.has(_sr.dataset.top)){_collapsed.delete(_sr.dataset.top);applyFold()}
+tree.querySelectorAll('.ftrow').forEach(r=>{const on=String(r.dataset.fid)===String(sel.value);
 r.classList.toggle('on',on);r.querySelector('.ftck').style.display=on?'':'none';
 /* 只在打开/点最近chips时把选中项滚到可见，且只动树自身 scrollTop；
    平时 sync（render/状态轮询等）绝不滚动，否则用户滚树会被反复拉回选中项，像循环；
    scrollIntoView 还会连带滚动弹窗/页面，故不用 */
 if(on&&scroll){const tr=tree.getBoundingClientRect(),rr=r.getBoundingClientRect();
 tree.scrollTop+=rr.top-tr.top-(tree.clientHeight-rr.height)/2}});
+applyFold();
 const wrap=sel.parentNode.querySelector('.recentfolders');
 if(wrap)wrap.querySelectorAll('button').forEach(x=>x.classList.toggle('on',String(x.dataset.fid)===String(sel.value)))};
 sel._cselSync=sync;
@@ -3786,53 +3980,63 @@ addEventListener('resize',()=>document.querySelectorAll('.csel.open').forEach(x=
 // ===== 自定义确认框（替代原生 confirm）=====
 let _cfmResolve=null;
 let _cfmPromise=null;
-function confirmDlg(msg,okText,title,danger,altText,sub){if(_cfmPromise)return _cfmPromise;_cfmPromise=new Promise(res=>{
+function confirmDlg(msg,okText,title,danger,altText,sub,cancelText){if(_cfmPromise)return _cfmPromise;_cfmPromise=new Promise(res=>{
 $('cfmTitle').textContent=title||'确认';
 $('cfmBody').innerHTML=esc(msg)+(sub?`<div class="cfm-sub">${esc(sub)}</div>`:'');
 const ok=$('cfmOk');ok.textContent=okText||'确定';ok.className=danger?'danger':'primary';
-const alt=$('cfmAlt');alt.style.display=altText?'':'none';if(altText)alt.textContent=altText;
+const alt=$('cfmAlt');alt.style.display=altText?'':'none';if(altText)alt.textContent=altText;$('cfmCancel').textContent=cancelText||'取消';
 _cfmResolve=res;const _cf=$('cfm');_cf.style.position='';_cf.style.margin='';_cf.style.left='';_cf.style.top='';_cf.showModal();
 (danger?$('cfmCancel'):ok).focus()});return _cfmPromise}
 function cfmDone(v){const c=$('cfm');if(c.open)c.close();_cfmPromise=null;
 if(_cfmResolve){_cfmResolve(v);_cfmResolve=null}}
-function dlgSnapshot(){return [...dlg.querySelectorAll('#dlgBody input,#dlgBody select,#dlgBody textarea')].map(el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value).join('\u0001')}
-function dlgDirty(){return dlg.open&&dlg._snap!==undefined&&dlgSnapshot()!==dlg._snap}
+function dlgSnapshot(){const parts=[...dlg.querySelectorAll('#dlgBody input,#dlgBody select,#dlgBody textarea')].map(el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value);dlg.querySelectorAll('#dlgBody .addstar').forEach(el=>parts.push('star:'+el.getAttribute('aria-pressed')));const _ds=$('d_stars');if(_ds)parts.push('rating:'+_ds.textContent);const _ip=$('d_icon_prev');if(_ip)parts.push('icon:'+(_ip.getAttribute('src')||''));return parts.join('\u0001')}
+function dlgDirty(){if(dlg.open)bmGuardRestore();return dlg.open&&dlg._snap!==undefined&&dlgSnapshot()!==dlg._snap}
 let _closeDlgPromise=null;
-async function closeDlg(){if(_closeDlgPromise)return _closeDlgPromise;const _p=(async()=>{document.querySelectorAll('.hm-drag-ghost,.hm-insert-line').forEach(g=>g.remove());if(!dlg.open)return true;if(dlgDirty()&&!await confirmDlg('有未保存的改动，确定关闭吗？','确定关闭','未保存的改动',true))return false;if(dlg.open)dlg.close();return true})();_closeDlgPromise=_p;_p.finally(()=>{if(_closeDlgPromise===_p)_closeDlgPromise=null});return _p}
+async function closeDlg(){if(_closeDlgPromise)return _closeDlgPromise;const _p=(async()=>{document.querySelectorAll('.hm-drag-ghost,.hm-insert-line').forEach(g=>g.remove());if(!dlg.open)return true;if(dlgDirty()&&!await confirmDlg('有未保存的改动，放弃并关闭吗？','放弃','未保存的改动',true,null,null,'继续编辑'))return false;if(dlg.open)dlg.close();return true})();_closeDlgPromise=_p;_p.finally(()=>{if(_closeDlgPromise===_p)_closeDlgPromise=null});return _p}
+function bmGuardRestore(){dlg.querySelectorAll('[data-bm-exp]').forEach(el=>{if(!el._bmTouched&&el.value!==el.dataset.bmExp)el.value=el.dataset.bmExp})}
+function bmExpect(el,v){if(el){el.value=v;el.dataset.bmExp=v}}
+function bmGuardEl(el,rnd){if(['checkbox','radio','file','date','time','hidden','password'].includes(el.type))return;
+el.dataset.bmExp=el.value;el._bmTouched=false;if(el.name)el.name=el.name+'-'+(rnd||Math.random().toString(36).slice(2,8));
+const touch=()=>{if(!el._bmTouched&&el.value!==el.dataset.bmExp)el.value=el.dataset.bmExp;el._bmTouched=true};
+['pointerdown','keydown','beforeinput','paste','compositionstart','drop'].forEach(ev=>el.addEventListener(ev,touch,true));
+el.addEventListener('input',()=>{if(!el._bmTouched&&el.value!==el.dataset.bmExp)el.value=el.dataset.bmExp})}
+function bmGuardSetup(){const rnd=Math.random().toString(36).slice(2,8);
+dlg.querySelectorAll('#dlgBody input,#dlgBody textarea').forEach(el=>bmGuardEl(el,rnd));
+[30,80,150,300,600,1000,1800,3000].forEach(t=>setTimeout(()=>{if(dlg.open)bmGuardRestore()},t))}
 function showDlg(title,bodyHtml,onOk){document.querySelectorAll('.hm-drag-ghost,.hm-insert-line').forEach(g=>g.remove());dlg.classList.remove('wide');dlg.classList.remove('adddlg');dlg.classList.remove('detaildlg');dlg.classList.remove('hmdlg');
 const _hh=dlg.querySelector('.hmhead');
 if(_hh){dlg.insertBefore($('dlgTitle'),_hh);
 const _r0=_hh.querySelector('.row');if(_r0)dlg.appendChild(_r0);_hh.remove()}
 const _r=dlg.querySelector('.row');if(_r)dlg.appendChild(_r);
-$('dlgTitle').textContent=title;$('dlgBody').innerHTML=bodyHtml;
+$('dlgTitle').textContent=title;$('dlgBody').innerHTML=bodyHtml;bmGuardSetup();
 $('dlgOk').textContent='保存';$('dlgOk').className='primary';$('dlgCancel').textContent='取消';$('dlgCancel').style.display='';
-$('dlgOk').onclick=async()=>{if(await onOk())dlg.close()};
+$('dlgOk').onclick=async()=>{bmGuardRestore();if(await onOk())dlg.close()};
 $('dlgCancel').onclick=()=>closeDlg();
 dlg._snap=undefined;dlg.style.position='';dlg.style.margin='';dlg.style.left='';dlg.style.top='';dlg.showModal();enhanceSelects(dlg);syncCustomSelects();dlg._snap=dlgSnapshot();
 const first=dlg.querySelector('input');if(first)first.focus()}
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
-dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDlg()});
 $('cfm').addEventListener('cancel',e=>{e.preventDefault();cfmDone(false)});
 $('cfm').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cfmDone(false)}});
-$('cfm').addEventListener('click',e=>{if(e.target===$('cfm'))cfmDone(false)});
+$('cfm').addEventListener('click',e=>{const c=$('cfm');if(e.target!==c)return;const r=c.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cfmDone(false)});
 dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeDlg();return}if(e.key==='Enter'&&!e.isComposing&&!/TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='checkbox'){e.preventDefault();$('dlgOk').click()}})
-function starToggleHtml(id,on){return `<button type="button" id="${id}" class="addstar ${on?'on':''}" aria-pressed="${!!on}" title="星标收藏：保存时自动抓取正文快照存档，链接失效后可看存档"><span class="st">${on?'★':'☆'}</span><span class="addstar-txt">星标收藏</span><span class="cnt">保存时抓正文存档，失效可看</span></button>`}
+function starToggleHtml(id,on){return `<button type="button" id="${id}" class="addstar ${on?'on':''}" aria-pressed="${!!on}" title="星标收藏：保存时自动抓取正文快照存档，链接失效后可看存档"><span class="st">${on?'★':'☆'}</span><span class="addstar-txt">星标收藏</span><span class="cnt">失效可看存档</span></button>`}
 function bindStarToggle(id,on){let v=!!on;const el=$(id);if(el)el.onclick=()=>{v=!v;el.classList.toggle('on',v);el.setAttribute('aria-pressed',String(v));el.querySelector('.st').textContent=v?'★':'☆'};return()=>v}
-function openAdd(preset){if(sceneMode){toast('只读登录，不能添加',true);return}showDlg('＋ 新增书签',`<div class="addprev" id="f_prev" style="display:${preset?'flex':'none'}"><img id="f_fav" alt="" src="${preset?'/api/favicon?u='+encodeURIComponent(new URL(preset).origin):''}" onerror="this.style.visibility='hidden'"><span><span class="dom" id="f_dom">${preset?esc(domainOf(preset)):''}</span><br><span class="cnt addprev-sub">收藏到书签栏，同步到各浏览器</span></span></div><label>网址<span class="req" title="必填">*</span>（填完自动抓标题）</label><input id="f_url" required aria-required="true" placeholder="https://…" value="${esc(preset||'')}">
-<label>标题</label><input id="f_title"><div id="f_hint" style="font-size:13px;color:var(--muted);margin-top:6px"></div>
+function growTitle(el){if(!el)return;const fit=()=>{el.style.height='auto';const cs=getComputedStyle(el),lh=parseFloat(cs.lineHeight)||20,pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0)+2,max=lh*3+pad;el.style.height=Math.min(el.scrollHeight,max)+'px';el.style.overflowY=el.scrollHeight>max?'auto':'hidden'};el.addEventListener('input',fit);el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('dlgOk').click()}});el._fitTitle=fit;fit()}
+function openAdd(preset){if(sceneMode){toast('只读登录，不能添加',true);return}showDlg('＋ 新增书签',`<div class="addprev" id="f_prev" style="display:${preset?'flex':'none'}"><img id="f_fav" alt="" src="${preset?'/api/favicon?v=2&u='+encodeURIComponent(new URL(preset).origin):''}" onerror="this.style.visibility='hidden'"><span><span class="dom" id="f_dom">${preset?esc(domainOf(preset)):''}</span><br><span class="cnt addprev-sub">收藏到书签栏，同步到各浏览器</span></span></div><label>网址<span class="req" title="必填">*</span>（填完自动抓标题，可粘贴多条批量收藏）</label><input id="f_url" name="bm-add-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" required aria-required="true" placeholder="https://…" value="${esc(preset||'')}">
+<label>标题</label><textarea id="f_title" name="bm-add-title" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" class="titlegrow" rows="1"></textarea><div id="f_hint" style="font-size:13px;color:var(--muted);margin-top:6px"></div>
 <label class="f-folder-label">文件夹</label><select id="f_folder" class="folderpick">${folderOptions((findFolder(curFolder)||curFolder==='root')?curFolder:(folders().find(f=>f.title==='📥 先收着')?.id||'root'))}</select>
-<button type="button" id="f_star" class="addstar" aria-pressed="false" title="星标收藏：保存时自动抓取正文快照存档，链接失效后可看存档"><span class="st">☆</span><span class="addstar-txt">星标收藏</span><span class="cnt">保存时抓正文存档，失效可看</span></button>
+<button type="button" id="f_star" class="addstar" aria-pressed="false" title="星标收藏：保存时自动抓取正文快照存档，链接失效后可看存档"><span class="st">☆</span><span class="addstar-txt">星标收藏</span><span class="cnt">失效可看存档</span></button>
 <details style="margin:8px 0"><summary style="cursor:pointer">备注 / 出处（可选）</summary>
-<label>备注（仅管理网页可见，不同步到浏览器）</label><input id="f_note" placeholder="写一句备注…">
-<label>出处链接（论坛原帖地址，链接失效/更新时回原帖找）</label><input id="f_source" placeholder="https://…">
+<label>备注（仅管理网页可见，不同步到浏览器）</label><input id="f_note" name="bm-add-note" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="写一句备注…">
+<label>出处链接（论坛原帖地址，链接失效/更新时回原帖找）</label><input id="f_source" name="bm-source-url" value="" placeholder="https://…（选填）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')">
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="f_follow" style="width:auto"> 关注原帖更新（太久没回看会在待处理提醒）</label></details>`,
-async()=>{const url=$('f_url').value.trim(),note=$('f_note').value.trim(),src=$('f_source').value.trim(),follow=$('f_follow').checked,starred=addStar;
+async()=>{const url=$('f_url').value.trim(),note=$('f_note').value.trim(),srcRaw=$('f_source').value.trim(),src=normSourceUrl(srcRaw),follow=$('f_follow').checked,starred=addStar;
 const ok=await mutate('add_bookmark',{title:$('f_title').value,url,folder_id:$('f_folder').value,title_manual:!!$('f_title').dataset.manual});
 if(ok){if(note||src||follow||starred){await saveNote(url,{note,source_url:src,source_follow:follow,...(starred?{starred:true}:{})});render();
-if(src&&!/^https?:\/\//i.test(src))toast('书签已添加，但出处链接需以 http(s):// 开头，未保存出处',true);
-else toast(starred?'书签已添加并星标，正在抓正文存档':'书签已添加')}else toast('书签已添加')}return ok});
-dlg.classList.add('adddlg');if($('f_title'))$('f_title').addEventListener('input',e=>{e.target.dataset.manual='1'});
-if(matchMedia('(max-width:700px)').matches&&$('f_title'))$('f_title').placeholder='自动抓取，没抓到保存后补';let addStar=false;const starBtn=$('f_star');
+toast(srcRaw&&!src?'书签已添加（出处没识别，已跳过）':(starred?'书签已添加并星标，正在抓正文存档':'书签已添加'))}else toast('书签已添加')}return ok});
+dlg.classList.add('adddlg');growTitle($('f_title'));if($('f_title'))$('f_title').addEventListener('input',e=>{e.target.dataset.manual='1'});
+if(matchMedia('(max-width:700px)').matches&&$('f_title'))$('f_title').placeholder='自动抓取，可后补';let addStar=false;const starBtn=$('f_star');
 if(starBtn)starBtn.onclick=()=>{addStar=!addStar;starBtn.classList.toggle('on',addStar);
 starBtn.setAttribute('aria-pressed',String(addStar));starBtn.querySelector('.st').textContent=addStar?'★':'☆'};
 const _det=dlg.querySelector('details'),_sum=_det&&_det.querySelector('summary');
@@ -3840,7 +4044,7 @@ if(_sum)_sum.addEventListener('click',e=>{e.preventDefault();_det.open=!_det.ope
 if(_det.open)setTimeout(()=>_sum.scrollIntoView({block:'nearest',behavior:'smooth'}),50)});
 $('f_url').addEventListener('input',()=>{const u=$('f_url').value.trim();const pv=$('f_prev');if(!pv)return;
 if(/^https?:\/\//i.test(u)){pv.style.display='flex';$('f_dom').textContent=domainOf(u);
-const fv=$('f_fav');fv.style.visibility='';try{fv.src='/api/favicon?u='+encodeURIComponent(new URL(u).origin)}catch(e){fv.style.visibility='hidden'}}else pv.style.display='none'});
+const fv=$('f_fav');fv.style.visibility='';try{fv.src='/api/favicon?v=2&u='+encodeURIComponent(new URL(u).origin)}catch(e){fv.style.visibility='hidden'}}else pv.style.display='none'});
 /* 重复/同站判断只用本地已加载数据，同步即时给出，不等网络；
    抓标题是唯一慢操作，异步进行、不阻塞保存，保存后服务端还会再校验重复并异步补标题 */
 const checkLocal=url=>{const hint=$('f_hint');let keepHint='';
@@ -3877,7 +4081,7 @@ try{const r=await fetch('/api/fetch-title',{method:'POST',headers:{'Content-Type
 const d=await r.json();
 /* 连续快速保存时旧请求回来不能串到下一个弹窗：网址对不上或标题已手填就丢弃 */
 if(!$('f_url')||$('f_url').value.trim()!==url||!$('f_title')||$('f_title').value)return;
-if(d.title){$('f_title').value=d.title;setTHint('','自动抓取，没抓到保存后补')}
+if(d.title){bmExpect($('f_title'),d.title);if($('f_title')._fitTitle)$('f_title')._fitTitle();setTHint('','自动抓取，没抓到保存后补')}
 else setTHint('没抓到标题，保存后会自动再补，也可手动填','没抓到，保存后自动补，也可手动填')}catch(e){
 if($('f_url')&&$('f_url').value.trim()===url)setTHint('抓取失败，保存后会自动再补，也可手动填','没抓到，保存后自动补，也可手动填')}}};
 let _chkT=null;
@@ -3886,15 +4090,23 @@ _chkT=setTimeout(()=>{const u=$('f_url')?.value.trim();
 if(u&&/^https?:\/\/[^\s]+\.[^\s]+/i.test(u))checkLocal(u)},200)});
 $('f_url').addEventListener('blur',()=>{const url=$('f_url').value.trim();if(!url)return;
 const{keepHint}=checkLocal(url);fetchTitleFor(url,keepHint)});
+/* 粘贴多条链接（名称：链接 逐行等）直接切批量预览，保留已选文件夹 */
+const _toBatch=t=>{if(extractUrls(t).length>1){const fid=$('f_folder')?.value;dlg.close();openBatchAdd(t,fid);return true}return false};
+$('f_url').addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData)?.getData('text')||'';
+if(_toBatch(t)){e.preventDefault();e.stopPropagation()}});
+let _multiT=null;$('f_url').addEventListener('input',()=>{clearTimeout(_multiT);
+_multiT=setTimeout(()=>{if(dlg.open&&$('f_url'))_toBatch($('f_url').value)},350)});
 if(preset)$('f_url').dispatchEvent(new Event('blur'))}
 function openEdit(id){openDetailEdit(id)}
 function openMove(id){const b=allBookmarks().find(x=>x.id===id);if(!b)return;
 showDlg('移动书签',`<label>移动到文件夹</label><select id="f_folder" class="folderpick">${folderOptions(b.folderId)}</select>`,
 async()=>{const ok=await mutate('move_bookmarks',{ids:[id],folder_id:$('f_folder').value});
 if(ok)toast('已移动');return ok})}
-async function copyLink(id){const b=allBookmarks().find(x=>x.id===id);if(!b)return;
-try{await navigator.clipboard.writeText(b.url);toast('链接已复制')}
-catch(e){showDlg('复制链接',`<label>手动复制这个链接</label><input id="cp_url" readonly value="${esc(b.url)}">`,
+async function copyLink(id,btn){const b=allBookmarks().find(x=>x.id===id);if(!b)return;
+try{await navigator.clipboard.writeText(b.url);toast('已复制链接',false,{undo:false});
+if(btn){const old=btn.textContent;btn.textContent='✓';btn.classList.add('copied');
+clearTimeout(btn._copyTimer);btn._copyTimer=setTimeout(()=>{btn.textContent=old;btn.classList.remove('copied')},1200)}}
+catch(e){toast('复制失败，请手动复制',true);showDlg('复制链接',`<label>手动复制这个链接</label><input id="cp_url" name="bm-copy-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly value="${esc(b.url)}">`,
 async()=>true);$('dlgOk').textContent='关闭';setTimeout(()=>{$('cp_url').select()},50)}}
 async function delOne(id){const b=allBookmarks().find(x=>x.id===id);
 if(await confirmDlg(`删除「${b?b.title:id}」？删除后仍可恢复。`,
@@ -3922,14 +4134,14 @@ const n=selected.size;if(await mutate('delete_bookmarks',{ids:[...selected]})){s
 async function batchMove(){const n=selected.size;const f=folders().find(x=>x.id===$('moveTarget').value);
 if(!await confirmDlg(`把选中的 ${n} 条移动到「${f?f.title.replace(/^📥 /,''):'所选文件夹'}」？`,'移动','批量移动'))return;
 if(await mutate('move_bookmarks',{ids:[...selected],folder_id:$('moveTarget').value})){selected.clear();toast(`已移动 ${n} 条`);render()}}
-function openAddFolder(parentId){if(sceneMode){toast('只读登录，不能修改',true);return}showDlg(parentId?'新建子文件夹':'新建文件夹',`<label>名称</label><input id="f_title">
+function openAddFolder(parentId){if(sceneMode){toast('只读登录，不能修改',true);return}showDlg(parentId?'新建子文件夹':'新建文件夹',`<label>名称</label><input id="f_title" name="bm-folder-new-name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')">
 <label>上级文件夹</label><select id="f_folder" class="folderpick">${folderOptions(parentId||(curFolder==='all'?'root':curFolder))}</select>`,
 async()=>{const ok=await mutate('add_folder',{title:$('f_title').value,parent_id:$('f_folder').value});
 if(ok)toast('文件夹已创建');return ok})}
 function findFolder(id){let found=null;(function walk(nodes){for(const n of nodes){
 if(n.type==='folder'){if(String(n.id)===String(id))found=n;walk(n.children)}}})(tree);return found}
 function openRename(id){const f=findFolder(id);if(!f)return;
-showDlg('重命名文件夹',`<label>名称</label><input id="f_title" value="${esc(f.title)}">`,
+showDlg('重命名文件夹',`<label>名称</label><input id="f_title" name="bm-folder-rename" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(f.title)}">`,
 async()=>{const ok=await mutate('rename_folder',{id,title:$('f_title').value});
 if(ok)toast('已重命名');return ok})}
 async function delFolder(id){const f=findFolder(id);if(!f)return;const cnt=countBookmarks(f.children);
@@ -3939,7 +4151,7 @@ if(await mutate('delete_folder',{id}))toast('文件夹已删除')}return}
 const code=String(Math.floor(1000+Math.random()*9000));
 showDlg('⚠️ 删除非空文件夹',`<p style="line-height:1.8">文件夹「<b>${esc(f.title)}</b>」里有 <b style="color:var(--danger,#dc2626)">${cnt} 条书签</b>，删除会连带全部删掉（删除后可恢复）。</p>
 <p style="line-height:1.8">确认码：<b style="font-size:22px;letter-spacing:4px">${code}</b></p>
-<label>输入确认码<input id="delFolderCode" inputmode="numeric" autocomplete="off" placeholder="输入上面 4 位数字" style="letter-spacing:4px;font-size:16px"></label>`,
+<label>输入确认码<input id="delFolderCode" name="bm-del-folder-code" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="输入上面 4 位数字" style="letter-spacing:4px;font-size:16px"></label>`,
 async()=>{if($('delFolderCode').value.trim()!==code){toast('确认码不一致，未删除',true);return false}
 if(curFolder===id)curFolder='all';
 if(await mutate('delete_folder',{id}))toast(`文件夹已删除，${cnt} 条书签`);
@@ -3957,9 +4169,9 @@ const b=allBookmarks().find(x=>x.id===id);if(!b)return false;
 const m=$('ctxmenu');
 m.innerHTML=`<div onclick="window.open('${esc(b.url)}','_blank')">↗ 打开链接</div>
 <div onclick="copyLink('${id}');hideCtx()">🔗 复制链接</div>
-${noteOf(b).alt_url?`<div onclick="window.open('${esc(noteOf(b).alt_url)}','_blank');hideCtx()">🔀 打开备用地址</div>`:''}
+${altUrlsOf(noteOf(b)).map((u,i,a)=>`<div title="${esc(u)}" onclick="window.open('${esc(u)}','_blank','noopener');hideCtx()">打开备用地址${a.length>1?' '+(i+1):''} · ${esc(domainOf(u)||u)}</div>`).join('')}
 ${noteOf(b).source_url?`<div onclick="openSource('${id}');hideCtx()">📍 打开出处（原帖）</div>`:''}
-<div onclick="openDetailEdit('${id}');hideCtx()">ℹ️ 详情 / 编辑</div>
+<div onclick="openDetail('${id}');hideCtx()">ℹ️ 详情</div>
 ${privateUnlocked?`<div onclick="moveToPrivate('${id}');hideCtx()">🪐 移入神秘星球</div>`:''}
 <div onclick="toggleStar('${id}');hideCtx()">${noteOf(b).starred?'☆ 取消星标':'⭐ 星标收藏'}</div>
 <div onclick="openReminder('${id}');hideCtx()">⏰ 待看提醒</div>
@@ -3973,7 +4185,7 @@ placeCtx(ev);return false}
 function hideCtx(){$('ctxmenu').style.display='none'}
 document.addEventListener('click',hideCtx);
 document.addEventListener('keydown',e=>{
-if(e.key==='Escape'){hideCtx();if($('palette').classList.contains('open'))closePalette();/* 弹窗 Esc 只走原生 cancel 一条路径，不在此重复 closeDlg */}
+if(e.key==='Escape'){if(_bmDetailId)closeBmDetail();hideCtx();document.querySelectorAll('.pf-menu.show').forEach(m=>m.classList.remove('show'));if($('palette').classList.contains('open'))closePalette();/* 弹窗 Esc 只走原生 cancel 一条路径，不在此重复 closeDlg */}
 const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
 if(e.key==='/'&&!typing){e.preventDefault();$('q').focus();$('q').select()}
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
@@ -3992,10 +4204,48 @@ if(/^https?:\/\//i.test(u))return u;
 const host=u.split(/[\/?#]/)[0].replace(/:\d+$/,'').toLowerCase();
 const local=host==='localhost'||/\.(local|lan|home|internal)$/.test(host)||/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
 return (local?'http://':'https://')+u}).filter(u=>/^https?:\/\/[^\s]+/i.test(u)&&!/^https?:\/\/\d+\.\d+\.\d+$/.test(u)))]}
+/* 多链接批量收藏：添加弹窗粘贴/空白处粘贴共用。先本地识别条数与名称预览，
+   再向服务端解析短链+抓标题更新预览，确认后逐条存（重复跳过）。 */
+function localBatchItems(text){const seen=new Set();return extractUrls(text).filter(u=>!seen.has(normUrl(u))&&seen.add(normUrl(u))).map(u=>{
+const bare=u.replace(/^https?:\/\//i,'');let idx=text.indexOf(u);if(idx<0)idx=text.indexOf(bare);let label='';
+if(idx>0){label=text.slice(0,idx).split('\n').pop().split(/[；;]/).pop().trim().replace(/^(?:[-*•·]\s*|\d+\s*[.、)）]\s*)/,'').replace(/[:：\s]+$/,'').trim();
+if(label.length>60||/https?:\/\//i.test(label))label=''}
+return{url:u,original_url:u,title:label||domainOf(u)||u,label}})}
+function openBatchAdd(text,presetFolderId){if(sceneMode){toast('只读登录，不能添加',true);return}
+let items=localBatchItems(text);if(!items.length)return;
+const renderPreview=()=>{const box=$('batchPrev');if(!box)return;
+const seen=new Set(allBookmarks().filter(isNormalBookmark).map(b=>normUrl(b.url)));let fresh=0;
+box.innerHTML=items.map(it=>{const dup=seen.has(normUrl(it.url));if(!dup){seen.add(normUrl(it.url));fresh++}
+return `<div style="display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border)">
+<span style="flex:1;min-width:0"><b style="font-weight:600">${esc(it.title||domainOf(it.url)||it.url)}</b><br>
+<span class="cnt" style="word-break:break-all">${esc(it.url)}</span></span>
+${dup?'<span class="cnt" style="color:var(--warn,#d97706);white-space:nowrap">已收藏，跳过</span>':''}</div>`}).join('');
+const head=$('batchHead');if(head)head.textContent=`识别到 ${items.length} 条${fresh<items.length?'，其中 '+(items.length-fresh)+' 条已收藏将跳过':''}`;
+const ok=$('dlgOk');if(ok){ok.textContent=fresh?`确认收藏 ${fresh} 条`:'都已收藏过';ok.disabled=!fresh}};
+showDlg('批量收藏 '+items.length+' 条',`<div id="batchHead" style="font-size:13px;color:var(--muted);margin-bottom:4px"></div>
+<div id="batchPrev" style="max-height:240px;overflow:auto"></div>
+<label>存入文件夹</label><select id="f_folder" class="folderpick">${folderOptions(presetFolderId||folders().find(f=>f.title==='📥 先收着')?.id||'root')}</select>
+<details style="margin:8px 0"><summary style="cursor:pointer">共用备注 / 出处（可选，几条共用同一个原帖时填）</summary>
+<label>共用备注（仅管理网页可见）</label><input id="f_note" name="bm-batch-note" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="写一句备注…">
+<label>共用出处链接（论坛原帖地址）</label><input id="f_source" name="bm-source-url" value="" placeholder="https://…（选填）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')">
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="f_follow" style="width:auto"> 关注原帖更新</label></details>`,
+async()=>{const note=$('f_note').value.trim(),srcRaw=$('f_source').value.trim(),src=normSourceUrl(srcRaw),follow=$('f_follow').checked,folderId=$('f_folder').value;
+const seen=new Set(allBookmarks().filter(isNormalBookmark).map(b=>normUrl(b.url)));
+let ok=0,dupSkip=0;for(const it of items){if(seen.has(normUrl(it.url))){dupSkip++;continue}seen.add(normUrl(it.url));
+const title=(it.title&&it.title!==domainOf(it.url))?it.title:'';
+if(await mutate('add_bookmark',{title,url:it.url,folder_id:folderId,keep_title:!!title,title_manual:!!it.label})){ok++;
+if(note||src||follow)await saveNote(it.url,{note,source_url:src,source_follow:follow})}}
+if(note||src||follow)render();
+toast('已收藏 '+ok+' 条'+(dupSkip?'，跳过重复 '+dupSkip+' 条':'')+(srcRaw&&!src?'（出处没识别，已跳过）':''));return true});
+renderPreview();
+fetch('/api/collect-preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})
+.then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items&&d.items.length&&$('batchPrev')){items=d.items;
+$('dlgTitle').textContent='批量收藏 '+items.length+' 条';renderPreview()}}).catch(()=>{})}
 let _qPrev='',_qGuard=false;
 function handlePastedUrl(text){if(sceneMode||dlg.open||document.getElementById('subModalOv'))return false;
 const urls=extractUrls((text||'').trim());
-if(urls.length!==1)return false; // 只处理单个链接，普通关键词/多链接粘贴不干扰搜索
+if(!urls.length)return false;
+if(urls.length>1){_qGuard=true;$('q').value='';_qPrev='';openBatchAdd(text);_qGuard=false;return true}
 const dup=allBookmarks().find(b=>normUrl(b.url)===normUrl(urls[0]));
 _qGuard=true;
 if(dup){$('q').value=domainOf(urls[0])||urls[0];_qPrev=$('q').value;
@@ -4014,7 +4264,7 @@ if(n>0)_qBurst.push({t:now,n});return _qBurst.reduce((s,x)=>s+x.n,0)}
 function qScheduleCheck(force){clearTimeout(_qTimer);const v0=$('q').value;
 _qTimer=setTimeout(()=>{if(_qGuard||$('q').value!==v0)return; // 防抖期内值稳定才判
 if($('q').dataset.composing==='1'){qScheduleCheck(force);return} // 还在组字，等 compositionend 后再查
-if(force||qBurst(0)>=12){if(sentenceUrl(v0))handlePastedUrl(v0)}},force?60:350)}
+if(force||qBurst(0)>=12){if(sentenceUrl(v0)||extractUrls(v0).length>1)handlePastedUrl(v0)}},force?60:350)}
 $('q').addEventListener('paste',e=>{
 const text=((e.clipboardData||window.clipboardData)?.getData('text')||'');
 if(handlePastedUrl(text)){e.preventDefault();e.stopPropagation()}});
@@ -4036,20 +4286,7 @@ const text=(e.clipboardData||window.clipboardData)?.getData('text')||'';
 const urls=extractUrls(text);
 if(!urls.length)return;e.preventDefault();
 if(urls.length===1){openAdd(urls[0]);return}
-showDlg('批量收藏 '+urls.length+' 条',`<div style="font-size:13px;color:var(--muted);max-height:180px;overflow:auto">${urls.map(u=>esc(u)).join('<br>')}</div>
-<label>存入文件夹</label><select id="f_folder" class="folderpick">${folderOptions(folders().find(f=>f.title==='📥 先收着')?.id||'root')}</select>
-<details style="margin:8px 0"><summary style="cursor:pointer">共用备注 / 出处（可选，几条共用同一个原帖时填）</summary>
-<label>共用备注（仅管理网页可见）</label><input id="f_note" placeholder="写一句备注…">
-<label>共用出处链接（论坛原帖地址）</label><input id="f_source" placeholder="https://…">
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="f_follow" style="width:auto"> 关注原帖更新</label></details>`,
-async()=>{const note=$('f_note').value.trim(),src=$('f_source').value.trim(),follow=$('f_follow').checked,folderId=$('f_folder').value;
-/* 本地即时判重：已收藏的和本批内重复的直接跳过，不等服务端；标题保存后后台自动补 */
-const seen=new Set(allBookmarks().filter(isNormalBookmark).map(b=>normUrl(b.url)));
-let ok=0,dupSkip=0;for(const u of urls){if(seen.has(normUrl(u))){dupSkip++;continue}seen.add(normUrl(u));
-if(await mutate('add_bookmark',{title:'',url:u,folder_id:folderId})){ok++;
-if(note||src||follow)await saveNote(u,{note,source_url:src,source_follow:follow})}}
-if(note||src||follow)render();
-toast('已收藏 '+ok+' 条'+(dupSkip?'，跳过重复 '+dupSkip+' 条':'')+(ok?'（标题后台自动补齐）':'')+(src&&!/^https?:\/\//i.test(src)?'（出处链接需以 http(s):// 开头，未保存出处）':''),!!(src&&!/^https?:\/\//i.test(src)));return true})});
+openBatchAdd(text)});
 async function logout(){await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});location.reload()}
 $('q').addEventListener('input',()=>{if(document.activeElement!==$('q')&&!_qGuard)return;lastSelIdx=null;const v=$('q').value.trim();if(v&&!routeOf(v)){homeMode=false;curFolder='all'}render()});$('statusFilter').addEventListener('change',render);
 (function(){let old=localStorage.bm_sort;
@@ -4091,6 +4328,20 @@ el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].cli
 el.addEventListener('touchend',e=>{if(window.innerWidth>700)return;
 const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
 if(dx<-60&&Math.abs(dy)<80)el.classList.remove('show')},{passive:true})})();
+/* 手机文件夹钮：滑动时滑入，停 2 秒滑出隐藏，不挡内容（Sze 2026-12-24） */
+(()=>{let t=null,sy=null;const f=$('mobFloat');if(!f)return;
+const hide=()=>{if($('side').classList.contains('show')){t=setTimeout(hide,2000);return}f.classList.remove('show')};
+const show=()=>{if(!matchMedia('(max-width:700px)').matches||document.body.classList.contains('view-software')||document.body.classList.contains('readonly'))return;
+f.style.visibility='';f.classList.add('show');clearTimeout(t);t=setTimeout(hide,2500)};
+document.addEventListener('scroll',show,{passive:true,capture:true});
+document.addEventListener('touchstart',e=>{sy=e.touches[0]?e.touches[0].clientY:null},{passive:true,capture:true});
+document.addEventListener('touchmove',e=>{const y=e.touches[0]?e.touches[0].clientY:null;
+if(sy===null||y===null||Math.abs(y-sy)>6)show()},{passive:true,capture:true});
+window.addEventListener('wheel',show,{passive:true});
+window.addEventListener('pageshow',()=>setTimeout(show,300));
+new MutationObserver(()=>{if(!document.body.classList.contains('view-software'))show()})
+.observe(document.body,{attributes:true,attributeFilter:['class']});
+setTimeout(show,600)})();
 
 
 // ===== 拼音首字母（GB2312 一级汉字分界表，浏览器内建表）=====
@@ -4328,7 +4579,7 @@ const r=await fetch('/api/check-history/delete',{method:'POST',headers:{'Content
 if(r.ok){toast('旧记录已清空，只保留最近一条');renderHistory()}else toast('清空失败',true)}
 async function riskAct(url,act){const b=allBookmarks().find(x=>x.url===url);if(!b){toast('书签已不在列表',true);return}
 if(act==='dead'){await moveToDead([b.id])}
-else if(await confirmDlg(`删除「${b.title||b.url}」？\n域名可能已易主。删除后进回收站，仍可恢复。`,'删除','删除风险书签',true)){if(await mutate('delete_bookmarks',{ids:[b.id]}))toast('已删除（回收站可恢复）')}
+else if(await confirmDlg(`删除「${b.title||b.url}」？\n域名可能已易主。${privateUnlocked?'删除后进回收站，仍可恢复。':''}`,'删除','删除风险书签',true)){if(await mutate('delete_bookmarks',{ids:[b.id]}))toast(privateUnlocked?'已删除（回收站可恢复）':'已删除 1 条')}
 render()}
 
 // ===== 久未打开整理（手动，不进自动任务）=====
@@ -4372,14 +4623,14 @@ box.innerHTML=`<div class="viewnote" style="line-height:1.8;margin:0">手动整�
 <div class="stalebar"><b>已选 ${_staleSel.size} 条</b><button type="button" onclick="staleSelectAll(true)">全选当前组</button><button type="button" onclick="staleSelectAll(false)">清空</button><span class="sp"></span>
 <button type="button" ${_staleSel.size?'':'disabled'} onclick="staleAct('keep')" title="保留原位，180 天内不再出现在这个清单">✅ 保留</button>
 <button type="button" ${_staleSel.size?'':'disabled'} onclick="staleAct('archive')">🗄 归档</button>
-<button type="button" class="danger" ${_staleSel.size?'':'disabled'} onclick="staleAct('trash')">🗑 回收站</button></div>`;
+<button type="button" class="danger" ${_staleSel.size?'':'disabled'} onclick="staleAct('trash')">🗑 ${privateUnlocked?'回收站':'删除'}</button></div>`;
 dlg._snap=dlgSnapshot();if(keepScroll)dlg.scrollTop=st}
 async function staleAct(act){const d=staleData(),items=[...d.stale,...d.unknown].filter(b=>_staleSel.has(String(b.id)));
 if(!items.length){toast('先勾选要处理的书签');return}
 const list=items.slice(0,10).map(b=>'· '+(b.title||b.url)).join('\n')+(items.length>10?'\n…等 '+items.length+' 条':'');
 const conf={keep:[`保留下面 ${items.length} 条？\n\n${list}\n\n位置不变，180 天内不再出现在久未打开清单。`,'保留','批量保留',false],
 archive:[`把下面 ${items.length} 条移入「归档」？\n\n${list}\n\n不删除，之后可在归档文件夹找回。`,'归档','批量归档',false],
-trash:[`把下面 ${items.length} 条移入回收站？\n\n${list}\n\n删除后进回收站，仍可恢复。`,'移入回收站','批量移入回收站',true]}[act];
+trash:privateUnlocked?[`把下面 ${items.length} 条移入回收站？\n\n${list}\n\n删除后进回收站，仍可恢复。`,'移入回收站','批量移入回收站',true]:[`删除下面 ${items.length} 条？\n\n${list}`,'删除','批量删除',true]}[act];
 if(!await confirmDlg(conf[0],conf[1],conf[2],conf[3]))return;
 let ok=false;
 if(act==='keep'){const r=await fetch('/api/stale-keep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({urls:items.map(b=>b.url)})});
@@ -4388,7 +4639,7 @@ if(ok){meta.stale_keep=meta.stale_keep||{};items.forEach(b=>meta.stale_keep[b.ur
 else if(act==='archive')ok=await mutate('move_to_path',{ids:items.map(b=>b.id),path:['归档']});
 else ok=await mutate('delete_bookmarks',{ids:items.map(b=>b.id)});
 if(ok){items.forEach(b=>_staleSel.delete(String(b.id)));
-toast(act==='keep'?`已保留 ${items.length} 条，180 天内不再提醒`:act==='archive'?`已归档 ${items.length} 条`:`已移入回收站 ${items.length} 条（可恢复）`);
+toast(act==='keep'?`已保留 ${items.length} 条，180 天内不再提醒`:act==='archive'?`已归档 ${items.length} 条`:(privateUnlocked?`已移入回收站 ${items.length} 条（可恢复）`:`已删除 ${items.length} 条`));
 staleRender(true)}}
 function showHistory(i){const r=window._hist[i];if(!r)return;
 const ST={ok:'正常',blocked:'被拦截',unreachable:'连不上',likely_dead:'大概率失效',dead:'失效',unknown:'未知'};
@@ -4535,10 +4786,270 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch
 
 // ===== 备注/评分/详情（侧车 meta，仅管理网页可见，不进 XBEL）=====
 function noteOf(b){return (meta.notes||{})[b.url]||{}}
+function altUrlsOf(o){if(!o)return[];let v=[];if(Array.isArray(o.alt_urls))v=v.concat(o.alt_urls);if(o.alt_url)v.push(o.alt_url);
+return [...new Set(v.map(x=>String(x||'').trim()).filter(Boolean))].slice(0,10)}
+function altMarkHtml(o){return altUrlsOf(o).length?'<span class="altmark" title="有备用地址，点开自动选能用的" aria-label="有备用地址，点开自动选能用的"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="7" r="2.4"/><path d="M6 7.4v9.2M18 9.4c0 4.6-5.4 4.1-9 5.2"/></svg></span>':''}
+function altHost(u){try{return new URL(normalizeAltUrl(u)).hostname.toLowerCase().replace(/^\[|\]$/g,'').replace(/%.*$/,'')}catch(e){return''}}
+function altIsIp(h){return /^\d+\.\d+\.\d+\.\d+$/.test(h)||h.includes(':')}
+function altClass(u,hint){const h=altHost(u);if(!h)return'wan';
+if(h==='localhost'||/\.localhost$/.test(h)||/^127\./.test(h)||h==='::1'||h==='0.0.0.0')return'local';
+if(!altIsIp(h)&&(hint==='lan'||hint==='wan'))return hint; /* 域名手动标签覆盖自动判断：公网域名只在内网解析时标局域网 */
+if(/^(192\.168\.|10\.|169\.254\.)/.test(h)||/^172\.(1[6-9]|2\d|3[01])\./.test(h))return'lan';
+if(/^f[cd][0-9a-f]{2}:/.test(h)||/^fe[89ab][0-9a-f]:/.test(h))return'lan'; /* IPv6 fc00::/7 唯一本地、fe80::/10 链路本地 */
+if(/\.(local|lan|home|internal|corp|intranet|localdomain)$/.test(h))return'lan';
+if(!altIsIp(h)&&!h.includes('.'))return'lan'; /* 单主机名（如 nas、server01）只在局域网里解析 */
+const m=h.match(/^100\.(\d+)\./);if(m&&+m[1]>=64&&+m[1]<=127)return'cgnat';
+return'wan'}
+function altRank(u,hint){const c=altClass(u,hint);return c==='wan'?2:c==='cgnat'?1:0}
+function altNetOf(o){const out={};if(o&&o.alt_net&&typeof o.alt_net==='object')for(const[k,v]of Object.entries(o.alt_net))if(v==='lan'||v==='wan')out[k]=v;return out}
+let _lnaDenied=false,_lnaState='';
+async function _probeFetch(u,ms,priv){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+const init={method:'GET',mode:'no-cors',cache:'no-store',credentials:'omit',signal:c.signal};
+if(priv){init.targetAddressSpace='local'} /* Chrome LNA：局域网/本机目标统一声明 local，免混合内容拦截；首次须用户手势触发才弹窗 */
+try{await fetch(u,init);return true}catch(e){return false}finally{clearTimeout(t)}}
+function _probeImg(u,ms){return new Promise(res=>{const t0=performance.now();const img=new Image();let done=false;
+const fin=v=>{if(done)return;done=true;clearTimeout(t);img.onload=img.onerror=null;res(v)};
+const t=setTimeout(()=>fin(false),ms); /* 超时=没等到任何响应，按不通 */
+img.onload=()=>fin(true);
+img.onerror=()=>{const el=performance.now()-t0;
+fin(el>=20)}; /* 浏览器直接拦截几乎瞬间(<20ms)；局域网设备应答再快也有网络往返，报错(404/证书/重置)说明设备在局域网里应答了 */
+try{const x=new URL(u);img.src=x.origin+'/favicon.ico?_bm='+Date.now()}catch(e){fin(false)}})}
+async function probeAlt(u,ms,gesture,hint){const priv=altRank(u,hint)<2;
+if(!priv)return _probeFetch(u,ms,false);
+/* 没授权时不借点击书签弹本地网络权限：prompt/denied 直接跳过局域网探测，靠设置里点检测授权 */
+if(!gesture&&(_lnaState==='prompt'||_lnaState==='denied'))return false;
+if(await _probeFetch(u,ms,true))return true;
+/* https 私有地址证书多半对不上 IP，fetch 必失败；改探 http 同地址(本地网络声明免混合内容)，通了说明在局域网 */
+try{const x=new URL(u);if(x.protocol==='https:'){x.protocol='http:';
+if(await _probeFetch(x.href,ms,true))return true}}catch(e){}
+/* 兜底：图片加载计时区分「浏览器拦截」与「设备应答后报错」 */
+try{await lnaQuery();if(_lnaState==='denied')return false;
+if(!gesture&&_lnaState==='prompt')return false}catch(e){}
+return _probeImg(u,ms)}
+function altAuto(){if(typeof sceneMode!=='undefined'&&sceneMode)return false;return true} /* 自动切换开关已删（与当前网络三段重复）：旧的关闭状态不再生效，避免删开关后被困在关 */
+function setAltAuto(on){try{localStorage.bm_alt_auto=on?'1':'0'}catch(e){}try{prefPush()}catch(e){}toast(on?'备用地址自动切换已打开：点开时自动选能用的那个':'备用地址自动切换已关闭：自动判断时点开用主地址；手动切局域网/互联网仍按手动选，右键/长按也可手动选备用')}
+const ALT_SUCCESS_CACHE_MS=15*60*1000,ALT_FAIL_CACHE_MS=90*1000; /* 固定：成功记15分钟，失败只记90秒就重试 */
+const _altChoiceCache={};
+function altCacheFresh(c){return !!(c&&Date.now()-c.at<(c.ttl||ALT_SUCCESS_CACHE_MS))}
+function altLastChoice(main){if(_altChoiceCache[main])return _altChoiceCache[main];
+try{const all=JSON.parse(localStorage.bm_alt_last_success||'{}');const c=all&&all[main];
+if(c&&c.chosen&&c.at){_altChoiceCache[main]=c;return c}}catch(e){}return null}
+function rememberAltChoice(main,chosen,ok){const c={chosen,at:Date.now(),ttl:ok?ALT_SUCCESS_CACHE_MS:ALT_FAIL_CACHE_MS};
+_altChoiceCache[main]=c;
+try{const all=JSON.parse(localStorage.bm_alt_last_success||'{}')||{};all[main]=c;
+localStorage.bm_alt_last_success=JSON.stringify(all)}catch(e){}return c}
+
+/* ===== 双网判断：手动最高优先 > 探通确认局域网 > 未知顺次试；探不通绝不判互联网 ===== */
+let _netDetected=null,_netProbing=false,_netLastProbeAt=0,_netConflictHinted='';
+function netMode(){try{const v=localStorage.bm_net_mode;return['lan','wan'].includes(v)?v:'auto'}catch(e){return'auto'}}
+function setNetMode(v){_netConflictHinted='';try{localStorage.bm_net_mode=v}catch(e){} /* 按设备存，不进账号同步 */
+netRenderStar();netRenderSettings();
+toast(v==='lan'?'已手动切到局域网：点书签优先局域网地址':v==='wan'?'已手动切到互联网：点书签优先公网地址':'已回到自动判断：探通局域网才确认，探不通按未知顺次试')}
+function netEffective(){const m=netMode();if(m!=='auto')return m;
+if(_netDetected&&_netDetected.state==='lan'&&Date.now()-_netDetected.at<ALT_SUCCESS_CACHE_MS)return'lan';return'unknown'}
+async function lnaQuery(){try{if(navigator.permissions&&navigator.permissions.query){
+const p=await navigator.permissions.query({name:'local-network'});_lnaState=p.state;_lnaDenied=(p.state==='denied');
+p.onchange=()=>{_lnaState=p.state;_lnaDenied=(p.state==='denied');netRenderStar();netRenderSettings();
+if(p.state==='granted')netAutoProbe(true)}}}catch(e){_lnaState=''}return _lnaState}
+function netStarInfo(){const eff=netEffective(),m=netMode();
+if(eff==='lan')return{color:'#22c55e',label:'局域网'+(m==='lan'?'（手动）':_netDetected&&_netDetected.label?'（'+_netDetected.label+(_netDetected.weak?'，疑似':'')+'）':'')};
+if(eff==='wan')return{color:'#a855f7',label:'互联网（手动）'};
+return{color:'#ffc400',label:'未知'+(_netProbing?'，检测中':'')}}
+function netRenderStar(){const info=netStarInfo();const star=document.getElementById('netStar');
+if(star)star.setAttribute('fill',info.color);
+const t=document.getElementById('apptitle');
+if(t){const m=netMode();const tip='• 当前网络：'+info.label+'\n• 绿星=局域网，紫星=互联网，黄星=未知'+(m!=='auto'?'\n• 手动状态：本设备已手动切到'+(m==='lan'?'局域网':'互联网')+'，一直有效\n• 设置里可一键回自动':'');
+t.title=tip+'\n• 双击星星切换当前网络（自动/局域网/互联网）';t.setAttribute('aria-label','回到首页，'+tip.replace(/\n• /g,'，').replace(/^• /,''))}}
+function netStatusText(){const eff=netEffective(),m=netMode();
+if(m==='lan')return'手动局域网：点书签优先局域网地址（本设备设置）';
+if(m==='wan')return'手动互联网：点书签优先公网地址（本设备设置）';
+if(eff==='lan')return'已确认在局域网'+(_netDetected&&_netDetected.label?'（'+_netDetected.label+(_netDetected.weak?'，疑似，点开仍顺次试纠正':'')+'）':'')+'：点书签优先局域网地址';
+if(_lnaState==='denied')return'未知：本地网络权限被拒，去浏览器站点设置里重新允许后再点检测；不影响手动切换和点击顺次试地址';
+if(!altProbeTargets().length)return'未知：高级里填家里/公司探测地址后点检测可自动确认；没填也能手动切换或点击顺次试地址';
+if(_lnaState==='prompt')return'未知：点「检测当前网络」，浏览器弹窗时允许本地网络，之后自动判断';
+return'未知：探不通不等于互联网，点书签会顺次试地址；装插件后可自动判断（二期），没装手动切换或点击试都行'}
+function netRenderSettings(){const el=document.getElementById('net_status');if(el){el.innerHTML=esc(netStatusText())+(netMode()!=='auto'?'<button type="button" class="netback" onclick="setNetMode(\'auto\')">一键回自动</button>':'')}
+document.querySelectorAll('#net_seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===netMode()))}
+async function netProbeTargets(gesture){const targets=altProbeTargets();if(!targets.length)return null;
+for(const t of targets){const strong=await _probeFetch(t.url,1200,true);
+let ok=strong,weak=false;
+if(!ok){try{const x=new URL(t.url);if(x.protocol==='https:'){x.protocol='http:';ok=await _probeFetch(x.href,1200,true)}}catch(e){}}
+if(!ok&&_lnaState!=='denied'){ok=await _probeImg(t.url,1200);weak=ok}
+if(ok)return{state:'lan',label:t.label||'',url:t.url,weak,at:Date.now()}}
+return null}
+async function netDetect(gesture){if(_netProbing)return;
+if(typeof sceneMode!=='undefined'&&sceneMode)return;
+await lnaQuery();
+if(_lnaState==='denied'){netRenderStar();netRenderSettings();
+if(gesture)toast('本地网络权限已被拒绝：去浏览器地址栏左侧图标→站点设置里重新允许，再点检测',true);return}
+if(!altProbeTargets().length){if(gesture)toast('先在高级里填家里/公司探测地址（如路由器 192.168.1.1）再检测',true);
+netRenderStar();netRenderSettings();return}
+_netProbing=true;_netLastProbeAt=Date.now();netRenderStar();netRenderSettings();
+try{const hit=await netProbeTargets(gesture);
+_netDetected=hit||{state:'unknown',at:Date.now()};
+try{localStorage.bm_net_detected=JSON.stringify(_netDetected)}catch(e){}
+await lnaQuery();
+const m=netMode();
+if(m==='wan'&&hit){const k='wan-lan';if(_netConflictHinted!==k){_netConflictHinted=k;
+toast('检测到在局域网'+(hit.label?'（'+hit.label+'）':'')+'，但当前是手动互联网，没擅自改；想自动判断在设置里一键回自动')}}
+else if(m==='lan'&&!hit&&gesture){const k='lan-unknown';if(_netConflictHinted!==k){_netConflictHinted=k;
+toast('没探通局域网，仍保持手动局域网（探不通不等于互联网）')}}
+else if(gesture&&m==='auto')toast(hit?'已确认在局域网'+(hit.label?'（'+hit.label+'）':''):'没探通局域网：按未知处理，不误判互联网，点书签顺次试地址')}
+finally{_netProbing=false;netRenderStar();netRenderSettings()}}
+function netAutoProbe(force){if(typeof sceneMode!=='undefined'&&sceneMode)return;
+ /* 手动状态下也探（仅已授权时）：与手动矛盾只轻提示一次，不擅自改选择 */
+lnaQuery().then(()=>{if(_lnaState!=='granted')return; /* 没授权不自动探，避免无手势失败/乱弹窗 */
+const now=Date.now();const fresh=_netDetected&&now-_netDetected.at<(_netDetected.state==='lan'?ALT_SUCCESS_CACHE_MS:ALT_FAIL_CACHE_MS);
+if(!force&&fresh)return;if(now-_netLastProbeAt<30000)return;netDetect(false)})}
+function netInit(){try{const d=JSON.parse(localStorage.bm_net_detected||'null');
+if(d&&d.at&&Date.now()-d.at<ALT_SUCCESS_CACHE_MS)_netDetected=d}catch(e){}
+netRenderStar();netRenderSettings();netAutoProbe(false);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)netAutoProbe(false)});
+window.addEventListener('online',()=>netAutoProbe(true))}
+
+function altProbeUrl(){try{return localStorage.bm_alt_probe_url||''}catch(e){return ''}}
+function cleanIcpBeian(v){v=String(v||'').trim().replace(/\s+/g,'');if(!v)return'';if(v.length>40||!/^[\u4e00-\u9fa5A-Za-z0-9-]+$/.test(v))return null;return v}
+function icpBeian(){try{return cleanIcpBeian(localStorage.bm_icp_beian)||''}catch(e){return ''}}
+function beianLinkHtml(){const b=icpBeian();return b?`<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none">${esc(b)}</a>`:''}
+let _beianTimer=null;function beianClick(e){e.preventDefault();clearTimeout(_beianTimer);_beianTimer=setTimeout(()=>window.open('https://beian.miit.gov.cn/','_blank'),300);return false}
+function renderBeian(){const f=$('beianFoot');if(f){f.innerHTML='';f.style.display='none'}
+const a=$('aboutBeian');if(a){const h=beianLinkHtml();
+a.innerHTML=h?h.replace('<a ','<a onclick="return beianClick(event)" ondblclick="clearTimeout(_beianTimer);toggleBeianEdit(true)" title="双击修改备案号" ')
+:'<button type="button" onclick="toggleBeianEdit(true)" style="border:0;background:none;color:var(--faint);font-size:12px;cursor:pointer;padding:0">设置备案号</button>';
+a.style.display=''}
+const inp=$('set_icp_beian');if(inp&&document.activeElement!==inp)inp.value=icpBeian()}
+function toggleBeianEdit(show){const ed=$('beianEditor');if(!ed)return;
+ed.style.display=show?'':'none';const inp=$('set_icp_beian');
+if(show&&inp){inp.value=icpBeian();inp.focus();inp.select()}}
+function setIcpBeian(v){const n=cleanIcpBeian(v);const inp=$('set_icp_beian');
+if(n===null){toast('备案号格式不对，没保存：只填备案号本身，如 京ICP备12345678号-1');if(inp)inp.value=icpBeian();return}
+try{localStorage.bm_icp_beian=n}catch(e){}try{prefPush()}catch(e){}
+if(inp)inp.value=n;renderBeian();toggleBeianEdit(false);toast(n?'备案号已保存：显示在关于区和登录页底部':'备案号已清空：页面不再显示')}
+function normalizeAltProbeUrl(v){v=String(v||'').trim();if(!v)return'';
+if(/\s/.test(v))return null;if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='http://'+v;
+try{const u=new URL(v);if(!['http:','https:'].includes(u.protocol)||!u.hostname)return null;
+if(!/^[a-z0-9.:-]+$/i.test(u.hostname.replace(/^\[|\]$/g,''))||u.hostname.startsWith('.')||u.hostname.endsWith('.')||u.hostname.includes('..'))return null;
+return u.href}catch(e){return null}}
+function altProbeTargets(){try{const v=JSON.parse(localStorage.bm_alt_probe_urls||'null');
+if(Array.isArray(v))return v.filter(t=>t&&t.url).slice(0,6)}catch(e){}
+const legacy=altProbeUrl();return legacy?[{label:'家里',url:legacy}]:[]}
+function probeRowsHtml(){const rows=altProbeTargets();
+const list=rows.length?rows:[{label:'家里',url:''}];
+return list.map(t=>`<div class="probe-row"><input class="plabel" name="bm-probe-label" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(t.label||'')}" placeholder="家里/公司" maxlength="12"><input class="purl" name="bm-probe-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(t.url||'')}" placeholder="如 192.168.1.1"><button type="button" title="删掉这个探测地址" onclick="this.parentElement.remove()">✕</button></div>`).join('')}
+function addProbeRow(){const box=document.getElementById('probe_rows');if(!box)return;
+const d=document.createElement('div');d.className='probe-row';
+d.innerHTML='<input class="plabel" name="bm-probe-label" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute(\'readonly\')" placeholder="家里/公司" maxlength="12"><input class="purl" name="bm-probe-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute(\'readonly\')" placeholder="如 192.168.1.1"><button type="button" title="删掉这个探测地址" onclick="this.parentElement.remove()">✕</button>';
+box.appendChild(d);d.querySelector('.plabel').focus()}
+function saveProbeTargets(){const rows=[...document.querySelectorAll('#probe_rows .probe-row')];
+const out=[];for(const r of rows){const label=r.querySelector('.plabel').value.trim().slice(0,12);
+const raw=r.querySelector('.purl').value.trim();if(!raw)continue;
+const n=normalizeAltProbeUrl(raw);
+if(n===null){toast('探测地址格式不对，没保存：如 192.168.1.1、192.168.1.1:80、router.local',true);return}
+out.push({label:label||'局域网',url:n})}
+try{localStorage.bm_alt_probe_urls=JSON.stringify(out.slice(0,6));
+localStorage.bm_alt_probe_url=out.length?out[0].url:''}catch(e){}
+try{prefPush()}catch(e){}
+const box=document.getElementById('probe_rows');if(box)box.innerHTML=probeRowsHtml();
+netRenderSettings();toast(out.length?'探测地址已保存（'+out.map(t=>t.label).join('、')+'），点检测确认网络':'探测地址已清空')}
+async function openSmart(main,alts,mark,hints){hints=hints||{};const rank=u=>altRank(u,hints[u]);
+const sorted=[...alts].sort((a,b)=>rank(a)-rank(b));
+let priv=sorted.filter(u=>rank(u)<2);const pub=sorted.filter(u=>rank(u)>=2);
+const du0=_netDetected&&_netDetected.url;
+if(du0&&priv.length>1){try{const dh=new URL(du0).hostname.split('.').slice(0,3).join('.');
+priv=[...priv].sort((a,b)=>((new URL(b).hostname.split('.').slice(0,3).join('.')===dh)?1:0)-((new URL(a).hostname.split('.').slice(0,3).join('.')===dh)?1:0))}catch(e){}}
+/* 手动最高优先：不吃上次成功缓存、不受自动切换开关影响，只在同侧地址里选；
+   局域网备用探不通（本地网络权限/证书）也开局域网备用，绝不被主域名探通劫走 */
+const mode=netMode();
+if(mode==='lan'||mode==='wan'){
+const side=mode==='lan'?[...priv,...(rank(main)<2?[main]:[])]
+:[...(rank(main)>=2?[main]:[]),...pub];
+const cands=[...new Set(side.length?side:[main])];
+const w=window.open('about:blank','_blank');let chosen=null;const deadline=Date.now()+2000;
+for(const u of cands){const left=deadline-Date.now();if(left<=60)break;
+if(await probeAlt(u,Math.min(450,left),false,hints[u])){chosen=u;break}}
+if(chosen)rememberAltChoice(main,chosen,true);else chosen=cands[0];
+if(mark)mark();
+if(w&&!w.closed){try{w.opener=null}catch(e){}w.location.href=chosen}else window.open(chosen,'_blank','noopener');
+return}
+if(!altAuto()||!alts.length){window.open(main,'_blank','noopener');if(mark)mark();return}
+const eff=netEffective();const last=altLastChoice(main);
+const lastOk=last&&[main,...sorted].includes(last.chosen)?last.chosen:null;
+/* 手动/确认状态与上次成功矛盾时不吃缓存；未知才靠上次成功排序 */
+const lastFits=lastOk&&(eff==='unknown'||(eff==='lan'&&rank(lastOk)<2)||(eff==='wan'&&rank(lastOk)>=2));
+if(lastOk&&lastFits&&altCacheFresh(last)){window.open(lastOk,'_blank','noopener');if(mark)mark();return}
+let ordered;
+if(eff==='lan'){let p=priv;
+const du=_netDetected&&_netDetected.url;
+if(du){try{const dh=new URL(du).hostname.split('.').slice(0,3).join('.');
+p=[...priv].sort((a,b)=>((new URL(b).hostname.split('.').slice(0,3).join('.')===dh)?1:0)-((new URL(a).hostname.split('.').slice(0,3).join('.')===dh)?1:0))}catch(e){}}
+ordered=[...p,main,...pub]}
+else if(eff==='wan'){ordered=[main,...pub,...priv]}
+else{ordered=[...(lastOk?[lastOk]:[]),...priv,main,...pub]}
+const candidates=[...new Set(ordered)];
+const w=window.open('about:blank','_blank');let chosen=null;const deadline=Date.now()+2000;
+const go=u=>{if(mark)mark();if(w&&!w.closed){try{w.opener=null}catch(e){}w.location.href=u}else window.open(u,'_blank','noopener')};
+for(const u of candidates){const left=deadline-Date.now();if(left<=60)break;
+if(await probeAlt(u,Math.min(450,left),false,hints[u])){chosen=u;break}}
+const ok=!!chosen;chosen=chosen||(eff==='lan'&&priv.length?priv[0]:main);
+rememberAltChoice(main,chosen,ok);
+if(!ok)toast('几个地址都没探通，先打开'+(chosen===main?'主地址':'局域网地址')+'试试');go(chosen)}
+function openSmartBm(ev,id){if(ev&&(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button===1))return true;
+if(ev)ev.preventDefault();const b=allBookmarks().find(x=>x.id===id);if(!b)return false;
+openSmart(b.url,altUrlsOf(noteOf(b)),()=>markOpened(b.url),altNetOf(noteOf(b)));return false}
+function openSmartPrivate(ev,id){if(ev&&(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button===1))return true;
+if(ev)ev.preventDefault();const b=privateItems.find(x=>x.id===id);if(!b)return false;
+openSmart(b.url,altUrlsOf(b),()=>markPrivateOpened(id),altNetOf(b));return false}
+function altTagHtml(u,hint){const h=altHost(u);if(!h)return'';
+if(altClass(u)==='local')return'<span class="altnet local" title="本机地址">本机</span>';
+if(altIsIp(h))return''; /* 私有/公网 IP 一眼明确，不显示标签 */
+const net=(hint==='lan'||hint==='wan')?hint:'auto';
+const label=net==='lan'?'局域网':net==='wan'?'互联网':'自动';
+return `<button type="button" class="altnet" data-net="${net}" title="这个域名算哪边？点一下切换：自动→局域网→互联网。域名只在家里/公司内网解析时选局域网" onclick="cycleAltNet(this)">${label}</button>`}
+function cycleAltNet(btn){const order=['auto','lan','wan'];const cur=btn.dataset.net||'auto';
+const next=order[(order.indexOf(cur)+1)%3];btn.dataset.net=next;
+btn.textContent=next==='lan'?'局域网':next==='wan'?'互联网':'自动'}
+function altRowSync(row){const inp=row.querySelector('input');if(!inp)return;
+const old=row.querySelector('.altnet');const cur=old&&old.dataset?old.dataset.net:'auto';
+const html=altTagHtml(inp.value.trim(),cur);
+if(old)old.remove();
+if(html)inp.insertAdjacentHTML('afterend',html)}
+function altRowHtml(prefix,u,hint){return `<div class="altrow"><input class="${prefix}_alt_input" name="bm-alt-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(u||'')}" placeholder="http://192.168.… 或 https://…" oninput="altRowSync(this.parentElement)">${altTagHtml(u||'',hint)}<button type="button" title="删除备用地址" aria-label="删除备用地址" onclick="const r=this.parentElement;r.remove();altAddSync('${prefix}')">✕</button></div>`}
+function altEditHtml(prefix,alts,hints){hints=hints||{};const rows=(alts.length?alts:['']).map(u=>altRowHtml(prefix,u,hints[u])).join('');
+return `<label class="altlabel">备用地址${helpBtnPop('备用地址','一个网站有多个地址时填，怕某个打不开可多填几个；点开自动选能用的。只填 IP 也行。域名只在局域网内解析的，点右边标签成「局域网」。')}<button type="button" class="altadd" id="${prefix}_altadd" title="添加备用地址" aria-label="添加备用地址" ${(alts.length||1)>=10?'disabled':''} onclick="addAltRow('${prefix}')">＋</button></label><div class="altedit" id="${prefix}_alts">${rows}</div>`}
+function altAddSync(prefix){const box=$(prefix+'_alts'),btn=$(prefix+'_altadd');if(box&&btn)btn.disabled=box.children.length>=10}
+function addAltRow(prefix){const box=$(prefix+'_alts');if(!box||box.children.length>=10){altAddSync(prefix);return}
+box.insertAdjacentHTML('beforeend',altRowHtml(prefix,'','auto'));altAddSync(prefix);
+const _ai=box.lastElementChild.querySelector('input');bmGuardEl(_ai);[30,150,400].forEach(t=>setTimeout(()=>{if(dlg.open)bmGuardRestore()},t));_ai.focus()}
+function normalizeAltUrl(v){v=String(v||'').trim();if(!v||/^[a-z][a-z0-9+.-]*:\/\//i.test(v))return v;
+const host=v.split(/[\/?#]/)[0].replace(/:\d+$/,'').toLowerCase();
+const priv=v.startsWith('[')||/^(192\.168\.|10\.|169\.254\.|127\.)/.test(host)||/^172\.(1[6-9]|2\d|3[01])\./.test(host)||/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host)||host==='localhost'||/\.(local|lan|home|internal|corp|intranet|localdomain)$/.test(host)||/^\d+\.\d+\.\d+\.\d+$/.test(host)||(!host.includes('.')&&/^[a-z0-9-]+$/i.test(host));
+return (priv?'http://':'https://')+v}
+function collectAlts(prefix){return [...document.querySelectorAll('.'+prefix+'_alt_input')].map(i=>normalizeAltUrl(i.value)).filter(Boolean)}
+function collectAltNet(prefix){const out={};
+document.querySelectorAll('#'+prefix+'_alts .altrow').forEach(row=>{const inp=row.querySelector('input');
+const tag=row.querySelector('.altnet[data-net]');const u=normalizeAltUrl(inp?inp.value:'');
+if(u&&tag&&(tag.dataset.net==='lan'||tag.dataset.net==='wan')&&!altIsIp(altHost(u)))out[u]=tag.dataset.net});
+return out}
+function toggleBatchAltMenu(ev){ev.stopPropagation();if(selected.size!==1)return;
+const id=[...selected][0];const b=allBookmarks().find(x=>String(x.id)===String(id));
+const alts=b?(curFolder==='private'?altUrlsOf(privateItems.find(x=>String(x.id)===String(id))||{}):altUrlsOf(noteOf(b))):[];
+const m=$('batchAltMenu');if(m.parentElement!==document.body)document.body.appendChild(m);
+m.innerHTML=alts.map((u,i)=>`<div class="mvitem" title="${esc(u)}" onclick="window.open('${esc(u)}','_blank','noopener');hideBatchAltMenu()">备用地址${alts.length>1?' '+(i+1):''} · ${esc(domainOf(u)||u)}</div>`).join('');
+const show=!m.classList.contains('show');m.classList.toggle('show',show);
+if(show){const r=$('batchAltBtn').getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.left,innerWidth-328))+'px';m.style.bottom=(innerHeight-r.top+8)+'px'}}
+function hideBatchAltMenu(){const m=$('batchAltMenu');if(m)m.classList.remove('show')}
+document.addEventListener('click',e=>{if(!e.target.closest('#batchAltWrap')&&!e.target.closest('#batchAltMenu'))hideBatchAltMenu()});
 function showRating(){return localStorage.bm_show_rating==='1'}
 function setShowRating(on){localStorage.bm_show_rating=on?'1':'0';toast(on?'评分星已打开：有评分的书签会显示星星':'评分星已关闭');render()}
 function srcSum(input,sumId){const el=$(sumId);if(!el)return;const v=input.value.trim();
 el.textContent='↩ 出处（原帖）'+(v?' · '+(domainOf(v)||'已填'):' · 未填')}
+/* 出处选填：裸 IP/域名自动补 http://；识别不了返回 '' 静默跳过，绝不红弹窗拦保存 */
+function normSourceUrl(v){v=String(v||'').trim();if(!v)return'';
+if(/^https?:\/\//i.test(v))return v;
+if(/\s/.test(v))return'';
+const host=v.split(/[\/?#]/)[0].replace(/:\d+$/,'');
+if(host==='localhost'||/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||/^[a-z0-9\u3400-\u9fff]([a-z0-9\u3400-\u9fff-]*[a-z0-9\u3400-\u9fff])?(\.[a-z0-9\u3400-\u9fff]([a-z0-9\u3400-\u9fff-]*[a-z0-9\u3400-\u9fff])?)+$/i.test(host))return'http://'+v;
+return''}
 function sourceIconHtml(b){const su=noteOf(b).source_url;if(!su)return'';
 return `<a class="srcicon" href="${esc(su)}" target="_blank" rel="noopener" title="原帖：${esc(domainOf(su))}（点击回原帖）" onclick="event.stopPropagation();markSourceSeen('${b.id}')">↩</a>`}
 async function markSourceSeen(id){const b=allBookmarks().find(x=>x.id===id);if(!b)return;
@@ -4554,58 +5065,126 @@ async function toggleStar(id){const b=allBookmarks().find(x=>x.id===id);if(!b)re
 if(await saveNote(b.url,{starred:!noteOf(b).starred})){toast(noteOf(b).starred?'已星标':'已取消星标');render()}}
 async function loadArchiveDetail(b){const el=$('d_archive');if(!el)return;
 try{const r=await fetch('/api/archive?url='+encodeURIComponent(b.url));const d=await r.json();
-if(d.text){el.innerHTML=`<button type="button" aria-label="已存档，点击查看或收起存档正文" title="已存档 ${d.chars} 字 · ${new Date(d.at*1000).toLocaleDateString('zh-CN')} 抓取，点击查看/收起存档正文" onclick="const bd=$('d_archive_body');bd.style.display=bd.style.display==='none'?'block':'none'">📸</button>`;
+if(d.text){el.innerHTML=`<button type="button" aria-label="已存档，点击查看或收起存档正文" title="已存档 ${d.chars} 字 · ${new Date(d.at*1000).toLocaleDateString('zh-CN')} 抓取，点击查看/收起存档正文" onclick="const bd=$('d_archive_body');const show=bd.style.display==='none';bd.style.display=show?'block':'none';if(show)bd.scrollIntoView({behavior:'smooth',block:'nearest'})">📸</button>`;
 const bd=$('d_archive_body');if(bd)bd.innerHTML=`<pre>${esc(d.text.slice(0,20000))}</pre>`}
 else el.innerHTML=`<button type="button" aria-label="手动抓存档" title="手动抓存档：不星标也能抓，点一次立即抓正文存到服务器${d.error?'；上次失败：'+esc(d.error):''}" onclick="refetchArchive('${esc(b.url)}')">📸</button>`;
 }catch(e){}}
 async function refetchArchive(url){toast('正在抓取…');const r=await fetch('/api/archive',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,force:true})});
 const d=await r.json().catch(()=>({}));toast(d.text?'存档成功':'抓取失败：'+(d.error||''),!d.text);
 const b=allBookmarks().find(x=>x.url===url);if(b)loadArchiveDetail(b)}
-function openDetail(id){openDetailEdit(id)}
+let _bmDetailId=null,_bmDetailScrollY=0,_bmDetailPushed=false;
+function bmDetailHtml(b){const n=noteOf(b),st=statuses[b.url];
+const ST={ok:'正常',blocked:'被拦截',unreachable:'连不上',likely_dead:'大概率失效',dead:'失效'};
+const fmt=t=>t?new Date(t*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'未知';
+const alts=altUrlsOf(n),oi=openInfo(b);
+const lastCheck=meta.last_check?fmt(meta.last_check.at)+'（'+(SRCNAME[meta.last_check.source]||meta.last_check.source)+'）':'未知';
+const folder=(b.path||'未分组').replace(/^📥 /,'');
+const facts=[['状态',ST[st]||'未检测'],['文件夹',folder.split(' / ').pop()],['打开',oi.count+' 次']];
+const linkRow=(href,lb,sub)=>`<a class="bdplink" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(href)}"><span class="lb">${lb}</span><span class="sub">${esc(sub)}</span><span class="act">打开 ↗</span></a>`;
+const links=`<a class="bdplink" href="${esc(b.url)}" target="_blank" rel="noopener" title="${esc(b.url)}" onclick="event.preventDefault();bmDetailOpen('${b.id}')"><span class="lb">主链接</span><span class="sub">${esc(b.url)}</span><span class="act">打开 ↗</span></a>`
++alts.map((u,i)=>linkRow(u,'备用'+(alts.length>1?' '+(i+1):''),u)).join('')
++(n.source_url?linkRow(n.source_url,'出处',n.source_url):'');
+const rows=[['位置','📁 '+folder],
+['收藏时间',fmt(createdOf(b))],['最近打开',fmt(oi.last)],
+['链接状态',(ST[st]||'未检测')+' · 上次检查 '+lastCheck]];
+if(showRating()&&n.rating)rows.push(['评分','★'.repeat(n.rating)+' '+n.rating+'/5']);
+if((meta.reminders||{})[b.url])rows.push(['待看提醒',new Date(meta.reminders[b.url].at*1000).toLocaleString('zh-CN',{hour12:false})]);
+if(n.source_url)rows.push(['原帖回看',n.source_last?fmt(n.source_last):'还没回看过']);
+return `<div class="bdpbar"><button class="bdpback" onclick="closeBmDetail()" aria-label="返回书签列表">‹ 书签</button><span class="bdpbaracts"><button class="bdpedit" onclick="copyLink('${b.id}',this)" title="复制链接" aria-label="复制链接">🔗</button><button class="bdpedit" onclick="bmDetailEdit('${b.id}')" title="编辑" aria-label="编辑">✎</button><span id="d_archive"><button type="button" title="正文存档" aria-label="正文存档">📸</button></span></span></div>
+<div class="bdphead"><span class="bdpfav">${faviconHtml(b,n)}</span><div class="bdpheadmain">
+<div class="bdptitlerow"><h3>${esc(b.title)||esc(b.url)}</h3><button class="bdpstar ${n.starred?'on':''}" onclick="bmDetailStar('${b.id}')" title="${n.starred?'取消星标':'星标收藏'}" aria-label="${n.starred?'取消星标':'星标收藏'}">${n.starred?'★':'☆'}</button></div>
+<div class="bdpsummary">${esc(domainOf(b.url))}</div></div></div>
+<div class="bdpfacts">${facts.map(([k,v])=>`<div class="bdpfact"><div class="k">${k}</div><div class="v" title="${esc(v)}">${esc(v)}</div></div>`).join('')}</div>
+${n.note?`<div class="bdpsec"><h4>备注</h4><div class="bdpnote">${esc(n.note)}</div></div>`:''}
+<div class="bdpsec"><h4>链接</h4>${links}</div>
+<div class="bdpsec"><h4>记录</h4>${rows.map(([k,v])=>`<div class="bdprow"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('')}
+<div id="d_archive_body" style="display:none"></div></div>`}
+function openBmDetail(id){const b=allBookmarks().find(x=>String(x.id)===String(id));if(!b)return;
+_bmDetailId=String(id);_bmDetailScrollY=window.scrollY;
+$('bmDetailBody').innerHTML=bmDetailHtml(b);
+const pg=$('bmDetailPage');pg.classList.add('open');pg.scrollTop=0;
+document.body.classList.add('bmdetail-noscroll');
+try{history.pushState({bmDetail:id},'');_bmDetailPushed=true}catch(e){_bmDetailPushed=false}
+setTimeout(()=>loadArchiveDetail(b),0)}
+function closeBmDetail(fromPop){if(!_bmDetailId)return;_bmDetailId=null;
+$('bmDetailPage').classList.remove('open');$('bmDetailBody').innerHTML='';
+document.body.classList.remove('bmdetail-noscroll');
+window.scrollTo(0,_bmDetailScrollY);
+if(_bmDetailPushed&&!fromPop){_bmDetailPushed=false;try{history.back()}catch(e){}}else _bmDetailPushed=false}
+addEventListener('popstate',()=>{if(_bmDetailId)closeBmDetail(true)});
+function bmDetailOpen(id){const b=allBookmarks().find(x=>String(x.id)===String(id));if(!b)return;
+const alts=altUrlsOf(noteOf(b));
+if(alts.length)openSmart(b.url,alts,()=>markOpened(b.url),altNetOf(noteOf(b)));
+else{markOpened(b.url);window.open(b.url,'_blank','noopener')}}
+function bmDetailEdit(id){closeBmDetail();setTimeout(()=>openDetailEdit(id),60)}
+async function bmDetailStar(id){await toggleStar(id);
+if(_bmDetailId===String(id)){const b=allBookmarks().find(x=>String(x.id)===String(id));
+if(b){const pg=$('bmDetailPage'),st=pg.scrollTop;$('bmDetailBody').innerHTML=bmDetailHtml(b);pg.scrollTop=st;loadArchiveDetail(b)}}}
+function openDetail(id){if(!sceneMode&&curFolder!=='private')openBmDetail(id);else openDetailEdit(id)}
 function openDetailEdit(id){const b=allBookmarks().find(x=>x.id===id);if(!b)return;
 const n=noteOf(b),st=statuses[b.url];
 const ST={ok:'✅ 正常',blocked:'⛔ 被拦截',unreachable:'❓ 连不上',likely_dead:'⚠️ 大概率失效',dead:'❌ 失效'};
 const fmt=t=>t?new Date(t*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'未知';
 const lastCheck=meta.last_check?fmt(meta.last_check.at)+'（'+(SRCNAME[meta.last_check.source]||meta.last_check.source)+'）':'未知';
 const statusTxt=(ST[st]||'未知')+' · 上次检查 '+lastCheck;
-const locTxt='📁 '+(b.path||'未分组')+' · '+domainOf(b.url)+(n.alt_url?' · 备用 '+domainOf(n.alt_url):'');
+const _dAlts=altUrlsOf(n);const locTxt='📁 '+(b.path||'未分组')+' · '+domainOf(b.url)+(_dAlts.length?' · 备用 '+_dAlts.map(domainOf).join('、'):'');
 const recTxt='收藏 '+fmt(createdOf(b))+' · 最近 '+fmt(openInfo(b).last)+' · 打开 '+openInfo(b).count+' 次';
-setTimeout(()=>loadArchiveDetail(b),0);showDlg('详情 / 编辑',`<div class="dinfo">
+setTimeout(()=>loadArchiveDetail(b),0);showDlg('编辑书签',`<div class="dinfo">
 <div class="drow"><span class="dk">状态</span><span class="dv dstatus"><span class="dstatustxt" title="${esc(statusTxt)}">${esc(statusTxt)}</span><span id="d_archive"></span></span></div><div id="d_archive_body" style="display:none"></div>
-<div class="drow"><span class="dk">位置</span><span class="dv" title="${esc(locTxt)}">📁 ${esc(b.path||'未分组')} · ${esc(domainOf(b.url))}${n.alt_url?` · 备用 <a href="${esc(n.alt_url)}" target="_blank" rel="noopener">${esc(domainOf(n.alt_url))}</a>`:''}</span></div>
+<div class="drow"><span class="dk">位置</span><span class="dv" title="${esc(locTxt)}">📁 ${esc(b.path||'未分组')} · ${esc(domainOf(b.url))}${_dAlts.map(u=>` · 备用 <a href="${esc(u)}" target="_blank" rel="noopener">${esc(domainOf(u))}</a>`).join('')}</span></div>
 <div class="drow"><span class="dk">记录</span><span class="dv" title="${esc(recTxt)}">${esc(recTxt)}</span></div>
 ${st==='ok'&&!(meta.status_override||{})[b.url]&&(meta.status_inferred||{})[b.url]?'<div class="drow"><span class="dk">推断</span><span class="dv" title="同域名推断：同站本轮有正常条，本条被限流/拦截">同域名推断：同站本轮有正常条，本条被限流/拦截</span></div>':''}
 ${st==='likely_dead'&&(meta.status_changed||{})[b.url]?(meta.status_changed[b.url].level==='risk'?`<div class="drow dwarn"><span class="dk">⚠️ 风险</span><span class="dv" title="内容已变慎点：页面标题已变成「${esc(meta.status_changed[b.url].page_title||'')}」，域名可能已易主，不要轻易打开；确认没事可标记正常压制">内容已变慎点：页面标题已变成「${esc(meta.status_changed[b.url].page_title||'')}」，域名可能已易主，不要轻易打开；确认没事可标记正常压制</span></div>`:`<div class="drow dwarn"><span class="dk">提示</span><span class="dv" title="内容可能已变：页面标题已变成「${esc(meta.status_changed[b.url].page_title||'')}」，可能改版或易主（弱提示）；确认没事可标记正常压制">内容可能已变：页面标题已变成「${esc(meta.status_changed[b.url].page_title||'')}」，可能改版或易主（弱提示）；确认没事可标记正常压制</span></div>`):''}
 </div>
-<label>标题</label><textarea id="f_title" rows="2" title="${esc(b.title)}">${esc(b.title)}</textarea>
-<label>备注（仅管理网页可见）</label>
-<input id="d_note" value="${esc(n.note||'')}" placeholder="写一句备注…">
+<label>标题</label><textarea id="f_title" name="bm-edit-title" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" class="titlegrow" rows="1" title="${esc(b.title)}">${esc(b.title)}</textarea>
+<label>备注${helpBtnPop('备注','一句话写清用途即可。备注参与搜索，太长会把搜索搞乱；只在管理网页可见，不同步到浏览器。')}</label>
+<textarea id="d_note" name="bm-edit-note" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" rows="${Math.min(6,Math.max(2,Math.ceil((n.note||'').length/26)))}" placeholder="一句话写清用途">${esc(n.note||'')}</textarea>
 <div class="dquick"><div><label>文件夹</label><select id="f_folder" class="folderpick">${folderOptions(b.folderId)}</select></div>
 ${starToggleHtml('d_star',n.starred)}</div>
 ${showRating()?'<div style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--border)"><label style="margin-top:0">评分（再点同一颗取消）</label><div id="d_stars" style="font-size:22px;cursor:pointer;color:#f59e0b;line-height:1.2"></div></div>':''}
-<details class="dmore"><summary>更多：网址 / 备用地址 / 待看提醒 / 出处${(meta.reminders||{})[b.url]?' · ⏰有提醒':''}${n.source_url?' · ↩有出处':''}</summary>
-<label>网址<span class="req" title="必填">*</span></label><input id="f_url" required aria-required="true" value="${esc(b.url)}"><div id="f_hint" style="font-size:12.5px;color:var(--muted)"></div>
-<label>备用地址（可空）</label><input id="f_alt" value="${esc(n.alt_url||'')}" placeholder="http://192.168.… 或 https://…">
-<label>⏰ 待看提醒</label><select id="d_rem">
+<details class="dmore"><summary>更多</summary>
+<label>网址<span class="req" title="必填">*</span></label><input id="f_url" name="bm-edit-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" required aria-required="true" value="${esc(b.url)}"><div id="f_hint" style="font-size:12.5px;color:var(--muted)"></div>
+${altEditHtml('f',_dAlts,altNetOf(n))}
+<label class="diconlabel">自定义图标${helpBtnPop('自定义图标','优先于自动抓取，可空。自动抓不到或抓错时用：填图片链接，或上传图片（自动缩到 64px 存服务器）；清除后恢复自动抓取。')}<img id="d_icon_prev" alt="" src="${esc(n.custom_icon||'')}" onerror="this.style.display='none'"></label>
+<div class="diconrow">
+<input id="d_icon" name="bm-edit-icon" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(/^https?:/.test(n.custom_icon||'')?n.custom_icon:'')}" placeholder="${/^data:/.test(n.custom_icon||'')?'已上传图片（填链接可替换）':'图标图片链接 https://…'}">
+<button type="button" id="d_icon_up">上传</button>
+<button type="button" id="d_icon_clear">清除</button>
+<input type="file" id="d_icon_file" accept="image/*" style="display:none"></div>
+<div class="diconhelp">不填自动抓取</div>
+<label>待看提醒</label><select id="d_rem">
 <option value="">不提醒</option><option value="1">明天</option><option value="3">3 天后</option>
 <option value="7">一周后</option><option value="custom">自定义日期…</option></select>
 <input type="date" id="d_rem_date" style="display:none;margin-top:6px">
 ${(meta.reminders||{})[b.url]?`<div style="font-size:12.5px;color:var(--muted)">当前提醒：${new Date(meta.reminders[b.url].at*1000).toLocaleString('zh-CN',{hour12:false})}（选「不提醒」保存可取消）</div>`:''}
-<label>↩ 出处链接（原帖）</label>
-<input id="d_source" value="${esc(n.source_url||'')}" placeholder="https://…" oninput="srcSum(this,'d_source_sum')">
+<label>出处链接（原帖）</label>
+<input id="d_source" name="bm-source-url" value="${esc(n.source_url||'')}" placeholder="https://…（选填）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" oninput="srcSum(this,'d_source_sum')">
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="d_follow" ${n.source_follow?'checked':''} style="width:auto"> 关注原帖更新（太久没回看会在待处理提醒）</label>
 ${n.source_url?`<div style="font-size:12.5px;color:var(--muted)">上次回原帖：${n.source_last?fmt(n.source_last):'还没回看过'}　<a href="${esc(n.source_url)}" target="_blank" rel="noopener" onclick="markSourceSeen('${b.id}')">↩ 回出处看看</a></div>`:''}
 </details>`,
 async()=>{const newUrl=$('f_url').value.trim();
 const ok=await mutate('edit_bookmark',{id,title:$('f_title').value,url:newUrl,folder_id:$('f_folder').value});
-if(ok){const ok2=await saveNote(newUrl,{note:$('d_note').value,rating:window._rating||0,starred:getDetailStar(),alt_url:$('f_alt').value.trim(),source_url:$('d_source').value.trim(),source_follow:$('d_follow').checked});
-if(ok2){await applyReminderChoice(newUrl,$('d_rem').value,$('d_rem_date').value);toast('已保存');render()}return ok2}return ok});
-dlg.classList.add('detaildlg');const getDetailStar=bindStarToggle('d_star',n.starred);
+if(ok){const ok2=await saveNote(newUrl,{note:$('d_note').value,rating:window._rating||0,starred:getDetailStar(),alt_urls:collectAlts('f'),alt_net:collectAltNet('f'),custom_icon:window._customIcon||'',source_url:normSourceUrl($('d_source').value),source_follow:$('d_follow').checked});
+if(ok2){await applyReminderChoice(newUrl,$('d_rem').value,$('d_rem_date').value);toast($('d_source').value.trim()&&!normSourceUrl($('d_source').value)?'已保存（出处没识别，已跳过）':'已保存');render()}return ok2}return ok});
+dlg.classList.add('detaildlg');growTitle($('f_title'));const getDetailStar=bindStarToggle('d_star',n.starred);
 $('d_rem').addEventListener('change',e=>{$('d_rem_date').style.display=e.target.value==='custom'?'block':'none'});
+window._customIcon=n.custom_icon||'';
+const iconPrev=()=>{const pv=$('d_icon_prev');if(!pv)return;pv.style.display=window._customIcon?'':'none';pv.src=window._customIcon||''};iconPrev();
+$('d_icon').addEventListener('input',e=>{window._customIcon=e.target.value.trim();iconPrev()});
+$('d_icon_up').onclick=()=>$('d_icon_file').click();
+$('d_icon_clear').onclick=()=>{window._customIcon='';bmExpect($('d_icon'),'');$('d_icon').placeholder='图标图片链接 https://…';iconPrev();toast('已清除自定义图标，保存后恢复自动抓取')};
+$('d_icon_file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+if(!/^image\//.test(f.type)){toast('请选择图片文件',true);return}
+const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;
+const x=c.getContext('2d'),s=Math.min(img.width,img.height);
+x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,64,64);
+window._customIcon=c.toDataURL('image/png');bmExpect($('d_icon'),'');$('d_icon').placeholder='已上传图片（填链接可替换）';iconPrev();toast('图标已选，保存后生效')};
+img.onerror=()=>toast('图片读不出来，换一张试试',true);
+const rd=new FileReader();rd.onload=()=>{img.src=rd.result};rd.onerror=()=>toast('图片读不出来，换一张试试',true);rd.readAsDataURL(f)});
 window._rating=n.rating||0;
 const draw=()=>{if(!$('d_stars'))return;$('d_stars').innerHTML=[1,2,3,4,5].map(i=>
 `<span title="${i} 分${i===window._rating?'，再点取消':''}" onclick="window._rating=window._rating===${i}?0:${i};drawStars()">${i<=window._rating?'★':'☆'}</span>`).join('')};
-window.drawStars=draw;draw();
+window.drawStars=draw;draw();dlg._snap=dlgSnapshot(); /* 评分星星后画，重拍未保存基线 */
 let lastFetchedUrl=b.url;
 const fetchNewTitle=async()=>{const url=$('f_url').value.trim();
 if(!url||url===lastFetchedUrl||!/^https?:\/\//i.test(url))return;
@@ -4615,15 +5194,15 @@ try{const r=await fetch('/api/fetch-title',{method:'POST',headers:{'Content-Type
 const d=await r.json();
 if(!$('f_hint')||$('f_url').value.trim()!==url)return;
 if(d.title&&d.title!==$('f_title').value.trim()){
-if(!$('f_title').value.trim()){$('f_title').value=d.title;hint.textContent='已自动填入抓到的标题'}
+if(!$('f_title').value.trim()){bmExpect($('f_title'),d.title);if($('f_title')._fitTitle)$('f_title')._fitTitle();hint.textContent='已自动填入抓到的标题'}
 else{const origTitle=$('f_title').value;
 const showChoice=mode=>{
 if(mode==='new'){hint.innerHTML=`<span class="titlechoice"><span class="tctext">已替换为新标题</span><span class="tcbtns"><button type="button" class="tcsecondary" id="f_undo_title">撤销，恢复原标题</button></span></span>`;
-$('f_undo_title').onclick=()=>{$('f_title').value=origTitle;showChoice('keep')}}
+$('f_undo_title').onclick=()=>{bmExpect($('f_title'),origTitle);if($('f_title')._fitTitle)$('f_title')._fitTitle();showChoice('keep')}}
 else if(mode==='keep'){hint.innerHTML=`<span class="titlechoice"><span class="tctext">保留原标题</span><span class="tcbtns"><button type="button" class="tcprimary" id="f_use_title">改用新标题</button></span></span>`;
-$('f_use_title').onclick=()=>{$('f_title').value=d.title;showChoice('new')}}
+$('f_use_title').onclick=()=>{bmExpect($('f_title'),d.title);if($('f_title')._fitTitle)$('f_title')._fitTitle();showChoice('new')}}
 else{hint.innerHTML=`<span class="titlechoice"><span class="tctext">抓到新标题：「${esc(d.title)}」</span><span class="tcbtns"><button type="button" class="tcprimary" id="f_use_title">替换为新标题</button><button type="button" class="tcsecondary" id="f_keep_title">保留原标题</button></span></span>`;
-$('f_use_title').onclick=()=>{$('f_title').value=d.title;showChoice('new')};
+$('f_use_title').onclick=()=>{bmExpect($('f_title'),d.title);if($('f_title')._fitTitle)$('f_title')._fitTitle();showChoice('new')};
 $('f_keep_title').onclick=()=>showChoice('keep')}};
 showChoice('ask')}}
 else hint.textContent=d.title?'抓到的标题和现在一样':(d.error||'没抓到新标题，原标题不变')}
@@ -4654,10 +5233,10 @@ else if(mode==='folder'){const top=tree.filter(n=>n.type==='folder').map(n=>n.ti
 keys.sort((a,b)=>{const ia=top.indexOf(a),ib=top.indexOf(b);
 return (ia<0?99:ia)-(ib<0?99:ib)})}
 $('list').className='';let idx=0,h='';
-keys.forEach((k,gi)=>{const g=groups[k];const isCol=collapsed.has(k)&&mode==='folder';
+keys.forEach((k,gi)=>{const g=groups[k];const ck=mode==='folder'?k:mode+':'+k;const isCol=collapsed.has(ck);
 const topNode=mode==='folder'?tree.find(n=>n.type==='folder'&&n.title===k):null;
 const fst=topNode?folderStyle(topNode.id):{};
-h+=`<div class="seghead" onclick="toggleSeg('${esc(k)}')">
+h+=`<div class="seghead" role="button" aria-expanded="${!isCol}" title="${isCol?'展开':'收起'}这一组" onclick="toggleSeg('${esc(ck)}')">
 <span class="segbar" style="background:${fst.color||SEGCOLORS[gi%SEGCOLORS.length]}"></span>
 ${isCol?'▸':'▾'} ${mode==='folder'?(fst.icon?esc(fst.icon):folderSvg(!isCol,fst.color)):''}${esc(k.replace(/^📥 /,''))} <span class="cnt">${g.length} 条</span></div>`;
 if(!isCol){h+=`<div class="seglist mode-${dmode}">`
@@ -4674,7 +5253,7 @@ headers:{'Content-Type':'application/json'},body:'{}'})).json();
 if(st.unlocked){enterPrivate();return}
 showDlg(st.configured?'🪐 输入神秘星球密码':'🪐 首次设置神秘星球密码',
 `<label>${st.configured?'神秘星球密码':'设置一个独立的神秘星球密码（与登录密码分开，请牢记，忘记无法找回）'}</label>
-<input id="pv_pw" type="password">`,
+<input id="pv_pw" name="bm-private-pw" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" type="password">`,
 async()=>{const r=await fetch('/api/private/unlock',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({password:$('pv_pw').value})});
 const d=await r.json().catch(()=>({}));
@@ -4703,6 +5282,7 @@ async function lockPrivate(auto){await fetch('/api/private/lock',{method:'POST',
 headers:{'Content-Type':'application/json'},body:'{}'});
 privateItems=[];privateTrash=[];privateFolders=[];privateUnlocked=false;window._trashCount=0;selected.clear();
 clearTimeout(privateTimer);syncInclDead();const _tb=$('toasts');if(_tb)_tb.innerHTML='';
+try{hideCtx()}catch(e){}try{closeSubModal()}catch(e){}try{if(dlg.open)dlg.close()}catch(e){}try{const _cm=$('ctxmenu');if(_cm)_cm.innerHTML=''}catch(e){}
 if(curFolder==='private'){curFolder='all';homeMode=true}
 toast(auto?'已超时自动锁定':'已锁定');render()}
 function privateFolderPath(id){const by={};privateFolders.forEach(f=>by[f.id]=f);
@@ -4716,30 +5296,31 @@ walk(f.id,depth+1)})};walk('',0);return out.join('')}
 function privateItemHtml(b){const rating=(showRating()&&b.rating)?` <span style="color:#f59e0b" title="评分 ${b.rating}/5">${'★'.repeat(b.rating)}</span>`:'';
 return `<div class="item ${selected.has(b.id)?'sel':''}" data-pid="${b.id}" onclick="privateCardClick(event,'${b.id}')">
 <input type="checkbox" ${selected.has(b.id)?'checked':''} onclick="event.stopPropagation()" onchange="togglePrivateSel('${b.id}',this.checked)" title="选择（可批量移出）">
-${faviconHtml(b)}<div class="info"><div class="titlerow"><a href="${esc(b.url)}" target="_blank" rel="noopener" onclick="markPrivateOpened('${b.id}')" title="${esc(b.title)}">${esc(b.title)||esc(b.url)}</a><button type="button" class="starbtn ${b.starred?'on':''}" title="${b.starred?'取消星标':'星标收藏'}" onclick="togglePrivateStar('${b.id}')">${b.starred?'★':'☆'}</button>${rating}</div>
+${faviconHtml(b,b)}<div class="info"><div class="titlerow"><a href="${esc(b.url)}" target="_blank" rel="noopener" onclick="${altUrlsOf(b).length?`return openSmartPrivate(event,'${b.id}')`:`markPrivateOpened('${b.id}')`}" title="${esc(b.title)}">${esc(b.title)||esc(b.url)}</a><button type="button" class="starbtn ${b.starred?'on':''}" title="${b.starred?'取消星标':'星标收藏'}" onclick="togglePrivateStar('${b.id}')">${b.starred?'★':'☆'}</button>${rating}</div>
 ${b.note?`<div style="font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">📝 ${esc(b.note)}</div>`:''}
 <div class="meta"><span class="metaline"><span class="domain" title="${esc(domainOf(b.url))}">${esc(domainOf(b.url).replace(/^www\./,''))}</span></span>
 <span class="metaline"><span class="mpath" title="${esc(privateFolderPath(b.folder_id)||'未分组')}">${folderSvg(false)}<span class="mpathtext">${esc(displayMode()==='cards'?(privateFolderPath(b.folder_id)||'未分组').split(' / ').pop():(privateFolderPath(b.folder_id)||'未分组'))}</span></span>${displayMode()!=='cards'&&b.created?`<span>🕐 ${new Date(b.created*1000).toLocaleDateString('zh-CN')}</span>`:''}</span></div></div>
-<div class="acts" style="opacity:1"><button title="详情 / 编辑" onclick="openPrivateEdit('${b.id}')">ℹ️</button>
+<div class="acts"><button title="详情 / 编辑" onclick="openPrivateEdit('${b.id}')">ℹ️</button>
 <button title="复制链接" onclick="copyPrivateLink('${b.id}')">🔗</button>
 <button title="移回普通书签" onclick="moveBackPrivate('${b.id}')">↩</button>
 <button title="删除" onclick="delPrivate('${b.id}')">🗑</button></div></div>`}
+function togglePfMenu(ev,btn){ev.stopPropagation();const menu=btn.parentElement.querySelector('.pf-menu');const was=menu.classList.contains('show');
+document.querySelectorAll('.pf-menu.show').forEach(m=>m.classList.remove('show'));
+if(!was)menu.classList.add('show')}
+document.addEventListener('click',e=>{if(!e.target.closest('.pf-wrap'))document.querySelectorAll('.pf-menu.show').forEach(m=>m.classList.remove('show'))});
 function renderPrivate(){$('list').className='seglist mode-'+displayMode();
 $('listinfo').textContent=`🪐 神秘星球 ${privateItems.length} 条 · ${privateFolders.length} 个自建分组（不参与同步，浏览器里不存在）`;
 let h=`<div class="planet-hero">${heroSceneHtml()}<div class="ph-text"><h3>🪐 神秘星球</h3><p>只在这里可见，不同步到浏览器书签栏 · ${privateFolders.length} 个自建分组 · ${privateItems.length} 条书签</p>
 <div class="ph-acts"><button onclick="openPrivateFolderEdit(null,'')">＋ 新建分组</button>
 <button onclick="openPrivateAdd('')">＋ 添加书签</button>
 <button onclick="lockPrivate(false)">🔒 锁定星球</button></div></div></div>`;
+const folderHead=(fid,title,depth,count)=>`<div class="seghead planet-folder" style="grid-column:1/-1;padding-left:${depth*18}px"><span>🪐</span><span class="pf-name">${esc(title)}</span><span class="cnt">${count} 条</span><span class="pf-sp"></span><span class="pf-acts"><button class="pf-ghost" onclick="openPrivateAdd('${fid}')">+ 书签</button>${fid?`<span class="pf-wrap" style="position:relative"><button class="pf-ghost pf-dots" title="文件夹操作" onclick="togglePfMenu(event,this)">⋯</button><span class="pf-menu"><button onclick="openPrivateFolderEdit(null,'${fid}')">＋ 子文件夹</button><button onclick="openPrivateFolderEdit('${fid}')">✏️ 改名</button><hr><button class="pf-danger" onclick="delPrivateFolder('${fid}')">🗑 删除文件夹</button></span></span>`:''}</span></div>`;
 const section=(fid,title,depth,folder)=>{
 const items=privateItems.filter(b=>(b.folder_id||'')===fid);
 const subs=privateFolders.filter(f=>(f.parent_id||'')===fid);
-if(fid&&!items.length&&!subs.length){
-return `<div class="seghead planet-folder" style="grid-column:1/-1;padding-left:${depth*18}px">🪐 ${esc(title)} <span class="cnt">0 条</span>
-<button onclick="openPrivateAdd('${fid}')">+ 书签</button><button onclick="openPrivateFolderEdit(null,'${fid}')">+ 子文件夹</button>
-<button onclick="openPrivateFolderEdit('${fid}')">✏️ 改名</button><button onclick="delPrivateFolder('${fid}')">🗑 删除文件夹</button></div>`}
+if(fid&&!items.length&&!subs.length)return folderHead(fid,title,depth,0);
 let out='';
-if(fid||items.length)out+=`<div class="seghead ${fid?'planet-folder':''}" style="grid-column:1/-1;padding-left:${depth*18}px">${fid?'🪐 ':''}${esc(title)} <span class="cnt">${items.length} 条</span>
-<button onclick="openPrivateAdd('${fid}')">+ 书签</button>${fid?`<button onclick="openPrivateFolderEdit(null,'${fid}')">+ 子文件夹</button><button onclick="openPrivateFolderEdit('${fid}')">✏️ 改名</button><button onclick="delPrivateFolder('${fid}')">🗑 删除文件夹</button>`:''}</div>`
+if(fid||items.length)out+=folderHead(fid,title,depth,items.length)
 +items.map(privateItemHtml).join('');
 if(fid)subs.sort((a,b)=>a.title.localeCompare(b.title,'zh')).forEach(f=>{out+=section(f.id,f.title,depth+1,f)});
 return out};
@@ -4752,7 +5333,7 @@ h+=`<div class="seghead trash-head" style="grid-column:1/-1" onclick="window._tr
 +(privateTrash.length?privateTrash.map(b=>`<div class="item">
 ${faviconHtml(b)}<div class="info"><a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.title)||esc(b.url)}</a>
 <div class="meta"><span class="domain">${esc(domainOf(b.url))}</span><span>原分类：${esc(b.kind==='private'?(privateFolderPath(b.folder_id)||'神秘星球未分组'):((b.orig_path||[]).join(' / ')||'未分组'))}</span></div></div>
-<div class="acts" style="opacity:1"><button title="恢复到原分类" onclick="restoreTrash('${b.id}')">↩ 恢复</button>
+<div class="acts"><button title="恢复到原分类" onclick="restoreTrash('${b.id}')">↩ 恢复</button>
 <button title="彻底删除" onclick="delTrash('${b.id}')">🗑</button></div></div>`).join('')
 :'<div class="empty">回收站是空的</div>'):'');
 $('list').innerHTML=h}
@@ -4772,7 +5353,7 @@ if(!await confirmDlg(`清空回收站 ${privateTrash.length} 条？不可恢复`
 const [r,d]=await privatePost('/api/private/trash-empty',{});render();
 toast(`已清空回收站 ${d.count||0} 条`)}
 function openPrivateFolderEdit(id,parentId){const f=privateFolders.find(x=>x.id===id)||{};
-showDlg(id?'重命名文件夹':'新建文件夹',`<label>名称</label><input id="pv_fname" value="${esc(f.title||'')}">
+showDlg(id?'重命名文件夹':'新建文件夹',`<label>名称</label><input id="pv_fname" name="bm-pv-folder-name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(f.title||'')}">
 <label>上级文件夹</label><select id="pv_fparent">${privateFolderOptions(id?(f.parent_id||''):(parentId||''),id||'__none__')}</select>`,
 async()=>{const [r,d]=await privatePost('/api/private/folder-save',
 {id:id||'',title:$('pv_fname').value,parent_id:$('pv_fparent').value});
@@ -4786,37 +5367,37 @@ function openPrivateAdd(folderId){openPrivateEdit(null,folderId||'')}
 function openPrivateEdit(id,folderId){const b=privateItems.find(x=>x.id===id)||{folder_id:folderId||''};
 const _fmt=t=>t?new Date(t*1000).toLocaleString('zh-CN',{hour12:false}):'未知';
 showDlg(id?'详情 / 编辑':'添加隐私书签',`${id?`<div class="dinfo">
-<div class="drow"><span class="dk">位置</span><span class="dv" title="📁 ${esc(privateFolderPath(b.folder_id)||'未分组')} · ${esc(domainOf(b.url))}${b.alt_url?' · 备用 '+esc(domainOf(b.alt_url)):''}">📁 ${esc(privateFolderPath(b.folder_id)||'未分组')} · ${esc(domainOf(b.url))}${b.alt_url?` · 备用 <a href="${esc(b.alt_url)}" target="_blank" rel="noopener">${esc(domainOf(b.alt_url))}</a>`:''}</span></div>
-<div class="drow"><span class="dk">记录</span><span class="dv" title="收藏 ${_fmt(b.created)} · 最近 ${_fmt(b.last_open)} · 打开 ${b.open_count||0} 次">收藏 ${_fmt(b.created)} · 最近 ${_fmt(b.last_open)} · 打开 ${b.open_count||0} 次</span></div></div>`:''}<label>标题</label><textarea id="pv_t" rows="2" title="${esc(b.title||'')}">${esc(b.title||'')}</textarea>
-<label>备注</label><input id="pv_n" value="${esc(b.note||'')}" placeholder="写一句备注…">
+<div class="drow"><span class="dk">位置</span><span class="dv" title="📁 ${esc(privateFolderPath(b.folder_id)||'未分组')} · ${esc(domainOf(b.url))}${altUrlsOf(b).length?' · 备用 '+esc(altUrlsOf(b).map(domainOf).join('、')):''}">📁 ${esc(privateFolderPath(b.folder_id)||'未分组')} · ${esc(domainOf(b.url))}${altUrlsOf(b).map(u=>` · 备用 <a href="${esc(u)}" target="_blank" rel="noopener">${esc(domainOf(u))}</a>`).join('')}</span></div>
+<div class="drow"><span class="dk">记录</span><span class="dv" title="收藏 ${_fmt(b.created)} · 最近 ${_fmt(b.last_open)} · 打开 ${b.open_count||0} 次">收藏 ${_fmt(b.created)} · 最近 ${_fmt(b.last_open)} · 打开 ${b.open_count||0} 次</span></div></div>`:''}<label>标题</label><textarea id="pv_t" name="bm-pv-title" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" class="titlegrow" rows="1" title="${esc(b.title||'')}">${esc(b.title||'')}</textarea>
+<label>备注</label><input id="pv_n" name="bm-pv-note" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(b.note||'')}" placeholder="写一句备注…">
 <div class="dquick"><div><label>文件夹</label><select id="pv_f">${privateFolderOptions(b.folder_id||'')}</select></div>
 ${starToggleHtml('pv_star',b.starred)}</div>
-<details class="dmore"${id?'':' open'}><summary>更多：网址 / 备用地址 / 评分</summary>
-<label>网址<span class="req" title="必填">*</span></label><input id="pv_u" required aria-required="true" value="${esc(b.url||'')}" placeholder="https://"><div id="pv_hint" style="font-size:12.5px;color:var(--muted)"></div>
-<label>备用地址（可空）</label><input id="pv_alt" value="${esc(b.alt_url||'')}" placeholder="http://192.168.… 或 https://…">
+<details class="dmore"${id?'':' open'}><summary>更多</summary>
+<label>网址<span class="req" title="必填">*</span></label><input id="pv_u" name="bm-pv-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" required aria-required="true" value="${esc(b.url||'')}" placeholder="https://"><div id="pv_hint" style="font-size:12.5px;color:var(--muted)"></div>
+${altEditHtml('pv',altUrlsOf(b),altNetOf(b))}
 <label>评分</label><select id="pv_r">${[0,1,2,3,4,5].map(i=>`<option value="${i}" ${(b.rating||0)===i?'selected':''}>${i?('★'.repeat(i)+' '+i+' 分'):'不评分'}</option>`).join('')}</select>
 </details>`,
 async()=>{const [r,d]=await privatePost('/api/private/save',
 {id:id||'',title:$('pv_t').value,url:$('pv_u').value,folder_id:$('pv_f').value,
-note:$('pv_n').value,rating:+$('pv_r').value,alt_url:$('pv_alt').value,starred:getPvStar()});
+note:$('pv_n').value,rating:+$('pv_r').value,alt_urls:collectAlts('pv'),alt_net:collectAltNet('pv'),starred:getPvStar()});
 if(r.ok){render();toast('已保存');return true}
 toast(d.error||'保存失败',true);return false});
-dlg.classList.add('detaildlg');const getPvStar=bindStarToggle('pv_star',b.starred);
+dlg.classList.add('detaildlg');growTitle($('pv_t'));const getPvStar=bindStarToggle('pv_star',b.starred);
 let lastUrl=b.url||'';
 const fetchTitle=async()=>{const url=$('pv_u').value.trim();
 if(!url||url===lastUrl||!/^https?:\/\//i.test(url))return;lastUrl=url;
 const hint=$('pv_hint');if(hint)hint.textContent='正在抓取标题…';
 try{const r=await fetch('/api/fetch-title',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
 const d=await r.json();if(!$('pv_hint'))return;
-if(d.title&&!$('pv_t').value.trim()){$('pv_t').value=d.title;$('pv_hint').textContent='已自动填入抓到的标题'}
+if(d.title&&!$('pv_t').value.trim()){bmExpect($('pv_t'),d.title);if($('pv_t')._fitTitle)$('pv_t')._fitTitle();$('pv_hint').textContent='已自动填入抓到的标题'}
 else if(d.title&&d.title!==$('pv_t').value.trim()){const origTitle=$('pv_t').value;const hint=$('pv_hint');
 const showChoice=mode=>{
 if(mode==='new'){hint.innerHTML=`<span class="titlechoice"><span class="tctext">已替换为新标题</span><span class="tcbtns"><button type="button" class="tcsecondary" id="pv_undo_title">撤销，恢复原标题</button></span></span>`;
-$('pv_undo_title').onclick=()=>{$('pv_t').value=origTitle;showChoice('keep')}}
+$('pv_undo_title').onclick=()=>{bmExpect($('pv_t'),origTitle);if($('pv_t')._fitTitle)$('pv_t')._fitTitle();showChoice('keep')}}
 else if(mode==='keep'){hint.innerHTML=`<span class="titlechoice"><span class="tctext">保留原标题</span><span class="tcbtns"><button type="button" class="tcprimary" id="pv_use_title">改用新标题</button></span></span>`;
-$('pv_use_title').onclick=()=>{$('pv_t').value=d.title;showChoice('new')}}
+$('pv_use_title').onclick=()=>{bmExpect($('pv_t'),d.title);if($('pv_t')._fitTitle)$('pv_t')._fitTitle();showChoice('new')}}
 else{hint.innerHTML=`<span class="titlechoice"><span class="tctext">抓到新标题：「${esc(d.title)}」</span><span class="tcbtns"><button type="button" class="tcprimary" id="pv_use_title">替换为新标题</button><button type="button" class="tcsecondary" id="pv_keep_title">保留原标题</button></span></span>`;
-$('pv_use_title').onclick=()=>{$('pv_t').value=d.title;showChoice('new')};
+$('pv_use_title').onclick=()=>{bmExpect($('pv_t'),d.title);if($('pv_t')._fitTitle)$('pv_t')._fitTitle();showChoice('new')};
 $('pv_keep_title').onclick=()=>showChoice('keep')}};
 showChoice('ask')}
 else $('pv_hint').textContent=d.title?'抓到的标题和现在一样':(d.error||'没抓到标题，原标题不变')}
@@ -4829,7 +5410,7 @@ const [r]=await privatePost('/api/private/save',{...b,starred:!b.starred});
 if(r.ok){render();toast(b.starred?'已取消星标':'已星标')}}
 async function copyPrivateLink(id){const b=privateItems.find(x=>x.id===id);if(!b)return;
 try{await navigator.clipboard.writeText(b.url);toast('链接已复制')}
-catch(e){showDlg('复制链接',`<label>手动复制这个链接</label><input id="cp_url" readonly value="${esc(b.url)}">`,async()=>true);
+catch(e){showDlg('复制链接',`<label>手动复制这个链接</label><input id="cp_url" name="bm-copy-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly value="${esc(b.url)}">`,async()=>true);
 $('dlgOk').textContent='关闭';setTimeout(()=>$('cp_url').select(),50)}}
 function markPrivateOpened(id){fetch('/api/private/opened',{method:'POST',
 headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}).then(()=>armPrivateTimer()).catch(()=>{})}
@@ -4896,7 +5477,13 @@ document.addEventListener('click',()=>{if(privateUnlocked)armPrivateTimer()});
 function planetTap(){titleClicks++;
 setTimeout(()=>titleClicks=0,2000);
 if(titleClicks>=5){titleClicks=0;openPrivateGate()}}
-$('apptitle').addEventListener('click',()=>{planetTap();goHome()});
+let _brandClickTimer=null;
+$('apptitle').addEventListener('click',e=>{planetTap();
+if(e.target.closest('.brandicon')){clearTimeout(_brandClickTimer);
+_brandClickTimer=setTimeout(()=>{goHome()},280)}else goHome()});
+document.querySelector('#apptitle .brandicon').addEventListener('dblclick',e=>{e.preventDefault();
+clearTimeout(_brandClickTimer);const order=['auto','lan','wan'];
+setNetMode(order[(order.indexOf(netMode())+1)%3])});
 /* 手机标题已隐藏：星球入口改连点学习区5次（避开朗读行和↻/×按钮），零痕迹不变 */
 document.querySelector('header').addEventListener('click',e=>{
 if(window.innerWidth>700)return;
@@ -5004,16 +5591,17 @@ $('dlgOk').textContent='确认精简勾选的标题'}
 function openGuide(title,html){closeSubModal();const ov=document.createElement('div');ov.className='submodal';ov.id='subModalOv';
 ov.innerHTML=`<div class="submodal-box" style="width:min(640px,96vw)"><div class="submodal-head"><h3>${title}</h3><button onclick="closeSubModal()">✕ 关闭</button></div><div class="submodal-body"><div style="line-height:1.85;font-size:14px">${html}</div></div></div>`;
 ov.addEventListener('mousedown',e=>{if(e.target===ov)closeSubModal()});document.body.appendChild(ov);_lockModal(ov);_subModal=$('subModalBody')||ov}
-function guideHtml(k){return{
-paste:'在页面空白处（不在输入框里）按 Ctrl+V 粘贴含链接的文本：1 条链接弹「新增书签」弹窗，标题/文件夹确认后才保存；多条链接弹批量收藏，选文件夹后确认才存，都不会自动存。已收藏过的链接保存时会被拦下、不会重复存；标题没抓完就保存也没关系，保存后后台会自动补上真实标题（手填的标题不会被覆盖）。搜索框里粘贴完整链接（未收藏过）也会弹新增；粘贴普通关键词正常搜索，已收藏的链接正常定位。备注等输入框里粘贴不打扰。<br><br><b>同站提醒</b>：添加书签时若这个站已经收藏过（比如收藏过首页、这次是个人中心），弹窗会提醒「本站已收藏 N 条」，确认后仍可照常保存，不拦截；像论坛这种经常收藏帖子的站，点提醒旁的「忽略本站」，以后添加这个站就不再提醒（没有忽略名单管理页，忽略后不恢复）。完全相同的链接重复收藏仍会单独提醒，忽略本站不影响它。失效待恢复、重复副本、回收站、神秘星球里的条目不计入同站提醒。',
+function guideHtml(k){if(k==='planet'&&!privateUnlocked)return'';const _g={
+paste:'在页面空白处（不在输入框里）按 Ctrl+V 粘贴含链接的文本：1 条链接弹「新增书签」弹窗，标题/文件夹确认后才保存；多条链接弹批量收藏（添加弹窗里粘贴多条也一样），显示识别条数和逐条标题预览，短链接会解析成最终地址，选文件夹后确认才存，都不会自动存。已收藏过的链接保存时会被拦下、不会重复存；标题没抓完就保存也没关系，保存后后台会自动补上真实标题（手填的标题不会被覆盖）。搜索框里粘贴完整链接（未收藏过）也会弹新增；粘贴普通关键词正常搜索，已收藏的链接正常定位。备注等输入框里粘贴不打扰。<br><br><b>同站提醒</b>：添加书签时若这个站已经收藏过（比如收藏过首页、这次是个人中心），弹窗会提醒「本站已收藏 N 条」，确认后仍可照常保存，不拦截；像论坛这种经常收藏帖子的站，点提醒旁的「忽略本站」，以后添加这个站就不再提醒（没有忽略名单管理页，忽略后不恢复）。完全相同的链接重复收藏仍会单独提醒，忽略本站不影响它。失效待恢复、重复副本、回收站、神秘星球里的条目不计入同站提醒。',
 sync:'常用浏览器装 Floccus 连到本站 WebDAV，平时照常在浏览器收藏即可自动同步；临时/公司电脑不用装插件，打开本站网页登录使用。注意：装了 Floccus 的浏览器要关掉浏览器自带书签同步（只关「书签」一项），两边混用会重复或删掉又回来。Floccus 弹出 failsafe 保护时，先看清是下载覆盖本地还是上传覆盖服务器，别点反。标题精简三处共用同一套规则判定，确认方式分清：管理网页收藏时弹窗里能看到精简后的标题再保存，算已确认；浏览器同步进来的长标题和存量一样不自动改，进待处理提醒，在「标题精简预览」勾选确认后才改并同步回浏览器；手改过的标题不会被自动改。同步逻辑：Floccus 自动双向合并（浏览器收藏自动上服务器，管理网页改动自动回浏览器），不用手动确认；若出现重复书签，进「重复」视图处理，多余副本移入重复副本不直接删。',
 dead:'链接检测只提示、绝不自动挪删；确认移动前会列清单二次确认。失效的移到「失效待恢复」先存着，站点恢复可移回；重复多余的移到「重复副本」，不计入书签总数。两者都不直接删除，删错找不回，所以处理前看清清单。<br><br><b>状态圆点五种</b>（卡片最后一排，悬停看文字）：🟢 正常能打开；🟣 被拦截——登录、验证码、防爬把服务器挡在门外，权限不够而已，<b>不算失效</b>，你浏览器里多半正常；⚪ 连不上——超时或没回应，也不算失效；🟠 大概率失效；🔴 失效——双端都确认死了。五种不合并，被拦截和连不上性质不同。<br><br><b>礼貌检测与同域名推断</b>：检测按书签逐条访问，但同域名并发只有 1、两次间隔 2-3 秒随机抖动，全局并发也低，不把站点打到限流——所以一轮检测要几分钟，周检慢没关系，手动检测会显示预计时长。同域名已有正常条，说明站点活着，其余被拦截多半是限流/验证码，推断为正常并标注「同域名推断」（圆点悬停、详情、检查记录都能看到；推断功能上线前留下的存量被拦截也会自动补算，不用等下次检测）；帖子真被删是 404，404/大概率失效/失效<b>不推断</b>，照样标出来。<br><br><b>内容已变（保守版）</b>：只查域名根/首页类书签，页面返回 200 但标题与书签标题完全对不上时分两档：标题含博彩/赌场/真人娱乐等高危词标「⚠️ 风险·内容已变慎点」（域名可能易主，不要轻易打开），仅零重合无高危词标「内容可能已变」弱提示，改标题的正常站不误伤；登录/验证码页不判，只提示不自动挪，确认没事标记正常即可压制。',
-favicon:'网站图标是认站点的记忆点，显示时由服务器代理多级兜底抓取（缓存→网站 /favicon.ico→页面声明的图标→主域名→图标服务），浏览器不再直连重试，字母占位先垫底不空白。抓成功的图标缓存约 90 天，到期才重新拉、失败保留旧图标；抓失败缓存约 7 天、页面直接字母占位不反复重试，定期检测（后端内置、默认周五 20:00，设置页可改）时顺带复查失败图标；关掉定期检测时到期只在后台静默重试一次，页面仍先字母不等待，已有图标永不被一次失败覆盖。实在抓不到的站点，显示按域名配色的字母占位圆角底，不空白。',
-daily:'顶部学习区两行：第一行每日一言（有趣有意义的短句，不是诗词名言），第二行英文日常短句或 AI 新词（带读音和人话意思）。每天一组 5 条，打开或刷新轮替，点 ↻ 换下一条，点英文行朗读，点 × 今天隐藏。设置→显示偏好可改一言或关。',
+favicon:'网站图标是认站点的记忆点，显示时由服务器代理多级兜底抓取（缓存→网站 /favicon.ico→页面声明的图标→主域名→图标服务），浏览器不再直连重试，字母占位先垫底不空白。抓成功的图标缓存约 90 天，到期才重新拉、失败保留旧图标；抓失败缓存约 7 天、页面直接字母占位不反复重试，定期检测（后端内置、默认周五 20:00，设置页可改）时顺带复查失败图标；关掉定期检测时到期只在后台静默重试一次，页面仍先字母不等待，已有图标永不被一次失败覆盖。实在抓不到或抓错的站点，可在「编辑书签」的「更多」里填图标图片链接或上传图片作自定义图标，优先于自动抓取，清除后恢复自动；没设自定义图标时显示按域名配色的字母占位圆角底，不空白。',
+daily:'顶部学习区两行：第一行每日一言（有趣有意义的短句，不是诗词名言），第二行英文日常短句或 AI 新词（带读音和人话意思）。每天一组 5 条，打开或刷新轮替，点 ↻ 换下一条，点英文行朗读，点 × 今天隐藏。设置→偏好设置可改一言或关。',
 dual:'检查页三个按钮分清：「🩺 单端检测（国内）」只用 VPS 国内位置查全部链接；「🌐 双端检测」同时触发 VPS 国内检测和 GitHub 国外复查，几分钟后结果回传合并判定，比单端准。「💻 本机复测异常链接」只用你这台电脑的网络复测被拦截/连不上的异常条，不查全部。定期检测后端内置、默认周五 20:00 自动跑，设置页可改开关/星期/时间；双端令牌仅手动一键双端时可选，不配置则手动双端不生效，定期检测照常。令牌在设置→双端检测令牌粘贴，只给 bookmarks-link-check 单个仓库 Actions 读写权限、建议一年期到期更换，令牌只存服务器、不回显，不要发到聊天里；保存后可点测试可用性。检测完成右下角提醒常驻，不点查看或手动关闭不会消失，刷新切页回来还在。<br><br><b>久未打开整理（手动）</b>：检查页点「🧹 久未打开整理」才打开，不进自动任务。久未打开只算收藏满 90 天且从未在管理网页打开；收藏时间未知的单独分组，不冒充老书签，论坛帖可在未知组里单独筛。勾选后可批量保留（180 天内不再出现）、归档或移入回收站，移动/删除前会列清单二次确认。老书签同步文件不带收藏日期，覆盖率会在清单顶部写清；新收藏起自动记录。',
 planet:'神秘星球是管理网页独有的隐藏区，不同步到浏览器，独立密码、10 分钟无操作自动锁定，忘记密码无法找回。进入星球后整站切换深空皮肤，离开或锁定立即恢复原主题。回收站放在神秘星球里，正常模式不显示名称和数量；搜索默认不搜回收站、仍搜失效待恢复。',
 star:'已星标的书签卡片左上角压一个金色大星盖戳，一眼认出；未星标悬停时左上角淡入空星可点。添加书签时点弹窗右上角的 ☆ 星标，保存后自动抓一次网页正文纯文本存到服务器（轻存档）；移进「待看」也会自动抓。详情顶部状态行右侧还有 📸 小图标（悬停说明），不星标也能点一次立即手动抓存档；星标那个是保存时自动抓，两者抓的是同一份存档。平时不抓、不占地方。原站失效、删帖或改版后，在书签详情里还能看存档内容，也能搜正文。纯文本没有图片排版，定位是失效后找回内容。',
-keys:'Ctrl+K 聚焦搜索；Alt+N 添加书签（仅本页）；搜索支持拼音首字母、not/or 布尔（中间加空格）；不在输入框时粘贴链接会弹收藏确认；快速收藏插件「书途同归 · 先收着」在「工具与插件」里下载，每个常用浏览器装一次，工具栏书页图标点开即收藏。<br><br><b>拖拽移动（桌面）</b>：把书签卡片拖到左侧文件夹上，拖影是小标签不挡目标，文件夹强高亮并显示「松手移入」时放手即移动；拖到折叠的父文件夹上停约 0.6 秒会自动展开子文件夹，展开后不会自动收起，成功提示带「撤销」。先多选（点卡片空白或勾选，Shift 连选）再拖其中任意一条，整批一起移动；拖未选中的卡片只移那一条。同文件夹内上下拖动是排序（默认排序时）。<b>文件夹移动/排序</b>：拖左侧文件夹行（⠿ 悬停才显示），放到目标行<b>中间</b>是移入该文件夹（强高亮「松手移入」），放到目标行<b>上下边缘</b>是排到它前/后（横线指示，可跨级换父级，如把子文件夹拖到一级文件夹边缘即可升为一级）；不能拖入它自己或它的子文件夹。放手即保存并同步书签栏；右键文件夹也有「上移一位/下移一位」，手机上用这个。冷宫区（失效待恢复/重复副本）不参与。<br><br><b>本层未分组</b>：点父文件夹默认看含子文件夹的全部；筛选行点「本层未分组 n」只看直接放在本层、还没进子文件夹的书签，方便逐个拖走分组，再点一次回到全部。没有子文件夹时不显示这个按钮。<br><br><b>详情 / 编辑一个弹窗</b>：右键菜单和底部批量栏（只选 1 条时）都只有一个「ℹ️ 详情 / 编辑」：上半查看状态、位置、记录与存档，下半快速改标题、备注、文件夹、星标；网址、备用地址、待看提醒、出处等低频项折在「更多」里。'}[k]||''}
+alt:'<b>备用地址是干啥的</b>：一条书签可以填多个备用地址，两种情况都用得上——在家或公司和在外面地址不一样（如局域网用 192.168.… 地址、在外面用域名；局域网就是家里、公司内部网络，家用 NAS 越来越多，这类地址只会越来越多），或一个网站有多个地址、怕某个打不开。编辑书签的「更多」里填，可填多个，只填 IP 也行（如 192.168.1.10:5667，会自动补 http://）。<br><br><b>双网判断</b>：先判断在局域网还是互联网，点书签才选对地址。顶栏星星绿=局域网、紫=互联网、黄=未知。设置→偏好设置→备用地址与双网判断里可手动切自动/局域网/互联网（按本设备记，最高优先）；自动时在高级里填家里/公司探测地址（如路由器），点「检测当前网络」，浏览器弹窗时允许本地网络，探通才确认局域网，<b>探不通只是未知、不会误判互联网</b>。授权一次后自动判断。装插件后可自动判断（后续），没装手动切换或点击顺次试都行，功能不缺只是少自动确认。<br><br><b>点开时怎么选</b>：没填备用的书签和以前完全一样。填了的按当前网络优先排序顺次试，通哪个开哪个，并记住上次成功的下次优先；成功记 15 分钟，失败只记 90 秒。几个地址都没探通时先打开优先地址。右键/长按也能手动选任意一个备用地址。标题前面的分支小标记表示有备用地址。域名只在家里/公司内网解析的，编辑备用地址时把域名右边小标签点成「局域网」；手动切过网络后星星悬浮会写明手动状态，设置状态行可一键回自动，探测和手动矛盾时只提醒一次、不会擅自改。',
+keys:'Ctrl+K 聚焦搜索；Alt+N 添加书签（仅本页）；搜索支持拼音首字母、not/or 布尔（中间加空格）；不在输入框时粘贴链接会弹收藏确认；快速收藏插件「书途同归 · 先收着」在「工具与插件」里下载，每个常用浏览器装一次，工具栏书页图标点开即收藏。<br><br><b>拖拽移动（桌面）</b>：把书签卡片拖到左侧文件夹上，拖影是小标签不挡目标，文件夹强高亮并显示「松手移入」时放手即移动；拖到折叠的父文件夹上停约 0.6 秒会自动展开子文件夹，展开后不会自动收起，成功提示带「撤销」。先多选（点卡片空白或勾选，Shift 连选）再拖其中任意一条，整批一起移动；拖未选中的卡片只移那一条。同文件夹内上下拖动是排序（默认排序时）。<b>文件夹移动/排序</b>：拖左侧文件夹行（⠿ 悬停才显示），放到目标行<b>中间</b>是移入该文件夹（强高亮「松手移入」），放到目标行<b>上下边缘</b>是排到它前/后（横线指示，可跨级换父级，如把子文件夹拖到一级文件夹边缘即可升为一级）；不能拖入它自己或它的子文件夹。放手即保存并同步书签栏；右键文件夹也有「上移一位/下移一位」，手机上用这个。冷宫区（失效待恢复/重复副本）不参与。<br><br><b>本层未分组</b>：点父文件夹默认看含子文件夹的全部；筛选行点「本层未分组 n」只看直接放在本层、还没进子文件夹的书签，方便逐个拖走分组，再点一次回到全部。没有子文件夹时不显示这个按钮。<br><br><b>手机上</b>：点书签进详情页查看（同软件页，备注完整显示，点「主链接」打开、右上图标复制/编辑/存档，返回恢复列表位置）；右滑直接打开链接，左滑星标/待看/删除，长按进详情。<br><br><b>详情先看、编辑再改</b>：电脑和手机一致——详情是只读的（状态、备注全文、链接/备用/出处、记录与存档），点详情右上的「✎」才打开编辑弹窗改标题、备注、文件夹、星标，网址、备用地址、待看提醒、出处等低频项折在编辑的「更多」里。电脑入口：右键菜单「ℹ️ 详情」、底部批量栏只选 1 条时的「ℹ️ 详情」、点卡片上的备注；标题点击仍是打开网页。'};if(!privateUnlocked){_g.paste=_g.paste.replace('失效待恢复、重复副本、回收站、神秘星球里的条目','失效待恢复、重复副本里的条目');_g.dual=_g.dual.replace('归档或移入回收站','归档或删除')}return _g[k]||''}
 function setNavGo(k){const el=$('set-sec-'+k);if(!el)return;window._setNavUntil=Date.now()+1200;window._setNavTarget=k;
 document.querySelectorAll('.setnav button').forEach(b=>b.classList.toggle('on',b.dataset.sec===k));
 el.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -5053,15 +5641,17 @@ row('备份周期',`<b>${backupScheduleText()}</b>（周汇报与内置备份同
 (both?row('两端都备份','⚠️ 邮箱附件和 NAS 各存一份，确认是否需要；不会自动取消任一'):'')+
 row('上次周汇报',esc(smtpWeeklyText(d).replace('上次周汇报：','')))+
 row('上次测试邮件',esc(smtpTestText(d).replace('上次测试邮件：','')))+
-row('NAS 上次备份',n.last_error?`<span style="color:#dc2626">失败：${esc(n.last_error)}</span>`:(n.last_success_at?`成功：${esc(backupTimeText(n.last_success_at))}`:'<span style="color:var(--muted)">尚未备份</span>'))+
-row('NAS 测试',n.last_test_at?(n.last_test_ok?`✅ 成功（${esc(backupTimeText(n.last_test_at))}）`:`<span style="color:#dc2626">❌ ${esc(n.last_test_error||'失败')}</span>`):'<span style="color:var(--muted)">未测试</span>');
+row('NAS 上次备份',!_nasConfigured?'<span style="color:var(--muted)">未配置</span>':(n.last_error?`<span style="color:#dc2626">失败：${esc(n.last_error)}</span>`:(n.last_success_at?`成功：${esc(backupTimeText(n.last_success_at))}`:'<span style="color:var(--muted)">尚未备份</span>')))+
+row('NAS 测试',!_nasConfigured?'<span style="color:var(--muted)">未配置</span>':(n.last_test_at?(n.last_test_ok?`✅ 成功（${esc(backupTimeText(n.last_test_at))}）`:`<span style="color:#dc2626">❌ ${esc(n.last_test_error||'失败')}</span>`):'<span style="color:var(--muted)">未测试</span>'));
 const sch=n.backup_schedule||d.backup_schedule||{weekday:4,time:'20:00'};
 if($('backup_weekday'))$('backup_weekday').value=String(sch.weekday??4);
 if($('backup_time'))$('backup_time').value=sch.time||'20:00';
 document.querySelectorAll('input[name="backup_scope"]').forEach(el=>el.checked=el.value===(n.backup_scope||'full'));
 toggleNasForm();
 $('smtp_state').textContent=d.configured?'授权码已保存，不回显':'';['smtp_test_btn','weekly_now_btn'].forEach(id=>{const b=$(id);if(b){b.disabled=!d.configured;b.title=d.configured?'':'尚未配置邮箱，先填完整并保存'}});
-if($('nas_state'))$('nas_state').textContent=n.has_password?'NAS 密码已保存，不回显':''}
+if($('nas_state'))$('nas_state').textContent=n.has_password?'NAS 密码已保存，不回显':'';
+const _sd=$('smtp_dot');if(_sd)_sd.style.color=(d.configured&&d.last_test_ok)?'#16a34a':'#9ca3af';
+const _nd=$('nas_dot');if(_nd)_nd.style.color=n.usable?'#16a34a':'#9ca3af'}
 function nasMissing(){const m=[];if(!$('nas_url')||!$('nas_url').value.trim())m.push('NAS WebDAV 地址');if(!$('nas_user')||!$('nas_user').value.trim())m.push('NAS 账号');if((!$('nas_pw')||!$('nas_pw').value)&&!(nasData&&nasData.has_password))m.push('NAS 密码');return m}
 function toggleNasForm(){const en=$('nas_enabled');if(en&&en.checked){const m=nasMissing();if(m.length){en.checked=false;toast('NAS 尚未配置完整，缺：'+m.join('、')+'。填完整后再勾选，测试通过才算可用')}}
 const bh=$('both_backup_hint');
@@ -5133,19 +5723,19 @@ const r=await fetch('/api/github-token/test',{method:'POST',headers:{'Content-Ty
 const d=await r.json().catch(()=>({}));toast(d.msg||(r.ok?'令牌可用':'测试失败'),!d.ok);loadGithubToken()}
 function renderSettings(){fetchTcCount();$('list').className='';$('listinfo').textContent='设置';
 $('list').innerHTML=`<div class="setlayout"><div class="setwrap"><div class="setgroup" id="set-sec-account"><h3>🔐 账号与安全</h3><p>登录密码、会话与只读场景密码</p></div><div class="viewcard"><h4>🔑 修改登录密码</h4>
-<label>旧密码</label><input id="set_oldpw" type="password">
-<label>新密码（至少 4 位）</label><input id="set_newpw" type="password">
-<label>再输一遍新密码</label><input id="set_newpw2" type="password">
+<label>旧密码</label><input id="set_oldpw" type="password"> name="bm-set-oldpw" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"
+<label>新密码（至少 4 位）</label><input id="set_newpw" type="password"> name="bm-set-newpw" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"
+<label>再输一遍新密码</label><input id="set_newpw2" type="password"> name="bm-set-newpw2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"
 <button class="primary" style="margin-top:14px" onclick="changeLoginPw()">修改密码</button>
 <p style="font-size:13px;color:var(--muted)">修改后其他设备登录自动失效，本设备保持登录。</p></div>
 ${privateUnlocked?`<div class="viewcard"><h4>🪐 修改神秘星球密码</h4>
-<label>旧隐私密码</label><input id="set_pv_old" type="password">
-<label>新隐私密码（至少 4 位）</label><input id="set_pv_new" type="password">
+<label>旧隐私密码</label><input id="set_pv_old" type="password"> name="bm-set-pv-old" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"
+<label>新隐私密码（至少 4 位）</label><input id="set_pv_new" type="password"> name="bm-set-pv-new" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"
 <button class="primary" style="margin-top:14px" onclick="changePrivatePw()">修改隐私密码</button></div>`:''}
 <div class="viewcard"><h4>👀 场景密码（只读登录）${helpBtn('场景密码','给公司/公共电脑用的<b>只读密码</b>：用它登录只能看勾选的文件夹，不能改、不能看其他内容和设置。<br>可多选文件夹；已建的在下面列表里，随时可删，删除后已登录会话立即失效。')}</h4>
 <label style="margin-top:2px">已建场景密码</label><div id="scene_list" style="font-size:13.5px">正在读取…</div>
-<label>场景名称</label><input id="scene_name" placeholder="如：公司电脑 / 给家人看">
-<label>场景密码（至少 4 位，不能和登录密码相同）</label><input id="scene_pw" type="password">
+<label>场景名称</label><input id="scene_name" name="bm-scene-name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="如：公司电脑 / 给家人看">
+<label>场景密码（至少 4 位，不能和登录密码相同）</label><input id="scene_pw" type="password"> name="bm-scene-pw" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"
 <details style="margin:10px 0 2px"><summary style="cursor:pointer;font-size:13.5px">选择关联文件夹<span id="scene_sel_cnt" class="cnt">（已选 0）</span></summary><div class="scenefolders" id="scene_folders" style="margin-top:6px">${normalFolders().map(f=>`<label style="padding-left:${8+Math.max(0,f.depth-1)*18}px"><input type="checkbox" class="scene_folder_cb" value="${f.id}" onchange="sceneSelCnt()"><span>${esc(f.title.replace(/^📥 /,''))}</span></label>`).join('')||'<div class="cnt" style="padding:6px">暂无可关联的文件夹</div>'}</div></details>
 <button class="primary" style="margin-top:14px" onclick="createScene()">＋ 新建场景密码</button></div>
 <div class="viewcard setwide"><h4>🚪 会话${helpBtn('会话','默认登录保持 <b>30 分钟</b>（活动续期，关浏览器失效）；登录时勾选「信任此设备」才保持 <b>30 天</b>。<br>快速收藏插件令牌单独保持 30 天；改密码或退出所有设备后，插件需重新登录。')}</h4>
@@ -5153,11 +5743,18 @@ ${privateUnlocked?`<div class="viewcard"><h4>🪐 修改神秘星球密码</h4>
 <button id="untrust_btn" style="display:none;margin-bottom:10px" onclick="untrust()">撤销信任此设备（改回 30 分钟）</button>
 <button onclick="logout()" style="margin-bottom:10px">退出本设备登录</button>
 <button class="danger" onclick="logoutAll()">退出所有设备登录</button></div>
-<div class="setgroup" id="set-sec-display"><h3>🎨 显示偏好</h3><p>评分、标题等可选显示</p></div><div class="viewcard setwide"><h4>🎨 显示偏好</h4>
-<div class="setrow"><label class="switch"><input type="checkbox" id="set_show_rating" ${showRating()?'checked':''} onchange="setShowRating(this.checked)"><span class="track"></span><span>⭐ 显示评分星</span></label><span class="cnt">开关打开才在卡片上显示评分；默认关，已有数据保留，星标不受影响</span></div>
-<div class="setrow"><span>📖 顶部每日学习</span><span class="cnt">每日一言+日常英语/AI 新词，每天 5 条轮替，点学习行朗读</span><span class="modebtns" style="margin-left:auto">${[['both','一言+单词'],['quote','一言'],['off','关']].map(([v,l])=>`<button type="button" class="${dailyMode()===v?'on':''}" onclick="setDailyMode('${v}');this.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</span></div>
+<div class="setgroup" id="set-sec-display"><h3>🎨 偏好设置</h3><p>评分、标题、备用地址等偏好</p></div><div class="viewcard setwide"><h4>🎨 偏好设置</h4>
+<div class="setrow"><label class="switch"><input type="checkbox" id="set_show_rating" ${showRating()?'checked':''} onchange="setShowRating(this.checked)"><span>⭐ 显示评分星</span><span class="track"></span></label><span class="cnt" style="margin-left:auto;text-align:right">开关打开才在卡片上显示评分；默认关，已有数据保留，星标不受影响</span></div>
+<div class="setrow"><span>📖 顶部每日学习</span><span class="modebtns">${[['both','一言+单词'],['quote','一言'],['off','关']].map(([v,l])=>`<button type="button" class="${dailyMode()===v?'on':''}" onclick="setDailyMode('${v}');this.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l}</button>`).join('')}</span><span class="cnt" style="margin-left:auto;text-align:right">每日一言+日常英语/AI 新词，每天 5 条轮替，点学习行朗读</span></div>
 <div class="setrow mobonly"><span>🏠 首页模块</span><span class="cnt">勾选首页显示哪些模块、排序与大小</span><button onclick="openHomeCustomize()">⚙ 首页模块</button></div>
-<div class="setrow"><span>✂️ 标题精简</span><span class="cnt">收藏时自动去站点固定前后缀；存量先预览勾选确认才批量改</span><button id="tc_preview_btn" onclick="openTitleClean()" ${window._tcCount?'':'disabled'}>${window._tcCount===undefined?'✂️ 标题精简预览（统计中…）':window._tcCount?'✂️ 标题精简预览（'+window._tcCount+' 条待确认）':'✂️ 标题精简预览（暂无待确认）'}</button></div></div>
+<div class="setrow"><span>✂️ 标题精简</span><button id="tc_preview_btn" style="margin-left:0" onclick="openTitleClean()" ${window._tcCount?'':'disabled'}>${window._tcCount===undefined?'✂️ 标题精简预览（统计中…）':window._tcCount?'✂️ 标题精简预览（'+window._tcCount+' 条待确认）':'✂️ 标题精简预览（暂无待确认）'}</button><span class="cnt" style="margin-left:auto;text-align:right">收藏时自动去站点固定前后缀；存量先预览勾选确认才批量改</span></div>
+<div class="altcompact"><div class="ac-head">🔀 备用地址与双网判断</div>
+<div class="ac-item"><span>🌐 当前网络</span>${helpBtn('双网判断','先判断在<b>局域网</b>（家里/公司）还是<b>互联网</b>，点书签才选对地址。手动切换最高优先、按本设备记；自动时探通局域网才确认，<b>探不通只是未知、绝不误判互联网</b>，未知时点开顺次试地址。顶栏星星：绿=局域网，紫=互联网，黄=未知。装插件后可自动判断（后续），没装手动切换或点击试都行。<br><b>检测当前网络</b>：点检测时浏览器会弹本地网络权限，点<b>允许</b>；授权一次后自动判断。探通局域网才确认，探不通只是未知。')}<span class="modebtns netseg" id="net_seg">${[['auto','自动'],['lan','局域网'],['wan','互联网']].map(([v,l])=>`<button type="button" data-v="${v}" class="${netMode()===v?'on':''}" onclick="setNetMode('${v}')">${l}</button>`).join('')}</span><button type="button" onclick="netDetect(true)">🔍 检测当前网络</button><span id="net_status" style="display:none"></span></div>
+<details class="ac-adv"><summary>高级：局域网探测地址（家里/公司可填多个）</summary>
+<div class="ac-item"><span>🏠 探测地址</span>${helpBtn('局域网探测地址','填家里/公司路由器或 NAS 地址，探通任一就确认在对应局域网。写法举例：<b>192.168.1.1</b>、<b>192.168.1.1:80</b>（带端口）、<b>router.local</b>、<b>http://192.168.1.1</b>（带协议）。只探你自己填的地址，不扫网段。')}</div>
+<div class="probe-rows" id="probe_rows">${probeRowsHtml()}</div>
+<div class="ac-item" style="margin-top:6px"><button type="button" onclick="addProbeRow()">＋ 再加一个</button><button type="button" onclick="saveProbeTargets()">保存探测地址</button></div>
+</details></div></div>
 <div class="setgroup" id="set-sec-data"><h3>🗄️ 数据与记录</h3><p>导出、导入、备份与使用记录</p></div><div class="viewcard setwide"><h4>🗄️ 数据管理</h4>
 <div class="setbtns"><button onclick="location.href='/api/export.html'">⬇ 导出 HTML（浏览器通用）</button>
 <button onclick="location.href='/api/export.json'">⬇ 导出 JSON（含备注/星标）</button>
@@ -5165,8 +5762,7 @@ ${privateUnlocked?`<div class="viewcard"><h4>🪐 修改神秘星球密码</h4>
 <button onclick="pick('backups')">💾 备份与恢复</button>
 <button onclick="pick('history')">🩺 检查记录</button>
 <button onclick="pick('activity')">📜 使用记录</button></div></div>
-<div class="viewcard setwide"><h4>💾 备份与通知${helpBtn('备份与通知','这里管的是 <b>Markway 内置书签备份</b>：邮箱备份和 NAS 备份可分别勾选、也可都勾。备份周期可改星期和时间，周汇报与内置备份同一周期。<br>若你另有服务器整站 NAS 备份，那是另一套，不在这里显示或控制；这里未勾选不代表整站没备份。<br>全备整包含书签、备注/星标/评分、软件数据；仅 xbel 只有书签与文件夹。两种都不含单独隔离保存的数据与密钥配置；NAS 明文存放，靠账号权限保护。')}</h4>
-<p style="font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 10px">这里是 Markway 内置书签备份。服务器整站 NAS 备份是另一套，不在此显示或控制；这里显示未勾选，不代表整站没备份。</p>
+<div class="viewcard setwide"><h4>💾 备份与通知${helpBtn('备份与通知','这里管的是 <b>Markway 内置书签备份</b>：邮箱备份和 NAS 备份可分别勾选、也可都勾。备份周期可改星期和时间，周汇报与内置备份同一周期。<br>全备整包含书签、备注/星标/评分、软件数据；仅 xbel 只有书签与文件夹。两种都不含单独隔离保存的数据与密钥配置；NAS 明文存放，靠账号权限保护。')}</h4>
 <div style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface)"><div style="font-weight:650;margin-bottom:6px">当前状态</div><div id="smtp_summary" style="font-size:13.5px;line-height:1.6">正在读取备份配置…</div>
 <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:12px;font-weight:650">备份设置</div><div class="csrow" style="margin-top:10px"><span style="font-weight:600">备份周期</span>
 <span class="schedulebox"><label><select id="backup_weekday" aria-label="备份星期"><option value="0">周一</option><option value="1">周二</option><option value="2">周三</option><option value="3">周四</option><option value="4" selected>周五</option><option value="5">周六</option><option value="6">周日</option></select></label><label><input type="time" id="backup_time" aria-label="备份时间" value="20:00"></label></span>
@@ -5175,17 +5771,17 @@ ${privateUnlocked?`<div class="viewcard"><h4>🪐 修改神秘星球密码</h4>
 <label><input type="radio" name="backup_scope" value="full" checked onchange="saveBackupSchedule()"><span><b>全备整包 zip</b>（默认）<small>书签+备注/星标/评分+软件数据，不含单独隔离保存的数据与密钥</small></span></label>
 <label><input type="radio" name="backup_scope" value="xbel" onchange="saveBackupSchedule()"><span><b>仅 xbel 书签</b><small>只有书签与文件夹</small></span></label></div>
 <details style="margin-top:14px;border:1px solid var(--border);border-radius:10px;padding:10px 14px">
-<summary style="cursor:pointer;font-weight:650">📧 邮箱配置</summary>
+<summary style="cursor:pointer;font-weight:650">邮箱配置 <span id="smtp_dot" style="color:#9ca3af">●</span></summary>
 <p style="font-size:13px;color:var(--muted);line-height:1.7">周汇报含本周新增/删除、点击较多、先收着未分类；异常提醒含数量异常、备份失败等紧急情况。邮箱备份单独勾选，勾了才在周汇报邮件附书签备份。</p>
 <div style="display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-size:14px">
 <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="mail_enabled" checked style="width:auto"> 邮箱周汇报/异常提醒（勾选才生效）</label>
 <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="email_backup_enabled" style="width:auto" onchange="toggleNasForm()"> 邮箱备份（勾选才附备份）</label></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
-<div><label>SMTP 服务器</label><input id="smtp_host" placeholder="如 smtp.qq.com"></div>
-<div><label>端口</label><input id="smtp_port" type="number" placeholder="465"></div>
-<div><label>账号（发件邮箱）</label><input id="smtp_user" placeholder="you@example.com"></div>
-<div><label>授权码</label><input id="smtp_pw" type="password" placeholder="已保存则留空不改"></div>
-<div><label>收件邮箱</label><input id="smtp_to" placeholder="收通知的邮箱"></div>
+<div><label>SMTP 服务器</label><input id="smtp_host" name="bm-smtp-host" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="如 smtp.qq.com"></div>
+<div><label>端口</label><input id="smtp_port" name="bm-smtp-port" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" type="number" placeholder="465"></div>
+<div><label>账号（发件邮箱）</label><input id="smtp_user" name="bm-smtp-user" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="you@example.com"></div>
+<div><label>授权码</label><input id="smtp_pw" name="bm-smtp-pw" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" type="password" placeholder="已保存则留空不改"></div>
+<div><label>收件邮箱</label><input id="smtp_to" name="bm-smtp-to" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="收通知的邮箱"></div>
 <div><label style="display:flex;gap:8px;align-items:center;margin-top:34px"><input type="checkbox" id="smtp_ssl" checked style="width:auto"> SSL（465 端口选这个）</label></div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
 <button class="primary" onclick="saveSmtp()">保存邮箱配置</button>
@@ -5193,15 +5789,15 @@ ${privateUnlocked?`<div class="viewcard"><h4>🪐 修改神秘星球密码</h4>
 <button id="weekly_now_btn" onclick="weeklyNow()">立即发一次周汇报</button>
 <span id="smtp_state" class="cnt" style="margin-left:8px"></span></div></details>
 <details style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px">
-<summary style="cursor:pointer;font-weight:650">🗄️ NAS 备份配置</summary>
-<p style="font-size:13px;color:var(--muted);line-height:1.7">按上面的备份周期把 Markway 书签数据传到自己的 NAS。这里不是服务器整站备份，整站备份需另行配置，也不在这里显示或控制；不要把两套地址密码填混。</p>
+<summary style="cursor:pointer;font-weight:650">NAS 备份配置 <span id="nas_dot" style="color:#9ca3af">●</span></summary>
+<p style="font-size:13px;color:var(--muted);line-height:1.7">按上面的备份周期把 Markway 书签数据传到自己的 NAS。</p>
 <label style="display:flex;gap:6px;align-items:center;margin:10px 0"><input type="checkbox" id="nas_enabled" style="width:auto" onchange="toggleNasForm()"> NAS 备份（勾选才生效）</label>
 <span id="both_backup_hint" style="display:none;color:#b45309;font-size:13px">⚠️ 两端都备份：邮箱附件和 NAS 各存一份，确认是否需要</span>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
-<div style="grid-column:span 2"><label>NAS WebDAV 地址（备份目录，先在 NAS 上建好）</label><input id="nas_url" placeholder="https://nas.example.com:5006/backup/markway/" oninput="toggleNasForm()"></div>
-<div><label>NAS 账号（建议专用备份账号）</label><input id="nas_user" placeholder="backup-user" oninput="toggleNasForm()"></div>
-<div><label>NAS 密码</label><input id="nas_pw" type="password" placeholder="已保存则留空不改" oninput="toggleNasForm()"></div>
-<div><label>保留份数（1–52）</label><input id="nas_retention" type="number" min="1" max="52" value="12"></div></div>
+<div style="grid-column:span 2"><label>NAS WebDAV 地址（备份目录，先在 NAS 上建好）</label><input id="nas_url" name="bm-nas-url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="https://nas.example.com:5006/backup/markway/" oninput="toggleNasForm()"></div>
+<div><label>NAS 账号（建议专用备份账号）</label><input id="nas_user" name="bm-nas-user" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="backup-user" oninput="toggleNasForm()"></div>
+<div><label>NAS 密码</label><input id="nas_pw" name="bm-nas-pw" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" type="password" placeholder="已保存则留空不改" oninput="toggleNasForm()"></div>
+<div><label>保留份数（1–52）</label><input id="nas_retention" name="bm-nas-retention" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" type="number" min="1" max="52" value="12"></div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
 <button class="primary" onclick="saveNas()">保存 NAS 配置</button>
 <button onclick="testNas()">测试连接</button>
@@ -5219,7 +5815,7 @@ ${privateUnlocked?`<div class="viewcard"><h4>🪐 修改神秘星球密码</h4>
 <p id="cs_state" style="font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0">正在读取…</p></div>
 <div class="viewcard setwide"><h4>🌐 双端检测令牌${helpBtn('双端检测令牌','这是可选项：不配置则手动双端不生效，定期检测照常。定期检测后端内置、默认周五 20:00 自动跑。令牌仅用于手动一键双端时触发 GitHub 国外复查，需要只给 bookmarks-link-check 仓库 Actions 权限的令牌。粘贴保存即可，令牌只存服务器、不回显，不要发到聊天里。')}</h4>
 <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 8px">可选项：不配置则手动双端不生效，定期检测照常。配了才能在检查页手动一键双端（服务器 + GitHub 国外）。</p><p id="ght_state" style="font-size:13.5px;color:var(--muted)">正在读取…</p>
-<label>GitHub 令牌（粘贴后保存）</label><input id="ght_token" type="password" autocomplete="off" placeholder="粘贴令牌，不要发到聊天">
+<label>GitHub 令牌（粘贴后保存）</label><input id="ght_token" name="bm-ght-token" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="粘贴令牌，不要发到聊天">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
 <button class="primary" onclick="saveGithubToken()">保存令牌</button>
 <button onclick="testGithubToken()">测试令牌可用性</button></div></div>
@@ -5241,9 +5837,11 @@ ${privateUnlocked?`<button onclick="openGuide('神秘星球与回收站？',guid
 <button onclick="openGuide('网站图标与缓存？',guideHtml('favicon'))">网站图标与缓存？</button>
 <button onclick="openGuide('每日一言与英文学习？',guideHtml('daily'))">每日一言与英文学习？</button>
 <button onclick="openGuide('手动双端检测与令牌？',guideHtml('dual'))">手动双端检测与令牌？</button>
+<button onclick="openGuide('备用地址怎么用？',guideHtml('alt'))">备用地址怎么用？</button>
 <button onclick="openGuide('快捷键与整理技巧',guideHtml('keys'))">快捷键与整理技巧</button>
-</div></div><div class="setgroup" id="set-sec-about"><h3>ℹ️ 关于</h3><p>书途同归 Markway __MARKWAY_VERSION__</p></div></div><nav class="setnav">${[['account','账号与安全'],['display','显示偏好'],['data','数据与记录'],['tools','工具与插件'],['guide','使用说明'],['about','关于']].map(([k,t])=>`<button data-sec="${k}" onclick="setNavGo('${k}')">${t}</button>`).join('')}</nav></div>`;
-initSetSpy();
+</div></div><div class="setgroup" id="set-sec-about" style="text-align:center"><h3 style="justify-content:center">ℹ️ 关于</h3><p style="text-align:center;margin:6px 0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent" onclick="planetTap()">书途同归 Markway __MARKWAY_VERSION__</p><p id="aboutBeian" style="text-align:center;margin:6px 0"></p><div id="beianEditor" style="display:none;margin-top:8px"><div style="display:flex;gap:6px;justify-content:center;margin-top:6px"><input id="set_icp_beian" name="bm-icp-beian" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" value="${esc(icpBeian())}" placeholder="如 京ICP备12345678号-1" maxlength="40" style="width:220px" onkeydown="if(event.key==='Enter')setIcpBeian(this.value)"><button type="button" onclick="setIcpBeian(document.getElementById('set_icp_beian').value)">保存</button><button type="button" onclick="toggleBeianEdit(false)">取消</button></div></div></div></div><nav class="setnav">${[['account','账号与安全'],['display','偏好设置'],['data','数据与记录'],['tools','工具与插件'],['guide','使用说明'],['about','关于']].map(([k,t])=>`<button data-sec="${k}" onclick="setNavGo('${k}')">${t}</button>`).join('')}</nav></div>`;
+initSetSpy();try{renderBeian()}catch(e){}
+fetch('/api/meta').then(r=>r.json()).then(m=>{try{prefInit(m.prefs)}catch(e){}try{renderBeian()}catch(e){}}).catch(()=>{});
 fetch('/api/session-info').then(r=>r.json()).then(d=>{const el=$('sess_info');if(!el)return;
 const mins=Math.max(0,Math.round((d.remaining||0)/60));
 el.textContent=d.trusted?`当前会话：信任此设备，约 ${Math.floor(mins/1440)} 天 ${Math.floor(mins%1440/60)} 小时后到期`:`当前会话：默认短会话，约 ${mins} 分钟无操作后失效（活动自动续期）`;
@@ -5380,7 +5978,7 @@ ${FOLDER_COLORS.map(c=>`<span data-c="${c}" style="background:${c}"></span>`).jo
 <label>图标</label><div class="emojipick" id="fs_icons">
 <span data-i="" title="默认（文件夹）">${folderSvg(false)}</span>
 ${FOLDER_ICONS.map(i=>`<span data-i="${i}">${i}</span>`).join('')}</div>
-<label>或自定义 emoji</label><input id="fs_custom" maxlength="4" placeholder="如 🚀">`,
+<label>或自定义 emoji</label><input id="fs_custom" name="bm-folder-emoji" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" maxlength="4" placeholder="如 🚀">`,
 async()=>{const icon=$('fs_custom').value.trim()||window._fstyle.icon;
 const r=await fetch('/api/folder-style',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({id,color:window._fstyle.color,icon})});
@@ -5412,14 +6010,14 @@ placeCtx(ev);return false}
 function openNavStyle(id){const isHome=id==='__home__';
 const cur=folderStyle(id);window._fstyle={color:cur.color||'',icon:cur.icon||''};
 showDlg(isHome?'✏️ 首页样式':'🎨 文件夹标签颜色',
-`${isHome?`<label>名称（留空恢复「首页」）</label><input id="ns_title" maxlength="20" value="${esc(cur.title||'')}" placeholder="首页">`:''}
+`${isHome?`<label>名称（留空恢复「首页」）</label><input id="ns_title" name="bm-nav-title" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" maxlength="20" value="${esc(cur.title||'')}" placeholder="首页">`:''}
 <label>颜色</label><div class="swatches" id="fs_colors">
 <span data-c="" title="默认颜色" style="background:var(--hover);border:2px dashed var(--border)"></span>
 ${FOLDER_COLORS.map(c=>`<span data-c="${c}" style="background:${c}"></span>`).join('')}</div>
 ${isHome?`<label>图标</label><div class="emojipick" id="fs_icons">
 <span data-i="" title="默认（房子）">${homeSvg()}</span>
 ${FOLDER_ICONS.map(i=>`<span data-i="${i}">${i}</span>`).join('')}</div>
-<label>或自定义 emoji</label><input id="fs_custom" maxlength="4" placeholder="如 🚀">`:''}`,
+<label>或自定义 emoji</label><input id="fs_custom" name="bm-nav-emoji" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" maxlength="4" placeholder="如 🚀">`:''}`,
 async()=>{const icon=isHome?($('fs_custom').value.trim()||window._fstyle.icon):'';
 const title=isHome?$('ns_title').value.trim():'';
 const r=await fetch('/api/folder-style',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -5543,7 +6141,7 @@ let bms=allBookmarks().filter(b=>!b.path.startsWith('回收站'));
 bms=q?bms.filter(b=>matchQuery(b,q)).slice(0,12)
 :[...bms].sort((a,b)=>(openInfo(b).count-openInfo(a).count)||(openInfo(b).last-openInfo(a).last)).slice(0,8);
 if(bms.length)out.push({group:q?'书签':'最常打开',items:bms.map(b=>({icon:'🔖',title:b.title||b.url,sub:(b.path?b.path+' · ':'')+domainOf(b.url),
-run:()=>{markOpened(b.url);window.open(b.url,'_blank','noopener')}}))});
+run:()=>{const _pa=altUrlsOf(noteOf(b));if(_pa.length)openSmart(b.url,_pa,()=>markOpened(b.url),altNetOf(noteOf(b)));else{markOpened(b.url);window.open(b.url,'_blank','noopener')}}}))});
 return out}
 function renderPalette(){const q=$('paletteInput').value;const groups=paletteData(q);
 palItems=[];let h='';
@@ -5619,15 +6217,17 @@ const _cselObs=new MutationObserver(()=>{_cselObs.disconnect();
 try{enhanceSelects();syncCustomSelects()}finally{
 _cselObs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','style']})}});
 _cselObs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','style']});
-try{const _nav=performance.getEntriesByType('navigation')[0]; // 仅浏览器刷新恢复视图，全新打开桌面默认首页、手机默认书签列表
+try{const _view=new URLSearchParams(location.search).get('view'); // 软件页顶栏直达：/?view=home|bookmarks|settings
+if(['settings','bookmarks','home','software'].includes(_view)){homeMode=_view==='home';curFolder=_view==='settings'?'settings':_view==='software'?'software':'all';history.replaceState(null,'',location.pathname)}
+else{const _nav=performance.getEntriesByType('navigation')[0]; // 仅浏览器刷新恢复视图，全新打开桌面默认首页、手机默认书签列表
 if(_nav&&_nav.type==='reload'){const _v=JSON.parse(sessionStorage.bm_view||'null');
-if(_v&&_v.folder&&_v.folder!=='private'){homeMode=!!_v.home&&window.innerWidth>700;curFolder=homeMode?'all':String(_v.folder)}}}catch(e){}
+if(_v&&_v.folder&&_v.folder!=='private'){homeMode=!!_v.home;curFolder=homeMode?'all':String(_v.folder)}}}}catch(e){}
 
-/* ===== 手机端手势层（≤760px）：左滑星标/待看/删除、右滑打开、长按详情；桌面零影响 ===== */
+/* ===== 手机端手势层（≤760px）：点按进详情（同软件页）、左滑星标/待看/删除、右滑打开、长按详情；桌面零影响 ===== */
 (function(){
 const st=document.createElement('style');st.textContent=`
-.swipeacts{position:absolute;top:0;bottom:0;right:-138px;width:132px;display:flex;gap:6px;align-items:stretch;padding:4px 0;z-index:3}
-.swipeacts button{flex:1;border:0;border-radius:10px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;min-height:0;padding:0 2px}
+.swipeacts{position:absolute;top:0;bottom:0;right:-150px;width:144px;display:flex;gap:6px;align-items:stretch;padding:4px 0;z-index:3}
+.swipeacts button{flex:1 1 0;min-width:0;border:0;border-radius:10px;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;min-height:0;padding:2px 1px;white-space:nowrap;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.15}.swipeacts .sa-ico{font-size:16px;line-height:1}
 .swipeacts .sa-star{background:#d97706}.swipeacts .sa-later{background:#0891b2}.swipeacts .sa-del{background:#dc2626}
 .item.swiping{transition:none!important;z-index:4}
 .item.swipe-open{transition:transform .18s ease}
@@ -5640,6 +6240,10 @@ document.head.appendChild(st);
 const isMobile=()=>window.innerWidth<=760;
 let suppressClickUntil=0;
 document.addEventListener('click',e=>{if(Date.now()<suppressClickUntil&&!e.target.closest('.swipeacts')){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('click',e=>{if(!isMobile()||sceneMode||curFolder==='private'||dlg.open)return;
+const el=e.target.closest('.item[data-id]');if(!el)return;
+if(e.target.closest('button,input,select,label,.acts,.swipeacts,.srcicon'))return;
+e.preventDefault();e.stopPropagation();closeSwipe();openBmDetail(el.dataset.id)},true);
 function closeSwipe(except){document.querySelectorAll('.item.swipe-open').forEach(el=>{if(el!==except){el.style.transform='';el.classList.remove('swipe-open');el.querySelector('.swipeacts')?.remove()}})}
 async function swipeLater(id){const f=folders().find(x=>x.title==='待看');
 if(!f){toast('还没有「待看」文件夹',true);return}
@@ -5647,7 +6251,7 @@ if(await mutate('move_bookmarks',{ids:[id],folder_id:f.id}))toast('已移入待�
 function ensureActs(el,id){if(el.querySelector('.swipeacts'))return;
 const b=allBookmarks().find(x=>String(x.id)===String(id));const starred=b&&noteOf(b).starred;
 const d=document.createElement('div');d.className='swipeacts';
-d.innerHTML=`<button type="button" class="sa-star">${starred?'☆取消':'⭐星标'}</button><button type="button" class="sa-later">⏰待看</button><button type="button" class="sa-del">🗑删除</button>`;
+d.innerHTML=`<button type="button" class="sa-star"><span class="sa-ico">${starred?'☆':'⭐'}</span><span>${starred?'取消':'星标'}</span></button><button type="button" class="sa-later"><span class="sa-ico">⏰</span><span>待看</span></button><button type="button" class="sa-del"><span class="sa-ico">🗑</span><span>删除</span></button>`;
 d.querySelector('.sa-star').onclick=e=>{e.stopPropagation();closeSwipe();toggleStar(id)};
 d.querySelector('.sa-later').onclick=e=>{e.stopPropagation();closeSwipe();swipeLater(id)};
 d.querySelector('.sa-del').onclick=e=>{e.stopPropagation();closeSwipe();delOne(id)};
@@ -5671,7 +6275,7 @@ else if(Math.abs(ddy)>12){locked='v';clearTimeout(longTimer);cur=null;return}els
 if(locked!=='h')return;
 e.preventDefault();dx=ddx;
 if(sceneMode&&dx<0)dx=0;
-dx=Math.max(-150,Math.min(110,dx));
+dx=Math.max(-156,Math.min(110,dx));
 cur.classList.add('swiping');cur.classList.remove('swipe-open');
 if(dx<-20)ensureActs(cur,curId);
 cur.style.transform=`translateX(${dx}px)`;
@@ -5686,9 +6290,9 @@ if(!cur)return;const el=cur,id=curId;cur=null;
 el.classList.remove('swiping');el.querySelector('.swipehint')?.remove();
 if(longFired){el.style.transform='';return}
 if(locked==='h'&&Math.abs(dx)>8)suppressClickUntil=Date.now()+450;
-if(dx<=-64&&!sceneMode){el.classList.add('swipe-open');el.style.transform='translateX(-138px)';ensureActs(el,id)}
+if(dx<=-64&&!sceneMode){el.classList.add('swipe-open');el.style.transform='translateX(-150px)';ensureActs(el,id)}
 else if(dx>=84){el.style.transform='';const b=allBookmarks().find(x=>String(x.id)===String(id));
-if(b){markOpened(b.url);window.open(b.url,'_blank','noopener')}}
+if(b){const _sa=altUrlsOf(noteOf(b));if(_sa.length)openSmart(b.url,_sa,()=>markOpened(b.url),altNetOf(noteOf(b)));else{markOpened(b.url);window.open(b.url,'_blank','noopener')}}}
 else{el.classList.add('swipe-open');el.style.transform='';setTimeout(()=>{el.classList.remove('swipe-open');el.querySelector('.swipeacts')?.remove()},200)}
 dx=0;locked=null}
 document.addEventListener('touchend',endTouch,{passive:true});
@@ -5718,8 +6322,8 @@ load();
 </script></body></html>"""
 
 if os.environ.get('BM_SOFTWARE_ENABLED', '1').strip().lower() in ('0', 'false', 'off', 'no'):
-    APP_PAGE = APP_PAGE.replace('<button onclick="location.href=\'/software\'" title="软件收藏">🧩 软件</button>', '')
-    APP_PAGE = re.sub(r'<button data-panel="software"[^>]*>.*?</button>', '', APP_PAGE, count=1)
+    APP_PAGE = re.sub(r'<button[^>]*data-panel="software"[^>]*>.*?</button>', '', APP_PAGE, count=1)
+    APP_PAGE = re.sub(r'<button[^>]*onclick="location\.href=\'/software\'"[^>]*>.*?</button>', '', APP_PAGE, count=1)
 from markway.config import VERSION as _MW_VERSION
 APP_PAGE = APP_PAGE.replace('__MARKWAY_VERSION__', 'v' + _MW_VERSION)
 APP_ETAG = '"' + hashlib.sha256(APP_PAGE.encode()).hexdigest()[:32] + '"'

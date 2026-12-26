@@ -42,6 +42,20 @@ def path_of(children, nid, trail=()):
             if r is not None: return r
     return None
 
+_ENTITY_RE = re.compile(r'&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]+);')
+def decode_entities(s):
+    """HTML 实体解码，含双重编码（如 &amp;#x27; -> &#x27; -> '）：
+    反复解到稳定为止，最多 3 轮。抓标题/收藏入库共用这一处。"""
+    t = s or ''
+    for _ in range(3):
+        if not _ENTITY_RE.search(t):
+            break
+        d = html.unescape(t)
+        if d == t:
+            break
+        t = d
+    return t
+
 # ---------- 标题精简（通用规则，不写死站名） ----------
 _FIXED_PREFIX = re.compile(r'^\s*[【\[]\s*(新提醒|新回复|新消息|提醒|公告|置顶|精华|推荐)\s*[】\]]\s*')
 _DOMAIN_LIKE = re.compile(r'^(www\.)?[\w-]+(\.[\w-]+)*\.[a-z]{2,24}$', re.I)
@@ -56,7 +70,7 @@ def _split_segs(t):
 def clean_title(title, url='', peer_titles=None):
     """去掉站点固定前后缀。peer_titles 为同域名其他书签标题，用于找共同前后缀。
     保守：拿不准不砍，砍完太短不砍。"""
-    orig = re.sub(r'\s+', ' ', (title or '')).strip()
+    orig = re.sub(r'\s+', ' ', decode_entities(title or '')).strip()
     if len(orig) < 4:
         return orig
     t = orig
@@ -188,7 +202,7 @@ def fetch_page_title(url):
         raw = r.read(262144); ctype = r.headers.get_content_charset() or 'utf-8'
     text = raw.decode(ctype, errors='replace')
     m = re.search(r'<title[^>]*>(.*?)</title>', text, re.I | re.S)
-    return html.unescape(re.sub(r'\s+', ' ', m.group(1))).strip() if m else ''
+    return decode_entities(re.sub(r'\s+', ' ', m.group(1))).strip() if m else ''
 def title_fetch_error(e):
     # 抓标题失败只说人话，不露 urlopen/Errno 等原始报错
     if isinstance(e, urllib.error.HTTPError):
@@ -267,7 +281,7 @@ def apply_action(children, highest, action, p):
     def new_id():
         nonlocal highest; highest += 1; return str(highest)
     if action == 'add_bookmark':
-        title, url = (p.get('title') or '').strip(), (p.get('url') or '').strip()
+        title, url = decode_entities((p.get('title') or '').strip()), (p.get('url') or '').strip()
         if not url: raise ValueError('网址不能为空')
         if title and not p.get('keep_title'):
             title = clean_title(title, url, peers_for(children, url))
@@ -280,7 +294,7 @@ def apply_action(children, highest, action, p):
         if not r or r[3]['type'] != 'bookmark': raise ValueError('书签不存在')
         if not (p.get('url') or '').strip(): raise ValueError('网址不能为空')
         old_title, old_url = r[3]['title'], r[3]['url']
-        r[3]['title'] = (p.get('title') or '').strip() or p['url'].strip()
+        r[3]['title'] = decode_entities((p.get('title') or '').strip()) or p['url'].strip()
         r[3]['url'] = p['url'].strip()
         if r[3]['title'] != old_title:
             _record_manual_title(r[3]['url'], r[3]['title'])
@@ -528,6 +542,9 @@ def build_json_export(children):
                     'type': 'bookmark', 'title': n['title'], 'url': url,
                     'created_at': _iso(ts),
                     'note': nt.get('note') or '',
+                    'alt_urls': ([str(x).strip() for x in nt['alt_urls'] if str(x).strip()] if isinstance(nt.get('alt_urls'), list) else ([str(nt['alt_url']).strip()] if str(nt.get('alt_url') or '').strip() else [])),
+                    'alt_net': ({str(k): v for k, v in nt['alt_net'].items() if v in ('lan', 'wan')} if isinstance(nt.get('alt_net'), dict) else {}),
+                    'alt_url': (([str(x).strip() for x in nt['alt_urls'] if str(x).strip()] if isinstance(nt.get('alt_urls'), list) else []) or ([str(nt['alt_url']).strip()] if str(nt.get('alt_url') or '').strip() else ['']))[0],
                     'starred': bool(nt.get('starred')),
                     'rating': max(0, min(5, int(nt.get('rating') or 0))),
                     'open_count': int(op.get('count') or 0),
@@ -536,7 +553,7 @@ def build_json_export(children):
                 })
         return out
     tree = conv(children)
-    return {'format': 'demo-bookmarks', 'version': 1,
+    return {'format': 'liyp-bookmarks', 'version': 1,
             'exported_at': _iso(time.time()), 'count': count,
             'note': '仅包含普通书签树，不包含其他单独保管的数据',
             'tree': tree}
@@ -549,10 +566,6 @@ def parse_json_import(text):
     except Exception:
         raise ValueError('没识别出书签，请确认是本工具导出的 JSON 文件')
     if isinstance(data, dict):
-        # 当前导出名为 demo-bookmarks；兼容旧版 liyp-bookmarks 导出文件。
-        fmt = data.get('format')
-        if fmt not in (None, 'demo-bookmarks', 'liyp-bookmarks'):
-            raise ValueError('没识别出书签，请确认是本工具导出的 JSON 文件')
         nodes = data.get('tree')
         if nodes is None: nodes = data.get('bookmarks')
     else:
@@ -578,6 +591,9 @@ def parse_json_import(text):
                 out.append({'type': 'bookmark', 'title': title or url, 'url': url,
                             'add_date': _ts_of(n.get('created_at') or n.get('created') or n.get('add_date')),
                             'note': str(n.get('note') or '')[:2000],
+                            'alt_urls': ([str(x).strip()[:2000] for x in n['alt_urls'] if str(x).strip()] if isinstance(n.get('alt_urls'), list) else ([str(n['alt_url']).strip()[:2000]] if str(n.get('alt_url') or '').strip() else []))[:10],
+                            'alt_net': ({str(k)[:2000]: v for k, v in n['alt_net'].items() if v in ('lan', 'wan')} if isinstance(n.get('alt_net'), dict) else {}),
+                            'alt_url': str(n.get('alt_url') or '').strip()[:2000],
                             'starred': bool(n.get('starred')), 'rating': rating,
                             'open_count': oc,
                             'last_opened': _ts_of(n.get('last_opened_at') or n.get('last_opened'))})
@@ -802,4 +818,4 @@ def weekly_check_scheduler():
             print(f'[weekly-check] 调度失败 err={type(e).__name__}: {e}', file=sys.stderr, flush=True)
         time.sleep(1800)
 
-__all__ = ['find_parent', 'folder_children', 'ensure_folder_path', 'path_of', '_FIXED_PREFIX', '_DOMAIN_LIKE', '_GENERIC_TAIL', '_host_of', '_split_segs', 'clean_title', 'flat_bookmarks', 'title_clean_preview', 'peers_for', '_SPECIAL_SEGMENTS', 'norm_url', 'find_normal_dup', 'fetch_page_title', 'title_fetch_error', 'backfill_title', 'backfill_title_async', 'apply_action', 'render_netscape', 'parse_netscape', '_iso', '_ts_of', 'build_json_export', 'parse_json_import', 'process_status_report', 'weekly_check_scheduler', 'run_weekly_check', 'load_check_schedule', 'save_check_schedule']
+__all__ = ['find_parent', 'folder_children', 'ensure_folder_path', 'path_of', '_FIXED_PREFIX', '_DOMAIN_LIKE', '_GENERIC_TAIL', '_host_of', '_split_segs', 'decode_entities', 'clean_title', 'flat_bookmarks', 'title_clean_preview', 'peers_for', '_SPECIAL_SEGMENTS', 'norm_url', 'find_normal_dup', 'fetch_page_title', 'title_fetch_error', 'backfill_title', 'backfill_title_async', 'apply_action', 'render_netscape', 'parse_netscape', '_iso', '_ts_of', 'build_json_export', 'parse_json_import', 'process_status_report', 'weekly_check_scheduler', 'run_weekly_check', 'load_check_schedule', 'save_check_schedule']

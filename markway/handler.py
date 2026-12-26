@@ -15,8 +15,82 @@ from .private import *
 from .tree import *
 from .auth import *
 from .life import *
+from .links import *
 from .software import *
 from . import config
+
+def _login_page():
+    try:
+        beian = str((load_meta().get('prefs') or {}).get('bm_icp_beian') or '').strip()
+    except Exception:
+        beian = ''
+    if not re.fullmatch(r'[\u4e00-\u9fffA-Za-z0-9-]{1,40}', beian or ''):
+        beian = ''
+    footer = ''
+    if beian:
+        footer = ('<footer style="position:fixed;left:0;right:0;bottom:18px;text-align:center;'
+                  'font-size:12.5px;color:var(--muted)"><a href="https://beian.miit.gov.cn/" '
+                  'target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'
+                  + html.escape(beian) + '</a></footer>')
+    return LOGIN_PAGE.replace('__ICP_BEIAN_FOOTER__', footer)
+
+def _normalize_alt_url(v):
+    v=str(v or '').strip()
+    if not v or re.match(r'^[a-z][a-z0-9+.-]*://', v, re.I): return v
+    host=re.split(r'[/?#]', v)[0]
+    host=re.sub(r':\d+$', '', host).lower()
+    priv=bool(v.startswith('[') or re.match(r'^(192\.168\.|10\.|169\.254\.|127\.)', host)
+              or re.match(r'^172\.(1[6-9]|2\d|3[01])\.', host)
+              or re.match(r'^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.', host)
+              or host=='localhost' or re.search(r'\.(local|lan|home|internal|corp|intranet|localdomain)$', host)
+              or re.match(r'^\d+\.\d+\.\d+\.\d+$', host)
+              or ('.' not in host and re.match(r'^[a-z0-9-]+$', host)))
+    return ('http://' if priv else 'https://')+v
+
+def _alt_urls_of(obj):
+    """备用地址列表：新 alt_urls 优先，旧 alt_url 自动兼容；去空去重限量。"""
+    vals=[]
+    if isinstance(obj,dict):
+        raw=obj.get('alt_urls')
+        if isinstance(raw,list): vals += [str(x).strip()[:2000] for x in raw]
+        if obj.get('alt_url'): vals.append(str(obj['alt_url']).strip()[:2000])
+    elif isinstance(obj,list):
+        vals=[str(x).strip()[:2000] for x in obj]
+    elif obj:
+        vals=[str(obj).strip()[:2000]]
+    out=[]
+    for v in vals:
+        v=_normalize_alt_url(v)
+        if v and v not in out: out.append(v)
+    return out[:10]
+
+def _alt_net_of(obj, urls=None):
+    """域名备用地址的手动网络标签 {url: 'lan'|'wan'}；自动不存，旧条目无此字段兼容。"""
+    out={}
+    if isinstance(obj, dict) and isinstance(obj.get('alt_net'), dict):
+        for k, v in obj['alt_net'].items():
+            u=_normalize_alt_url(str(k).strip()[:2000])
+            if u and v in ('lan','wan') and (urls is None or u in urls):
+                out[u]=v
+    return out
+
+def _set_alt_urls(cur, payload, old=None):
+    """payload 带 alt_urls 或 alt_url 时写入新格式，并保留 alt_url=第一条兼容旧版。"""
+    if 'alt_urls' in payload or 'alt_url' in payload:
+        urls=_alt_urls_of(payload)
+    elif old is not None:
+        urls=_alt_urls_of(old)
+    else:
+        return cur
+    cur['alt_urls']=urls
+    cur['alt_url']=urls[0] if urls else ''
+    # alt_net：payload 带了用 payload；没带（旧客户端）保留旧标签并按新地址过滤
+    src=payload if (isinstance(payload,dict) and 'alt_net' in payload) else (old if old is not None else cur)
+    net=_alt_net_of(src, urls)
+    if net: cur['alt_net']=net
+    else: cur.pop('alt_net', None)
+    return cur
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args): pass
@@ -102,7 +176,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(403, {'error': '场景密码为只读登录，不能使用此功能'})
         if path == '/manifest.webmanifest':
             return self.send_body(200, json.dumps({
-                'name': '书途同归 Markway', 'short_name': '书签', 'id': '/', 'start_url': '/', 'scope': '/',
+                'name': "书途同归 Markway", 'short_name': '书签', 'id': '/', 'start_url': '/', 'scope': '/',
                 'display': 'standalone', 'background_color': '#eefaf4', 'theme_color': '#12806e',
                 'icons': [
                     {'src': '/icon-192.png?v=teal2', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
@@ -354,7 +428,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, result)
         if path == '/quick-add':
             if not self.authed():
-                return self.send_body(200, LOGIN_PAGE, 'text/html; charset=utf-8')
+                return self.send_body(200, _login_page(), 'text/html; charset=utf-8')
             return self.send_body(200, QUICK_ADD_PAGE, 'text/html; charset=utf-8',
                 {'Cache-Control': 'no-store'})
         if path == '/api/activity':
@@ -375,7 +449,14 @@ class Handler(BaseHTTPRequestHandler):
             got = fetch_favicon(f'{pu.scheme}://{pu.netloc}')
             if not got:
                 body=json.dumps({'error':'no favicon'}).encode(); return self.send_body(404,body,'application/json',{'Cache-Control':'private, max-age=86400'})
-            return self.send_body(200, got[0], got[1], {'Cache-Control': 'public, max-age=2592000'})
+            # ETag 校验：图标补抓/更换后浏览器能及时拿到新图，不被长缓存钉死旧图
+            etag = '"' + hashlib.md5(got[0]).hexdigest() + '"'
+            if self.headers.get('If-None-Match') == etag:
+                self.send_response(304)
+                self.send_header('ETag', etag)
+                self.send_header('Cache-Control', 'private, no-cache')
+                self.end_headers(); return
+            return self.send_body(200, got[0], got[1], {'Cache-Control': 'private, no-cache', 'ETag': etag})
         if path == '/api/check-history':
             if not self.authed(): return self.send_json(401, {'error': '未登录'})
             return self.send_json(200, {'history': load_history()[::-1], 'progress': CHECK_PROGRESS})
@@ -466,7 +547,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/software':
             if not SOFTWARE_ENABLED: return self.send_json(404, {'error': 'not found'})
             if not self.admin_authed():
-                return self.send_body(200, LOGIN_PAGE, 'text/html; charset=utf-8',
+                return self.send_body(200, _login_page(), 'text/html; charset=utf-8',
                                       {'Cache-Control': 'no-store'})
             return self.send_body(200, SOFTWARE_PAGE, 'text/html; charset=utf-8',
                                   {'Cache-Control': 'private, no-cache, must-revalidate'})
@@ -476,7 +557,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, {'items': load_software()})
         if path in ('/', '/index.html'):
             if not self.authed():
-                return self.send_body(200, LOGIN_PAGE, 'text/html; charset=utf-8',
+                return self.send_body(200, _login_page(), 'text/html; charset=utf-8',
                                       {'Cache-Control': 'no-store'})
             # 首页 517KB：private 缓存 + ETag 每次回源校验，未变回 304 不重下；
             # 部署新版 ETag 必变；登出时 Clear-Site-Data 清缓存，不留公用电脑
@@ -492,6 +573,11 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         try: p = self.body_json()
         except Exception: return self.send_json(400, {'error': '请求格式错误'})
+        if path == '/api/collect-preview':
+            # 添加弹窗粘贴多链接预览：拆分+短链解析+逐条标题，不落盘
+            if not self.admin_authed(): return self.send_json(401, {'error': '未登录或无权限'})
+            items = collect_preview(str(p.get('text') or ''))
+            return self.send_json(200, {'ok': True, 'count': len(items), 'items': items})
         if self.scene_entry() and path not in ('/api/login', '/api/logout'):
             return self.send_json(403, {'error': '场景密码为只读登录，不能修改'})
         if path == '/api/software':
@@ -909,7 +995,9 @@ class Handler(BaseHTTPRequestHandler):
                         'title': str(p.get('title', old.get('title', ''))).strip(),
                         'url': str(p.get('url', old.get('url', ''))).strip(),
                         'note': str(p.get('note', old.get('note', '')))[:2000],
-                        'alt_url': str(p.get('alt_url', old.get('alt_url', ''))).strip()[:2000],
+                        'alt_urls': _alt_urls_of(p if ('alt_urls' in p or 'alt_url' in p) else old),
+                        'alt_net': _alt_net_of(p if 'alt_net' in p else old, _alt_urls_of(p if ('alt_urls' in p or 'alt_url' in p) else old)),
+                        'alt_url': (_alt_urls_of(p if ('alt_urls' in p or 'alt_url' in p) else old) or [''])[0],
                         'folder_id': fid,
                         'rating': max(0, min(5, int(p.get('rating', old.get('rating', 0)) or 0))),
                         'starred': bool(p.get('starred', old.get('starred'))),
@@ -1009,7 +1097,7 @@ class Handler(BaseHTTPRequestHandler):
                     _meta = load_meta(); _note = (_meta.get('notes') or {}).get(node['url'], {})
                     d['items'].append({'id': secrets.token_hex(6), 'title': node['title'],
                         'url': node['url'], 'note': _note.get('note', ''),
-                        'alt_url': _note.get('alt_url', ''), 'folder_id': '',
+                        'alt_urls': _alt_urls_of(_note), 'alt_net': _alt_net_of(_note, _alt_urls_of(_note)), 'alt_url': (_alt_urls_of(_note) or [''])[0], 'folder_id': '',
                         'rating': int(_note.get('rating') or 0),
                         'starred': bool(_note.get('starred')),
                         'created': int((_meta.get('created') or {}).get(node['url']) or time.time())})
@@ -1027,7 +1115,7 @@ class Handler(BaseHTTPRequestHandler):
                         _note = _notes.get(node['url'], {})
                         return {'id': secrets.token_hex(6), 'title': node['title'],
                             'url': node['url'], 'note': _note.get('note', ''),
-                            'alt_url': _note.get('alt_url', ''), 'folder_id': fid,
+                            'alt_urls': _alt_urls_of(_note), 'alt_net': _alt_net_of(_note, _alt_urls_of(_note)), 'alt_url': (_alt_urls_of(_note) or [''])[0], 'folder_id': fid,
                             'rating': int(_note.get('rating') or 0),
                             'starred': bool(_note.get('starred')),
                             'created': int(_created.get(node['url']) or time.time())}
@@ -1087,7 +1175,7 @@ class Handler(BaseHTTPRequestHandler):
                     _meta = load_meta(); _notes = _meta.setdefault('notes', {})
                     for item in items:
                         _notes[item['url']] = {**_notes.get(item['url'], {}),
-                            'note': item.get('note', ''), 'alt_url': item.get('alt_url', ''),
+                            'note': item.get('note', ''), 'alt_urls': _alt_urls_of(item), 'alt_net': _alt_net_of(item, _alt_urls_of(item)), 'alt_url': (_alt_urls_of(item) or [''])[0],
                             'rating': int(item.get('rating') or 0),
                             'starred': bool(item.get('starred')), 'updated': int(time.time())}
                     save_meta(_meta)
@@ -1109,7 +1197,7 @@ class Handler(BaseHTTPRequestHandler):
                     save_private(d)
                     _meta = load_meta(); _notes = _meta.setdefault('notes', {})
                     _notes[item['url']] = {**_notes.get(item['url'], {}),
-                        'note': item.get('note', ''), 'alt_url': item.get('alt_url', ''),
+                        'note': item.get('note', ''), 'alt_urls': _alt_urls_of(item), 'alt_net': _alt_net_of(item, _alt_urls_of(item)), 'alt_url': (_alt_urls_of(item) or [''])[0],
                         'rating': int(item.get('rating') or 0),
                         'starred': bool(item.get('starred')), 'updated': int(time.time())}
                     save_meta(_meta)
@@ -1165,11 +1253,27 @@ class Handler(BaseHTTPRequestHandler):
                 try: cur['rating'] = max(0, min(5, int(p['rating'])))
                 except (TypeError, ValueError): cur['rating'] = 0
             if 'starred' in p: cur['starred'] = bool(p['starred'])
-            if 'alt_url' in p: cur['alt_url'] = str(p['alt_url']).strip()[:2000]
+            _set_alt_urls(cur, p)
             if 'source_url' in p:
+                # 出处选填：裸 IP/域名自动补 http://，识别不了静默不存，不拦书签保存
                 su = str(p['source_url']).strip()[:2000]
-                cur['source_url'] = su if (not su or re.match(r'^https?://', su)) else ''
+                if su and not re.match(r'^https?://', su, re.I):
+                    host = re.split(r'[/?#]', su)[0]
+                    host = re.sub(r':\d+$', '', host)
+                    if not re.search(r'\s', su) and (host == 'localhost'
+                            or re.match(r'^\d{1,3}(\.\d{1,3}){3}$', host)
+                            or re.match(r'^[\w-]+(\.[\w-]+)+$', host, re.UNICODE)):
+                        su = 'http://' + su
+                    else:
+                        su = ''
+                cur['source_url'] = su
             if 'source_follow' in p: cur['source_follow'] = bool(p['source_follow'])
+            if 'custom_icon' in p:
+                ci = str(p['custom_icon'] or '').strip()
+                ok_ci = (not ci or (re.match(r'^https?://', ci) and len(ci) <= 2000)
+                         or (re.match(r'^data:image/(png|jpeg|gif|webp|svg\+xml|x-icon|vnd\.microsoft\.icon);base64,[A-Za-z0-9+/=]+$', ci) and len(ci) <= 300000))
+                if not ok_ci: return self.send_json(400, {'error': '自定义图标格式不对：填图片链接，或上传图片文件'})
+                cur['custom_icon'] = ci
             if p.get('source_seen'): cur['source_last'] = int(time.time())
             cur['updated'] = int(time.time())
             notes[url] = cur; save_meta(meta)
@@ -1212,7 +1316,7 @@ class Handler(BaseHTTPRequestHandler):
             if not self.admin_authed(): return self.send_json(401, {'error': '未登录或无权限'})
             PREF_KEYS = {'bm_theme','bm_font','bm_display','bm_display_by','bm_sort','bm_sort_dir','bm_group',
                          'bm_home_modules','bm_home_sizes','bm_home_cols','bm_home_expanded','bm_home_modules_desk','bm_home_modules_mob','bm_home_sizes_desk','bm_home_sizes_mob','bm_home_cols_desk','bm_home_cols_mob','bm_home_expanded_desk','bm_home_expanded_mob','bm_home_tabs_desk','bm_home_tabs_mob','bm_hot_source',
-                         'bm_rank_range','bm_weather_loc','bm_daily_mode','bm_show_rating',
+                         'bm_rank_range','bm_weather_loc','bm_daily_mode','bm_show_rating','bm_alt_auto','bm_alt_cache_min','bm_alt_probe_url','bm_alt_probe_urls','bm_icp_beian',
                          'bm_search_include_trash','bm_recent_folders','bm_folder_collapsed','bm_cal_rem_collapsed','bm_check_banner_dismissed'}
             incoming = p.get('prefs') if isinstance(p.get('prefs'), dict) else {}
             with LOCK:
@@ -1587,7 +1691,7 @@ class Handler(BaseHTTPRequestHandler):
                             added += 1
                             if n.get('add_date'):
                                 created_meta[n['url']] = n['add_date']
-                            if any(n.get(k) for k in ('note', 'starred', 'rating', 'open_count')):
+                            if any(n.get(k) for k in ('note', 'starred', 'rating', 'open_count', 'alt_urls', 'alt_url', 'alt_net')):
                                 import_meta[n['url']] = n
                         else:
                             sub = ensure_folder_path(dest, [n['title']], new_id)
@@ -1628,13 +1732,15 @@ class Handler(BaseHTTPRequestHandler):
                     notes = meta.setdefault('notes', {})
                     opened = meta.setdefault('opened', {})
                     for u, n in import_meta.items():
-                        if n.get('note') or n.get('starred') or n.get('rating'):
+                        if n.get('note') or n.get('starred') or n.get('rating') or _alt_urls_of(n):
                             cur = notes.get(u, {})
                             if n.get('note') and not cur.get('note'):
                                 cur['note'] = n['note']
                             if n.get('starred'): cur['starred'] = True
                             if n.get('rating') and not cur.get('rating'):
                                 cur['rating'] = n['rating']
+                            if _alt_urls_of(n) and not _alt_urls_of(cur):
+                                _set_alt_urls(cur, n)
                             cur['updated'] = int(time.time()); notes[u] = cur
                         if n.get('open_count') and u not in opened:
                             opened[u] = {'count': n['open_count'],

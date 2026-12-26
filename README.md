@@ -4,7 +4,7 @@
 
 **在线演示**：https://bmdemo.119919.xyz/ （只读场景密码 `demo1234`，神秘星球示例密码 `planet1234`，每日重置）
 
-**当前版本：v1.1.0** · [更新日志](CHANGELOG.md) · [MIT License](LICENSE)
+**当前版本：v1.2.0** · [更新日志](CHANGELOG.md) · [MIT License](LICENSE)
 
 自建书签同步与管理工具：所有浏览器共用一份书签，管理网页整理，浏览器书签栏同步使用。数据在自己服务器，标准格式随时导出。
 

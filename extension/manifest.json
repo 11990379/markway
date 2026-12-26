@@ -20,7 +20,7 @@
       }
     }
   },
-  "description": "一键把当前页收藏到书途同归 Markway（your-domain.example.com），默认存入「先收着」；新建标签页直接打开管理网页。",
+  "description": "一键把当前页收藏到书途同归 Markway（your-domain.example.com），文件夹可折叠、默认上次选择；新建标签页直接打开管理网页。",
   "host_permissions": [
     "https://your-domain.example.com/*"
   ],
@@ -38,7 +38,7 @@
     "storage"
   ],
   "short_name": "书途同归",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   }

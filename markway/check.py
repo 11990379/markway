@@ -179,7 +179,9 @@ def _is_image(data, ctype):
     if 'image' in ctype or 'icon' in ctype: return True
     return data[:4] in (b'\x00\x00\x01\x00', b'\x89PNG', b'GIF8', b'\xff\xd8\xff\xe0') or data[:5] == b'<?xml' or b'<svg' in data[:200]
 def fetch_favicon(origin, force=False):
-    """多级兜底：缓存→/favicon.ico→页面 link icon/apple-touch→主域名→DuckDuckGo→Google。返回 (bytes, ctype) 或 None。"""
+    """多级兜底：缓存→页面 link icon/apple-touch→/favicon.ico→主域名→DuckDuckGo→Google。返回 (bytes, ctype) 或 None。
+    页面声明的图标优先：个别站（如 gov.cn）根目录 favicon.ico 是近白色水印图，浅底看不见，
+    页面 link 里声明的才是正常图标。"""
     from urllib.parse import urljoin
     host = urlparse(origin).hostname or ''
     if not host: return None
@@ -208,17 +210,17 @@ def fetch_favicon(origin, force=False):
             threading.Thread(target=_bg, daemon=True).start()
             return None
     except Exception: pass
-    root = '.'.join(host.split('.')[-2:]) if host.count('.') >= 2 else host
-    # 快路径：先试 /favicon.ico，命中直接返回不抓页面
-    try:
-        data, ctype = _fetch_bytes(origin + '/favicon.ico', timeout=4)
-        if _is_image(data, ctype):
-            open(cache_f, 'wb').write(data)
-            json.dump({'ok': True, 'ctype': ctype or 'image/x-icon', 'src': origin + '/favicon.ico', 'at': int(time.time())}, open(meta_f, 'w'))
-            return data, ctype or 'image/x-icon'
-    except Exception: pass
+    parts = host.split('.')
+    # 公共后缀二级域名（gov.cn/com.cn 等）要取三段才是主域名，
+    # 否则 std.samr.gov.cn 会误算成 gov.cn，永远试不到 www.samr.gov.cn 的图标
+    if len(parts) >= 3 and parts[-2] in ('gov', 'com', 'net', 'org', 'edu', 'ac', 'info', 'mil') and len(parts[-1]) == 2:
+        root = '.'.join(parts[-3:])
+    elif len(parts) >= 2:
+        root = '.'.join(parts[-2:])
+    else:
+        root = host
     cands = []
-    # 页面 link icon / apple-touch-icon
+    # 页面 link icon / apple-touch-icon（站点声明的图标优先于根目录猜测）
     try:
         html_b, _ = _fetch_bytes(origin + '/', timeout=5)
         html_s = html_b.decode('utf-8', 'ignore')
@@ -226,7 +228,10 @@ def fetch_favicon(origin, force=False):
             hm = re.search(r'href=["\']([^"\']+)', mm.group(0), re.I)
             if hm: cands.append(urljoin(origin + '/', hm.group(1)))
     except Exception: pass
-    if root != host: cands.append(f'https://{root}/favicon.ico')
+    cands.append(origin + '/favicon.ico')
+    if root != host:
+        cands.append(f'https://www.{root}/favicon.ico')
+        cands.append(f'https://{root}/favicon.ico')
     if not host.startswith('www.'): cands.append(f'https://www.{host}/favicon.ico')
     cands += [f'https://icons.duckduckgo.com/ip3/{host}.ico',
               f'https://www.google.com/s2/favicons?domain={host}&sz=64']

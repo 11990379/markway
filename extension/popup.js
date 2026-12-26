@@ -3,23 +3,55 @@ const $ = id => document.getElementById(id);
 try { $('ver').textContent = 'v' + chrome.runtime.getManifest().version; } catch (e) {}
 let token = '';
 let folderId = 'inbox';
-let folderOpts = [{ id: 'inbox', label: '先收着（默认）' }, { id: 'root', label: '未分组（书签栏根目录）' }];
+let folderOpts = [{ id: 'inbox', label: '先收着（默认）', depth: 0 }, { id: 'root', label: '未分组（书签栏根目录）', depth: 0 }];
+let collapsed = new Set(); // 已折叠的文件夹 id，子级隐藏
+function hasKids(i) { const o = folderOpts[i]; return !!o && folderOpts[i + 1] && folderOpts[i + 1].depth > o.depth; }
+function visibleOpts() {
+  const out = []; let hideBelow = Infinity;
+  folderOpts.forEach((o, i) => {
+    if (o.depth > hideBelow) return;
+    hideBelow = Infinity;
+    out.push({ o, i });
+    if (collapsed.has(String(o.id)) && hasKids(i)) hideBelow = o.depth;
+  });
+  return out;
+}
+function expandAncestors(id) {
+  const idx = folderOpts.findIndex(o => String(o.id) === String(id));
+  if (idx < 0) return;
+  let d = folderOpts[idx].depth;
+  for (let i = idx - 1; i >= 0 && d > 0; i--) {
+    if (folderOpts[i].depth < d) { collapsed.delete(String(folderOpts[i].id)); d = folderOpts[i].depth; }
+  }
+}
 function renderFolderMenu() {
   folderOpts = folderOpts.filter(o => o && o.id != null && typeof o.label === 'string');
-  $('fmenu').innerHTML = folderOpts.map((o, i) =>
-    `<div class="csel-opt${o.id === folderId ? ' on' : ''}" data-i="${i}">${o.label.replace(/</g, '&lt;')}${o.id === folderId ? ' <span style="float:right">✓</span>' : ''}</div>`).join('');
+  $('fmenu').innerHTML = visibleOpts().map(({ o, i }) => {
+    const kids = hasKids(i), shut = collapsed.has(String(o.id));
+    const arrow = kids ? `<span class="csel-arrow" data-arrow="${i}" title="${shut ? '展开' : '收起'}">${shut ? '▸' : '▾'}</span>` : '<span class="csel-arrow empty"></span>';
+    return `<div class="csel-opt${String(o.id) === String(folderId) ? ' on' : ''}" data-i="${i}" style="padding-left:${6 + o.depth * 16}px">${arrow}<span class="csel-name">${o.label.replace(/</g, '&lt;')}</span>${String(o.id) === String(folderId) ? '<span class="csel-check">✓</span>' : ''}</div>`;
+  }).join('');
+  $('fmenu').querySelectorAll('.csel-arrow[data-arrow]').forEach(el => el.onclick = e => {
+    e.stopPropagation();
+    const o = folderOpts[+el.dataset.arrow];
+    if (!o) return;
+    const k = String(o.id);
+    collapsed.has(k) ? collapsed.delete(k) : collapsed.add(k);
+    chrome.storage.local.set({ collapsedFolders: [...collapsed] }).catch(() => {});
+    renderFolderMenu();
+  });
   $('fmenu').querySelectorAll('.csel-opt').forEach(el => el.onclick = () => {
     const o = folderOpts[+el.dataset.i];
     if (!o) return;
-    folderId = o.id;
-    $('flabel').textContent = o.label.trim();
-    $('fwrap').classList.remove('open'); renderFolderMenu();
+    setFolder(o.id);
+    $('fwrap').classList.remove('open');
   });
 }
-function setFolder(id) {
+function setFolder(id, remember = true) {
   folderId = id;
-  const o = folderOpts.find(x => x && x.id === id);
+  const o = folderOpts.find(x => x && String(x.id) === String(id));
   if (o) $('flabel').textContent = o.label.trim();
+  if (remember) chrome.storage.local.set({ lastFolderId: id }).catch(() => {});
   renderFolderMenu();
 }
 $('fbtn').onclick = e => { e.stopPropagation(); $('fwrap').classList.toggle('open'); };
@@ -74,13 +106,19 @@ async function loadInfo() {
   }
   d = d || {};
   if (status === 401) { token = ''; await chrome.storage.local.remove('token'); showLogin('登录已过期，请重新输入密码'); return; }
-  folderOpts = [{ id: 'inbox', label: '先收着（默认）' }, { id: 'root', label: '未分组（书签栏根目录）' }];
+  folderOpts = [{ id: 'inbox', label: '先收着（默认）', depth: 0 }, { id: 'root', label: '未分组（书签栏根目录）', depth: 0 }];
   for (const f of (Array.isArray(d.folders) ? d.folders : [])) {
     if (!f || f.id == null || typeof f.title !== 'string') continue;
     if (f.title.includes('先收着')) continue;
-    folderOpts.push({ id: f.id, label: '　'.repeat(Math.max(0, f.depth | 0)) + f.title });
+    folderOpts.push({ id: f.id, label: f.title, depth: Math.max(0, f.depth | 0) });
   }
-  setFolder('inbox');
+  const saved = await chrome.storage.local.get(['lastFolderId', 'collapsedFolders']).catch(() => ({}));
+  collapsed = new Set(Array.isArray(saved.collapsedFolders) ? saved.collapsedFolders.map(String)
+    : folderOpts.filter((o, i) => o.depth === 0 && hasKids(i)).map(o => String(o.id)));
+  const last = saved.lastFolderId;
+  const target = (last != null && folderOpts.some(o => String(o.id) === String(last))) ? last : 'inbox';
+  expandAncestors(target);
+  setFolder(target, false);
   const escH = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   if (d.duplicate) {
     $('msg').innerHTML = `<span class="warn">⚠️ 已在「${escH(String(d.duplicate.folder||'未分组').split(' / ').pop())}」，不用再存。</span>`;

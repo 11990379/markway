@@ -17,8 +17,11 @@ a{color:#2563eb}
 .csel{position:relative}.csel-btn{margin-top:0;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid #d5dce8;border-radius:9px;background:#fff;color:#1c2432;font-size:14px;cursor:pointer;text-align:left}
 .csel-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.csel-caret{color:#9aa6ba;font-size:11px;flex:none}
 .csel-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:220px;overflow-y:auto;background:#fff;border:1px solid #d5dce8;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.18);padding:6px;z-index:10;display:none}
-.csel.open .csel-menu{display:block}.csel-opt{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csel.open .csel-menu{display:block}.csel-opt{display:flex;align-items:center;gap:2px;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap;overflow:hidden}
 .csel-opt:hover{background:#e8edf6}.csel-opt.on{background:#e3ecfd;color:#2563eb;font-weight:600}
+.csel-arrow{flex:none;width:18px;height:18px;line-height:18px;text-align:center;border-radius:5px;color:#68758a;font-size:11px;cursor:pointer}
+.csel-arrow:hover{background:#d7e1f2;color:#2563eb}.csel-arrow.empty{cursor:default}.csel-arrow.empty:hover{background:transparent}
+.csel-name{overflow:hidden;text-overflow:ellipsis}.csel-check{margin-left:auto;flex:none;padding-left:8px}
 </style></head><body>
 <h3 style="display:flex;align-items:center;gap:8px"><img src="icons/icon32.png" width="22" height="22" alt="">书途同归 · 先收着 <span id="ver" style="font-size:12px;color:#9aa6ba;font-weight:400"></span></h3>
 <div class="sub">收藏到书途同归 Markway</div>

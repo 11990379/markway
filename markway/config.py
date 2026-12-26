@@ -18,7 +18,7 @@ BACKUP_DIR = os.environ.get('BM_BACKUP_DIR', os.path.join(os.path.dirname(DATA_F
 # 软件收藏页开关：默认开；不需要设 BM_SOFTWARE_ENABLED=0 关闭（入口隐藏、/software 与接口 404）
 SOFTWARE_ENABLED = os.environ.get('BM_SOFTWARE_ENABLED', '1').strip().lower() not in ('0', 'false', 'off', 'no')
 # 单一版本源：设置页「关于」与字标小字显示，发版时只改这里
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 PORT = int(os.environ.get('PORT', '3401'))
 EXTENSION_ZIP = os.environ.get('BM_EXTENSION_ZIP', '/app/xianshouzhe-extension.zip')
 EXTENSION_CRX = os.environ.get('BM_EXTENSION_CRX', '/app/xianshouzhe-extension.crx')
